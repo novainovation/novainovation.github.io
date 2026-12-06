@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Nova Inovation — Personal Portfolio</title>
+    <meta
+      name="description"
+      content="Nova Inovation — Developer and Gamer. Still building. Still missing you."
+    />
+    <meta name="theme-color" content="#060608" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/nova-mark.svg" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Nova Inovation" />
+    <meta
+      property="og:description"
+      content="Nova Inovation — a shadow-scythe entrance and a cinematic Koenigsegg Jesko Absolut journey."
+    />
+    <meta property="og:image" content="/assets/icons/nova-social.svg" />
+    <meta property="og:site_name" content="Nova Inovation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nova Inovation" />
+    <meta
+      name="twitter:description"
+      content="Nova Inovation — Developer and Gamer. Still building. Still missing you."
+    />
+
+    <style>
+      .rotate-gate {
+        display: none;
+      }
+      @media (orientation: portrait) and (max-width: 920px) and (pointer: coarse) {
+        .rotate-gate {
+          display: flex;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-Di8JO3Ol.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/animation-DTWvmW-n.js">
+    <link rel="modulepreload" crossorigin href="/assets/three-DIS7bfsO.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CG_5bwNT.css">
+  </head>
+  <body>
+    <!-- Màn hình yêu cầu xoay ngang trên điện thoại (Stealth Dark Monochrome Gate) -->
+    <div
+      id="rotate-device-gate"
+      class="rotate-gate"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="rotate-gate-title"
+    >
+      <div class="rotate-gate-card">
+        <div class="rotate-gate-eyebrow mono">NOVA INOVATION · 3D EXPERIENCE</div>
+        <div class="rotate-phone-stage" aria-hidden="true">
+          <svg
+            class="rotate-phone-svg"
+            viewBox="0 0 88 88"
+            width="76"
+            height="76"
+            fill="none"
+          >
+            <g class="rotate-phone-body">
+              <rect
+                x="27"
+                y="13"
+                width="34"
+                height="62"
+                rx="7"
+                stroke="currentColor"
+                stroke-width="2"
+                fill="rgba(255,255,255,0.05)"
+              />
+              <line
+                x1="39"
+                y1="19"
+                x2="49"
+                y2="19"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                opacity="0.7"
+              />
+              <circle
+                cx="44"
+                cy="68.5"
+                r="2"
+                fill="currentColor"
+                opacity="0.65"
+              />
+            </g>
+            <path
+              class="rotate-arc"
+              d="M67 27 A26 26 0 0 1 67 61"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-dasharray="3 3"
+              opacity="0.75"
+            />
+            <path
+              class="rotate-arrow"
+              d="M63 58 L67.5 62 L71 57"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              opacity="0.9"
+            />
+          </svg>
+        </div>
+        <h2 id="rotate-gate-title" class="rotate-gate-title">
+          Xoay ngang điện thoại
+        </h2>
+        <p class="rotate-gate-desc">
+          Xoay ngang màn hình để hiển thị đầy đủ thông tin và khám phá siêu xe
+          Jesko Absolut, khoang lái LHD và hành trình tương tác.
+        </p>
+        <button id="rotate-lock-btn" type="button" class="rotate-gate-btn mono">
+          <span>Mở toàn màn hình ngang</span>
+        </button>
+        <p id="rotate-gate-hint" class="rotate-gate-hint mono">
+          HỖ TRỢ TỐT NHẤT Ở CHẾ ĐỘ NGANG (16:9)
+        </p>
+      </div>
+    </div>
+
+    <!-- Original solid 3D scythe; it remains armed and idle until clicked. -->
+    <div id="page-loader-screen" class="rift-intro" aria-label="Lưỡi hái bóng tối — mở hành trình Nova">
+      <div class="rift-shutter rift-shutter-top"></div>
+      <div class="rift-shutter rift-shutter-bottom"></div>
+      <svg class="rift-seam" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" fill="none" stroke="#8b3dff" stroke-width="7"/><path pathLength="1" fill="none" stroke="#efe4ff" stroke-width="1.6"/></svg>
+      <canvas id="rift-canvas" aria-hidden="true"></canvas>
+      <svg class="rift-fallback" viewBox="0 0 400 440" aria-hidden="true"><path d="M156 98 Q302 34 358 153 Q295 87 166 123 L136 386" fill="#1b1927" stroke="#9285ae" stroke-width="5"/><path d="m159 104-21 282" stroke="#9e60f3" stroke-width="3"/></svg>
+      <div class="rift-intro-copy"><h1>Nova Inovation</h1><p class="mono" data-rift-status role="status" aria-live="polite">FORGING THE NEXT CHAPTER</p><button type="button" class="rift-start mono" data-intro-start disabled>ĐANG CHUẨN BỊ…</button></div>
+      <button type="button" class="rift-skip" data-intro-skip aria-label="Bỏ qua intro">SKIP INTRO ↗</button>
+      <template id="archived-baseline-loader">
+      <div class="loader-radial-backdrop" id="loader-radial-backdrop"></div>
+      <canvas id="intro-fx-canvas" class="intro-fx-canvas"></canvas>
+
+      <div class="intro-katana-slash" id="intro-katana-slash"></div>
+      <div class="intro-katana-echo" id="intro-katana-echo"></div>
+
+      <svg
+        class="loader-curtain-svg"
+        id="curtain-split-svg"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+      >
+        <path
+          id="curtain-path-top"
+          fill="#050506"
+          d="M 0 0 L 100 0 L 100 50.5 L 0 50.5 Z"
+        ></path>
+        <path
+          id="curtain-path-bottom"
+          fill="#050506"
+          d="M 0 49.5 L 100 49.5 L 100 100 L 0 100 Z"
+        ></path>
+        <path
+          id="curtain-stroke-top"
+          fill="none"
+          stroke="rgba(228, 228, 231, 0.5)"
+          stroke-linecap="round"
+          stroke-width="0.16"
+          d=""
+          style="opacity: 0"
+        ></path>
+        <path
+          id="curtain-stroke-bottom"
+          fill="none"
+          stroke="rgba(161, 161, 170, 0.3)"
+          stroke-linecap="round"
+          stroke-width="0.14"
+          d=""
+          style="opacity: 0"
+        ></path>
+      </svg>
+
+      <svg class="spider-silk-canvas" id="spider-silk-canvas">
+        <line
+          id="spider-silk-line"
+          x1="50%"
+          y1="0"
+          x2="50%"
+          y2="50%"
+          stroke="#e4e4e7"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        ></line>
+      </svg>
+
+      <div class="loader-center-stage" id="loader-center-stage">
+        <div class="spider-actor-wrap" id="spider-actor-wrap">
+          <div class="spider-pulse-ring"></div>
+          <div class="spider-fracture-stack">
+            <img
+              src="/assets/icons/nova-mark.svg"
+              alt="Nova Inovation"
+              class="spider-loading-logo spider-core"
+              id="spider-loading-img"
+            />
+            <img
+              src="/assets/icons/nova-mark.svg"
+              alt=""
+              class="spider-slice spider-slice-top"
+              aria-hidden="true"
+            />
+            <img
+              src="/assets/icons/nova-mark.svg"
+              alt=""
+              class="spider-slice spider-slice-mid"
+              aria-hidden="true"
+            />
+            <img
+              src="/assets/icons/nova-mark.svg"
+              alt=""
+              class="spider-slice spider-slice-bot"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+        <p class="loader-auto-status mono" id="loader-auto-status">
+          NOVA INOVATION · INITIALIZING
+        </p>
+      </div>
+      </template>
+    </div>
+
+    <!-- WebGL: Jesko Absolut cockpit / exterior / orbit / departure. -->
+    <div id="webgl-stage" aria-hidden="true">
+      <canvas id="hypercar-canvas"></canvas>
+      <div class="stage-vignette"></div>
+    </div>
+
+    <!-- Nhạc nền -->
+    <audio id="audio" loop preload="none"></audio>
+
+    <!-- Ultra-Slim Floating Navbar (height: 42px, top: 16px, pure stealth glass) -->
+    <header class="stealth-nav-wrap" id="dock-top">
+      <div class="stealth-nav-pill">
+        <a
+          href="#sector-01"
+          class="nav-brand"
+          data-scroll-target="#sector-01"
+            aria-label="Nova Inovation — Về đầu trang"
+        >
+          Nova
+        </a>
+
+        <span class="nav-sep" aria-hidden="true"></span>
+
+        <nav class="nav-links" id="dock-nav" aria-label="Điều hướng chính">
+          <span
+            class="nav-active-pill"
+            id="dock-active-glow"
+            aria-hidden="true"
+          ></span>
+          <a
+            href="#sector-01"
+            data-scroll-target="#sector-01"
+            class="dock-link active"
+            data-idx="0"
+          >
+            <span class="nav-idx mono">01</span>
+            <span class="nav-txt">Profile</span>
+          </a>
+          <a
+            href="#sector-02"
+            data-scroll-target="#sector-02"
+            class="dock-link"
+            data-idx="1"
+          >
+            <span class="nav-idx mono">02</span>
+            <span class="nav-txt">Studio</span>
+          </a>
+          <a
+            href="#sector-03"
+            data-scroll-target="#sector-03"
+            class="dock-link"
+            data-idx="2"
+          >
+            <span class="nav-idx mono">03</span>
+            <span class="nav-txt">Projects</span>
+          </a>
+          <a
+            href="#sector-04"
+            data-scroll-target="#sector-04"
+            class="dock-link"
+            data-idx="3"
+          >
+            <span class="nav-idx mono">04</span>
+            <span class="nav-txt">Connect</span>
+          </a>
+        </nav>
+
+        <span class="nav-sep" aria-hidden="true"></span>
+
+        <button
+          id="mute"
+          type="button"
+          class="nav-audio-btn"
+          aria-label="Bật hoặc tắt nhạc nền"
+          aria-pressed="false"
+          title="Bật / Tắt nhạc nền"
+        >
+          <span class="audio-icon" id="audio-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="22" y1="9" x2="16" y2="15"></line>
+              <line x1="16" y1="9" x2="22" y2="15"></line>
+            </svg>
+          </span>
+          <span class="audio-bars" aria-hidden="true"
+            ><i></i><i></i><i></i
+          ></span>
+        </button>
+
+        <button
+          id="toggle-hud-btn"
+          type="button"
+          class="nav-hud-btn"
+          aria-label="Ẩn giao diện để chỉ xem xe 3D"
+          aria-pressed="false"
+          title="Ẩn HUD — Chỉ xem xe (H)"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"
+            ></path>
+            <path
+              d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"
+            ></path>
+            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Nút nhỏ góc phải trên chỉ hiện khi đang ẩn HUD để khôi phục nhanh -->
+    <button
+      id="hud-restore-btn"
+      type="button"
+      class="hud-restore-btn mono"
+      aria-label="Hiện lại giao diện HUD"
+      title="Hiện lại HUD (H / Esc)"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="13"
+        height="13"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      <span>HUD</span>
+    </button>
+
+    <!-- Ten personal chapters interleaved with the supercar journey. -->
+    <main id="app" class="app"></main>
+
+    <!-- Thanh Chân Trang & Telemetry Mỏng 32px Liền Mạch -->
+    <footer
+      class="stealth-bottom-bar mono"
+      aria-label="Thông số hệ thống và bản quyền"
+    >
+      <div class="bottom-bar-inner">
+        <div class="telemetry-strip">
+          <span class="tele-item">
+            <strong id="hud-speed">000</strong>
+            <small>KM/H</small>
+          </span>
+          <span class="tele-dot" aria-hidden="true"></span>
+          <span class="tele-item">
+            <small>G</small><strong id="hud-gear">1</strong>
+          </span>
+          <span class="tele-dot hide-md" aria-hidden="true"></span>
+          <span class="tele-item tele-cam hide-md" id="hud-cam-label"
+            >NOVA · COCKPIT POV</span
+          >
+          <span class="tele-dot hide-sm" aria-hidden="true"></span>
+          <span class="tele-item hide-sm">
+            <span data-live-hm>--:--</span>:<span data-live-sec>--</span>
+            <small>ICT</small>
+          </span>
+          <span class="tele-dot hide-md" aria-hidden="true"></span>
+          <span class="tele-item hide-md">
+            <strong id="hud-scene-percent">000</strong>
+            <small>JOURNEY %</small>
+          </span>
+        </div>
+
+        <span class="bottom-copy">© 2026 Nova Inovation</span>
+      </div>
+    </footer>
+
+    <div
+      id="toast"
+      class="stealth-toast mono"
+      role="status"
+      aria-live="polite"
+    ></div>
+  </body>
+</html>
