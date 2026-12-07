@@ -125,7 +125,7 @@ interior**, not factory-accurate CAD or official Lamborghini software:
   lining clipped from source surface copies, preventing wheel/road sightlines.
 - Four disposable optical-glass pairs, restoring original materials on disposal.
 
-The addition is **126 authored parts / 20 batched meshes / 33,812 triangles**.
+The addition is **126 authored parts / 20 batched meshes / 34,516 triangles**.
 Surface/display textures are generated locally once. Display readouts are
 decorative cinematic artwork, not live navigation or a newly connected vehicle API.
 Driver/Lounge/Seats cameras stay in the cabin, with pointer translation/shake

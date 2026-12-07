@@ -66,7 +66,7 @@ extra models load only on selection. See `GARAGE-COLLECTION.md`.
 The separate `src/aventador-cabin.js` fills the supplied Aventador exterior with
 a locally authored black/crimson sport cabin: two bucket seats, steering/controls,
 instruments, centre stack, four vents, doors, pedals and closed floor/firewall/
-bulkhead/roof lining. It adds **126 parts / 20 meshes / 33,812 triangles**, with
+bulkhead/roof lining. It adds **126 parts / 20 meshes / 34,516 triangles**, with
 Driver / Lounge / Seats cameras and reversible optical-glass clones. Its Driver
 eye clears the instrument digits; the Seats eye is behind the rear-view mirror.
 This is artistic local modelling, not a factory-CAD reconstruction. The original

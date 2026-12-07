@@ -12,10 +12,10 @@ import {GARAGE_SHOTS,fitGarageShot} from '../src/garage-camera.js';
 const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return{promise,resolve,reject};};
 const candidate=id=>({stats:{id},disposed:0,dispose(){this.disposed++;}});
 test('Garage load is lazy, keeps the old model during loading/failure and frees it only after commit',async()=>{
-  const loads=[],models=[],commits=[];let fail=false;
-  const store=createGarageModels({defaultId:DEFAULT_VEHICLE_ID,load:async id=>{loads.push(id);if(fail)throw new Error('offline');const c=candidate(id);models.push(c);return c;},commit:m=>commits.push(m?.stats.id||DEFAULT_VEHICLE_ID)});
+  const loads=[],models=[],commits=[],progress=[];let fail=false;
+  const store=createGarageModels({defaultId:DEFAULT_VEHICLE_ID,load:async(id,{onProgress})=>{loads.push(id);if(fail)throw new Error('offline');onProgress(1.6);onProgress(-.1);onProgress(null);const c=candidate(id);models.push(c);return c;},commit:m=>commits.push(m?.stats.id||DEFAULT_VEHICLE_ID),onState:state=>{if(state.status==='loading')progress.push(state.progress);}});
   assert.deepEqual(loads,[]);assert.equal(store.getState().selected,DEFAULT_VEHICLE_ID);
-  await store.select('ferrari');fail=true;assert.equal(await store.select('apollo'),false);assert.equal(store.getState().selected,'ferrari');assert.equal(models[0].disposed,0);
+  await store.select('ferrari');assert.deepEqual(progress,[0,1,0,null]);fail=true;assert.equal(await store.select('apollo'),false);assert.equal(store.getState().selected,'ferrari');assert.equal(models[0].disposed,0);
   fail=false;await store.select('bmw');assert.equal(models[0].disposed,1);assert.equal(models[1].disposed,0);
   await store.select(DEFAULT_VEHICLE_ID);assert.equal(models[1].disposed,1);assert.deepEqual(commits,['ferrari','bmw',DEFAULT_VEHICLE_ID]);
   assert.deepEqual(loads,['ferrari','apollo','bmw']);store.dispose();

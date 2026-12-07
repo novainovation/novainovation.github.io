@@ -16,22 +16,22 @@
         "source": "fens.lol public entry artwork; REA static analysis + public thumbnail",
         "progress": 0,
         "cut": 0,
-        "frames": 132,
+        "frames": 115,
         "skipped": false,
         "rendererDisposed": false,
         "reducedMotion": false,
         "webglContexts": 0,
-        "glyphCount": 1983,
+        "glyphCount": 1979,
         "cellSize": 6,
         "grip": {
-          "x": 370.25035929542247,
-          "y": 652.0011029366974
+          "x": 366.0066928647921,
+          "y": 647.7376540407836
         },
         "bladeTip": {
-          "x": 1014.2676595241855,
-          "y": 290.37260066873137
+          "x": 1015.8875834182252,
+          "y": 296.7557674141459
         },
-        "angle": -0.12103754504667175,
+        "angle": -0.10458126517960402,
         "swing": 0,
         "tearOpen": 0,
         "weaponAlpha": 1
@@ -41,9 +41,9 @@
       "name": "Scythe Slash pulls back, sweeps an ASCII trail and tears the overlay diagonally",
       "passed": true,
       "detail": {
-        "samples": 141,
-        "slashSamples": 50,
-        "openSamples": 62,
+        "samples": 114,
+        "slashSamples": 38,
+        "openSamples": 41,
         "effect": "crescent"
       }
     },
@@ -59,7 +59,7 @@
         "source": "fens.lol public entry artwork; REA static analysis + public thumbnail",
         "progress": 1,
         "cut": 1,
-        "frames": 269,
+        "frames": 222,
         "skipped": false,
         "rendererDisposed": true,
         "reducedMotion": false,
@@ -117,7 +117,7 @@
         "imported": true,
         "source": "Koenigsegg_alterado.blend",
         "asset": "/assets/3d/koenigsegg-supplied/koenigsegg.glb",
-        "assemblyUUID": "fa2aac5f-ceee-4dbe-a0a0-7f6499e5af4d",
+        "assemblyUUID": "e05ab97a-9493-4300-b72a-cf141c7fa21e",
         "style": "User-supplied dark Koenigsegg model; original body and four separate wheels",
         "wheelCount": 4,
         "axles": 2,
@@ -405,8 +405,8 @@
       "name": "Idle main scene stops drawing and freezes the scroll-authored run pose",
       "passed": true,
       "detail": {
-        "framesBefore": 370,
-        "framesAfter": 370
+        "framesBefore": 445,
+        "framesAfter": 445
       }
     },
     {
@@ -414,14 +414,14 @@
       "passed": true,
       "detail": {
         "front": {
-          "x": 4.341129225343745,
-          "y": 1.2037784047005908,
-          "z": 5.361719046856917
+          "x": 4.339324113373588,
+          "y": 1.2050803138846755,
+          "z": 5.361351483719277
         },
         "rear": {
-          "x": 1.5011944453396926,
-          "y": 1.2072593273840615,
-          "z": -6.061660544254569
+          "x": 1.50065587104021,
+          "y": 1.2080010621998194,
+          "z": -6.060680279638977
         }
       }
     },

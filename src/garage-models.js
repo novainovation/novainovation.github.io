@@ -16,7 +16,9 @@ export function createGarageModels({defaultId,load,prepare=async()=>{},commit=()
       controller=new AbortController();const signal=controller.signal;let candidate=null;
       status='loading';progress=0;publish();
       try{
-        candidate=await load(id,{signal,onProgress:value=>{if(token!==epoch||disposed)return;progress=value;publish();}});
+        // Compressed HTTP responses can report a smaller Content-Length than
+        // fetch's decoded byte stream. Never show a percentage above 100%.
+        candidate=await load(id,{signal,onProgress:value=>{if(token!==epoch||disposed)return;progress=Number.isFinite(value)?Math.max(0,Math.min(1,value)):null;publish();}});
         if(token!==epoch||disposed){candidate.dispose();return false;}
         status='preparing';publish();await prepare(candidate);
         if(token!==epoch||disposed){candidate.dispose();return false;}

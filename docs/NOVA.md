@@ -121,7 +121,7 @@ still falls back to neutral DISCORD when unavailable.
 - Four extra runtime derivatives total 56.69 MB (9.56–18.61 MB each) instead of
   loading 171.67 MB of input GLBs. WebP maps are capped at 1024 px. Extra model
   requests are lazy; steady state retains Jesko and at most one extra. The
-  Aventador addition is 20 meshes / 33,812 triangles. Counts are not FPS guarantees.
+  Aventador addition is 20 meshes / 34,516 triangles. Counts are not FPS guarantees.
 - The imported body's seven material primitives remain intact. Four centred
   wheel/steering rigs are animated independently, without constructing the old car.
 - Additive cabin detail: 19 meshes / 48,673 triangles, on top of the untouched
