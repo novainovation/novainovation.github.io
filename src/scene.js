@@ -1,0 +1,1649 @@
+/**
+ * Recovered from the public giahoai.bond frontend, 2026-12-05.
+ * Original private source, local names and original module boundaries are unknown.
+ * Recovered world/scroll system, now using the user-supplied Koenigsegg GLB.
+ * See docs/FINDINGS.md and evidence/source-provenance.json.
+ */
+import {
+  $e,
+  Da,
+  Dn,
+  G0,
+  Gc,
+  Gi,
+  Gu,
+  Ia,
+  Ic,
+  In,
+  J2,
+  K2,
+  Oa,
+  P9,
+  Pt,
+  Rn,
+  Rt,
+  To,
+  Ut,
+  Wc,
+  Xu,
+  Yc,
+  ae,
+  d4,
+  di,
+  es,
+  et,
+  fu,
+  gi,
+  ht,
+  hv,
+  j5,
+  jc,
+  jt,
+  ju,
+  lt,
+  ov,
+  qc,
+  rr,
+  st,
+  tn,
+  vx,
+  xe,
+  xx,
+  yx,
+  z,
+  zt,
+} from "./vendor/three.js";
+import { createJeskoExhaust } from './jesko-exhaust.js';
+import { createSuppliedKoenigsegg } from './supplied-koenigsegg.js';
+import { CABIN_VIEWS } from './luxury-cabin.js';
+import { samplePrimeCamera } from './prime-camera.js';
+import { sampleAction } from './cinematic-math.js';
+import { createCinematicWorld } from './cinematic-world.js';
+const cameraLabels = [
+    "KOENIGSEGG · LUXURY CABIN",
+    "KOENIGSEGG · EXTERIOR",
+    "SPRINT · BUILDING PACE",
+    "VMAX · FULL SPRINT",
+    "REAR CHASE · NO LOOKING BACK",
+  ];
+function valueNoise(r) {
+  const e = Math.floor(r),
+    t = r - e,
+    n = t * t * (3 - 2 * t),
+    i = (s) => {
+      const o = Math.sin(s * 127.1 + 311.7) * 43758.5453123;
+      return (o - Math.floor(o)) * 2 - 1;
+    };
+  return i(e) * (1 - n) + i(e + 1) * n;
+}
+function layeredNoise(r) {
+  return (
+    valueNoise(r * 2.1) * 0.55 +
+    valueNoise(r * 5.3 + 17.3) * 0.3 +
+    valueNoise(r * 11.7 + 43.9) * 0.15
+  );
+}
+function createLaneTexture() {
+  const r = document.createElement("canvas");
+  ((r.width = 512), (r.height = 1024));
+  const e = r.getContext("2d");
+  (e.clearRect(0, 0, 512, 1024),
+    (e.fillStyle = "rgba(226, 232, 240, 0.24)"),
+    e.fillRect(32, 0, 10, 1024),
+    e.fillRect(470, 0, 10, 1024),
+    (e.fillStyle = "rgba(248, 250, 252, 0.42)"));
+  for (let n = 0; n < 1024; n += 256) e.fillRect(251, n + 36, 10, 118);
+  const t = new Oa(r);
+  return (
+    (t.colorSpace = et),
+    (t.wrapS = Rt),
+    (t.wrapT = Gi),
+    t.repeat.set(1, 20),
+    t
+  );
+}
+function createDashboardTexture() {
+  const r = document.createElement("canvas");
+  ((r.width = 512), (r.height = 128));
+  const e = r.getContext("2d"),
+    t = new Oa(r);
+  ((t.colorSpace = et), (t.flipY = !1));
+  let n = -1;
+  function i(s, o, a, l, c) {
+    if (c - n < 0.068 && n >= 0) return;
+    ((n = c),
+      e.save(),
+      e.setTransform(0.5, 0, 0, 0.5, 0, 0),
+      e.clearRect(0, 0, 1024, 256));
+    const u = e.createLinearGradient(0, 0, 0, 256);
+    (u.addColorStop(0, "#090b12"),
+      u.addColorStop(0.5, "#0f1320"),
+      u.addColorStop(1, "#05070d"),
+      (e.fillStyle = u),
+      e.fillRect(0, 0, 1024, 256),
+      (e.strokeStyle = "rgba(250, 204, 21, 0.72)"),
+      (e.lineWidth = 4),
+      e.beginPath(),
+      e.moveTo(118, 24),
+      e.lineTo(906, 24),
+      e.lineTo(968, 128),
+      e.lineTo(906, 232),
+      e.lineTo(118, 232),
+      e.lineTo(56, 128),
+      e.closePath(),
+      e.stroke());
+    const h = Math.max(0.08, Math.min(1, (a - 600) / 2000)),
+      d = 24,
+      f = Math.round(h * d);
+    for (let m = 0; m < d; m++) {
+      const v = 250 + m * 22,
+        g = m < f;
+      ((e.fillStyle = g
+        ? m < 14
+          ? "#facc15"
+          : m < 20
+            ? "#f97316"
+            : "#ef4444"
+        : "rgba(148, 163, 184, 0.16)"),
+        e.fillRect(v, 54, 15, 16));
+    }
+    ((e.textAlign = "left"),
+      (e.fillStyle = "#facc15"),
+      (e.font = "bold 18px monospace"),
+      e.fillText("AUTOBOT", 228, 94),
+      (e.fillStyle = "#38bdf8"),
+      (e.font = "bold 13px monospace"),
+      e.fillText("DIESEL · 6×4", 228, 120),
+      (e.fillStyle = "#94a3b8"),
+      (e.font = "bold 12px monospace"),
+      e.fillText(`OIL 96°C · ${(1.6 + l * 0.5).toFixed(1)}G`, 228, 146),
+      (e.fillStyle = "#22c55e"),
+      e.fillText("● NOVA INOVATION", 228, 174),
+      (e.textAlign = "center"),
+      (e.fillStyle = "#ffffff"),
+      (e.font = "bold 72px monospace"),
+      e.fillText(String(s).padStart(3, "0"), 512, 150),
+      (e.fillStyle = "#facc15"),
+      (e.font = "bold 15px monospace"),
+      e.fillText(`KM/H   ·   ${a} RPM`, 512, 184),
+      (e.strokeStyle = "#facc15"),
+      (e.fillStyle = "rgba(250, 204, 21, 0.12)"),
+      (e.lineWidth = 3),
+      e.fillRect(720, 82, 118, 92),
+      e.strokeRect(720, 82, 118, 92),
+      (e.fillStyle = "#94a3b8"),
+      (e.font = "bold 13px monospace"),
+      e.fillText("GEAR", 779, 102),
+      (e.fillStyle = "#facc15"),
+      (e.font = "bold 52px monospace"),
+      e.fillText(`${o}`, 779, 158),
+      e.restore(),
+      (t.needsUpdate = !0));
+  }
+  return (
+    i(0, 1, 1200, 0, 0),
+    {
+      texture: t,
+      update: i,
+    }
+  );
+}
+function createTrailTexture() {
+  const r = document.createElement("canvas");
+  ((r.width = 64), (r.height = 256));
+  const e = r.getContext("2d"),
+    t = e.createLinearGradient(0, 0, 0, 256);
+  (t.addColorStop(0, "rgba(255, 25, 38, 0.92)"),
+    t.addColorStop(0.35, "rgba(255, 25, 38, 0.45)"),
+    t.addColorStop(1, "rgba(255, 25, 38, 0.0)"),
+    (e.fillStyle = t),
+    e.fillRect(0, 0, 64, 256));
+  const n = new Oa(r);
+  return ((n.colorSpace = et), n);
+}
+function createLightTexture() {
+  const r = document.createElement("canvas");
+  ((r.width = 256), (r.height = 256));
+  const e = r.getContext("2d");
+  e.clearRect(0, 0, 256, 256);
+  const t = e.createRadialGradient(128, 128, 2, 128, 128, 118);
+  (t.addColorStop(0, "rgba(255, 255, 255, 1.0)"),
+    t.addColorStop(0.14, "rgba(232, 245, 255, 0.85)"),
+    t.addColorStop(0.38, "rgba(186, 230, 253, 0.28)"),
+    t.addColorStop(0.72, "rgba(147, 197, 253, 0.06)"),
+    t.addColorStop(1, "rgba(0, 0, 0, 0.0)"),
+    (e.fillStyle = t),
+    e.fillRect(0, 0, 256, 256));
+  const n = e.createLinearGradient(8, 128, 248, 128);
+  (n.addColorStop(0, "rgba(186, 230, 253, 0.0)"),
+    n.addColorStop(0.35, "rgba(224, 242, 254, 0.22)"),
+    n.addColorStop(0.5, "rgba(255, 255, 255, 0.65)"),
+    n.addColorStop(0.65, "rgba(224, 242, 254, 0.22)"),
+    n.addColorStop(1, "rgba(186, 230, 253, 0.0)"),
+    (e.fillStyle = n),
+    e.fillRect(8, 121, 240, 14));
+  const i = new Oa(r);
+  return ((i.colorSpace = et), i);
+}
+function createGlowTexture() {
+  const r = document.createElement("canvas");
+  ((r.width = 512), (r.height = 512));
+  const e = r.getContext("2d");
+  e.clearRect(0, 0, 512, 512);
+  const t = (i, s, o, a) => {
+    (e.save(),
+      e.beginPath(),
+      e.moveTo(i - o * 0.5, 512),
+      e.lineTo(s - a * 0.5, 18),
+      e.lineTo(s + a * 0.5, 18),
+      e.lineTo(i + o * 0.5, 512),
+      e.closePath(),
+      e.clip());
+    const l = e.createLinearGradient(0, 512, 0, 18);
+    (l.addColorStop(0, "rgba(235, 246, 255, 0.0)"),
+      l.addColorStop(0.06, "rgba(240, 249, 255, 0.72)"),
+      l.addColorStop(0.24, "rgba(219, 234, 254, 0.42)"),
+      l.addColorStop(0.58, "rgba(186, 230, 253, 0.14)"),
+      l.addColorStop(1, "rgba(147, 197, 253, 0.0)"),
+      (e.fillStyle = l),
+      e.fillRect(0, 0, 512, 512),
+      e.restore());
+  };
+  ((e.filter = "blur(18px)"),
+    t(208, 152, 34, 250),
+    t(304, 360, 34, 250),
+    (e.filter = "blur(8px)"),
+    t(208, 178, 18, 130),
+    t(304, 334, 18, 130),
+    (e.filter = "none"));
+  const n = new Oa(r);
+  return ((n.colorSpace = et), n);
+}
+function Ox(r, e = 420) {
+  const t = new Float32Array(e * 3),
+    n = new Float32Array(e),
+    i = new Float32Array(e),
+    s = new Float32Array(e);
+  for (let c = 0; c < e; c++) {
+    const u = Math.random() * Math.PI * 2,
+      h = Math.random() * Math.PI * 0.45 + 0.04,
+      d = 185 + Math.random() * 85;
+    ((t[c * 3 + 0] = d * Math.sin(h) * Math.cos(u)),
+      (t[c * 3 + 1] = Math.abs(d * Math.cos(h)) + 7.5),
+      (t[c * 3 + 2] = d * Math.sin(h) * Math.sin(u) + 45),
+      (n[c] = 1.2 + Math.random() * 2.4),
+      (i[c] = Math.random() * Math.PI * 2),
+      (s[c] = Math.random()));
+  }
+  const o = new Ut();
+  (o.setAttribute("position", new st(t, 3)),
+    o.setAttribute("aScale", new st(n, 1)),
+    o.setAttribute("aPhase", new st(i, 1)),
+    o.setAttribute("aTint", new st(s, 1)));
+  const a = new tn({
+      transparent: !0,
+      depthWrite: !1,
+      blending: In,
+      uniforms: {
+        uTime: {
+          value: 0,
+        },
+      },
+      vertexShader: `
+      attribute float aScale;
+      attribute float aPhase;
+      attribute float aTint;
+      uniform float uTime;
+      varying float vTwinkle;
+      varying float vTint;
+      void main() {
+        vTwinkle = 0.55 + 0.45 * sin(uTime * 1.9 + aPhase);
+        vTint = aTint;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = clamp(aScale * (1.25 + vTwinkle * 0.55), 1.4, 5.2);
+      }
+    `,
+      fragmentShader: `
+      varying float vTwinkle;
+      varying float vTint;
+      void main() {
+        float d = length(gl_PointCoord * 2.0 - 1.0);
+        if (d > 1.0) discard;
+        float core = smoothstep(1.0, 0.0, d);
+        vec3 c = vTint < 0.35
+          ? vec3(0.75, 0.90, 1.0)
+          : (vTint < 0.72 ? vec3(0.96, 0.98, 1.0) : vec3(1.0, 0.88, 0.74));
+        gl_FragColor = vec4(c, core * core * vTwinkle * 0.88);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `,
+    }),
+    l = new qc(o, a);
+  return (
+    (l.frustumCulled = !1),
+    r.add(l),
+    {
+      points: l,
+      material: a,
+      geometry: o,
+    }
+  );
+}
+function Fx(r, e = 20) {
+  const t = e * 2,
+    n = 15.5,
+    i = new Pt({
+      color: 1446416,
+      roughness: 0.92,
+      metalness: 0.05,
+    }),
+    s = new Pt({
+      color: 661268,
+      roughness: 0.88,
+      metalness: 0.06,
+    }),
+    o = new gi(new To(0.18, 0.28, 3, 6), i, t),
+    a = new gi(new Ia(1.85, 4.2, 7), s, t),
+    l = new gi(new Ia(1.3, 3.4, 7), s, t);
+  [o, a, l].forEach((m) => {
+    ((m.frustumCulled = !1), r.add(m));
+  });
+  const c = [];
+  for (let m = 0; m < e; m++) {
+    const v = -80 + m * n;
+    for (let g = -1; g <= 1; g += 2)
+      c.push({
+        x: g * (11.5 + Math.random() * 6.5),
+        z: v + (Math.random() - 0.5) * 4.5,
+        scale: 0.8 + Math.random() * 0.65,
+        rotY: Math.random() * Math.PI * 2,
+      });
+  }
+  const u = new $e();
+  function h() {
+    for (let m = 0; m < c.length; m++) {
+      const v = c[m];
+      (u.position.set(v.x, 1.5 * v.scale, v.z),
+        u.rotation.set(0, v.rotY, 0),
+        u.scale.setScalar(v.scale),
+        u.updateMatrix(),
+        o.setMatrixAt(m, u.matrix),
+        u.position.set(v.x, 4.2 * v.scale, v.z),
+        u.updateMatrix(),
+        a.setMatrixAt(m, u.matrix),
+        u.position.set(v.x, 6.4 * v.scale, v.z),
+        u.updateMatrix(),
+        l.setMatrixAt(m, u.matrix));
+    }
+    ((o.instanceMatrix.needsUpdate = !0),
+      (a.instanceMatrix.needsUpdate = !0),
+      (l.instanceMatrix.needsUpdate = !0));
+  }
+  h();
+  const d = e * n;
+  function f(m) {
+    for (let v = 0; v < c.length; v++)
+      ((c[v].z -= m), c[v].z < -85 && (c[v].z += d));
+    h();
+  }
+  return {
+    update: f,
+  };
+}
+function kx(r, e = 72) {
+  const t = new Float32Array(e * 3),
+    n = new Float32Array(e),
+    i = new Float32Array(e),
+    s = new Float32Array(e);
+  for (let c = 0; c < e; c++) {
+    const u = c % 3;
+    let h = 0,
+      d = 0;
+    u === 0
+      ? ((h = -2.2 - Math.random() * 11.5), (d = 0.5 + Math.random() * 5.6))
+      : u === 1
+        ? ((h = 2.2 + Math.random() * 11.5), (d = 0.5 + Math.random() * 5.6))
+        : ((h = (Math.random() - 0.5) * 18), (d = 2.6 + Math.random() * 4.5));
+    const f = (Math.random() - 0.5) * 82;
+    ((t[c * 3 + 0] = h),
+      (t[c * 3 + 1] = d),
+      (t[c * 3 + 2] = f),
+      (n[c] = 0.35 + Math.random() * 1.15),
+      (i[c] = Math.random() * Math.PI * 2),
+      (s[c] = c % 5 === 0 ? 1 : c % 3 === 0 ? 0.5 : 0));
+  }
+  const o = new Ut();
+  (o.setAttribute("position", new st(t, 3)),
+    o.setAttribute("aScale", new st(n, 1)),
+    o.setAttribute("aPhase", new st(i, 1)),
+    o.setAttribute("aColorType", new st(s, 1)));
+  const a = new tn({
+      transparent: !0,
+      depthWrite: !1,
+      blending: In,
+      uniforms: {
+        uTime: {
+          value: 0,
+        },
+        uScrollTravel: {
+          value: 0,
+        },
+        uSpeedBoost: {
+          value: 0,
+        },
+        uPointer: {
+          value: new ae(0, 0),
+        },
+        uColorCyan: {
+          value: new G0(54015),
+        },
+        uColorSilver: {
+          value: new G0(16436245),
+        },
+        uColorRed: {
+          value: new G0(16719399),
+        },
+      },
+      vertexShader: `
+      attribute float aScale;
+      attribute float aPhase;
+      attribute float aColorType;
+
+      uniform float uTime;
+      uniform float uScrollTravel;
+      uniform float uSpeedBoost;
+      uniform vec2 uPointer;
+
+      varying float vColorType;
+      varying float vHoverGlow;
+      varying float vDepthAlpha;
+
+      void main() {
+        vColorType = aColorType;
+        vec3 p = position;
+        p.x += sin(uTime * 0.45 + aPhase) * 0.42;
+        p.y += cos(uTime * 0.62 + aPhase * 1.3) * 0.25;
+        p.z = mod(p.z - uScrollTravel * (0.72 + aScale * 0.36) - uTime * (1.25 + uSpeedBoost * 4.2) + 41.0, 82.0) - 41.0;
+
+        vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
+        vec4 clipPos = projectionMatrix * mvPosition;
+        vec2 ndc = clipPos.xy / max(clipPos.w, 0.001);
+
+        float pointerDist = distance(ndc, uPointer);
+        float influence = smoothstep(0.46, 0.0, pointerDist);
+        vHoverGlow = influence;
+
+        vec2 repelDir = normalize(ndc - uPointer + vec2(0.0001));
+        clipPos.xy += repelDir * influence * 0.08 * clipPos.w;
+        gl_Position = clipPos;
+
+        float dist = max(1.2, -mvPosition.z);
+        vDepthAlpha = smoothstep(42.0, 10.0, dist) * smoothstep(2.4, 4.2, dist);
+        gl_PointSize = clamp((aScale * (110.0 + influence * 45.0 + uSpeedBoost * 18.0)) / dist, 4.0, 64.0);
+      }
+    `,
+      fragmentShader: `
+      uniform vec3 uColorCyan;
+      uniform vec3 uColorSilver;
+      uniform vec3 uColorRed;
+
+      varying float vColorType;
+      varying float vHoverGlow;
+      varying float vDepthAlpha;
+
+      void main() {
+        vec2 uv = gl_PointCoord * 2.0 - 1.0;
+        float r = length(uv);
+        if (r > 1.0) discard;
+
+        float fresnelRim = pow(clamp(r, 0.0, 1.0), 3.0) * smoothstep(1.0, 0.78, r);
+        float innerBokeh = smoothstep(1.0, 0.0, r) * 0.22;
+        float specHighlight = smoothstep(0.32, 0.0, length(uv - vec2(-0.32, -0.32))) * 0.85;
+
+        vec3 baseCol = vColorType < 0.25
+          ? uColorCyan
+          : (vColorType < 0.75 ? uColorSilver : uColorRed);
+
+        vec3 finalCol = baseCol * (innerBokeh + fresnelRim * 1.9) + vec3(1.0) * specHighlight;
+        finalCol += uColorCyan * vHoverGlow * 0.6;
+
+        float alpha = clamp((innerBokeh + fresnelRim * 1.3 + specHighlight * 0.58) * (0.7 + vHoverGlow * 0.42) * vDepthAlpha, 0.0, 0.92);
+        if (alpha < 0.01) discard;
+
+        gl_FragColor = vec4(finalCol, alpha);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `,
+    }),
+    l = new qc(o, a);
+  return (
+    (l.frustumCulled = !1),
+    r.add(l),
+    {
+      points: l,
+      material: a,
+      geometry: o,
+    }
+  );
+}
+function Bx(r, e = 100) {
+  const t = new di(0.026, 1, 1, 1);
+  t.rotateX(Math.PI / 2);
+  const n = new Float32Array(e),
+    i = new Float32Array(e),
+    s = new Float32Array(e),
+    o = new $e(),
+    a = new tn({
+      transparent: !0,
+      depthWrite: !1,
+      blending: In,
+      side: lt,
+      forceSinglePass: !0,
+      uniforms: {
+        uTime: {
+          value: 0,
+        },
+        uSpeedFactor: {
+          value: 1,
+        },
+        uOpacity: {
+          value: 0.35,
+        },
+        uColorA: {
+          value: new G0(54015),
+        },
+        uColorB: {
+          value: new G0(16317180),
+        },
+      },
+      vertexShader: `
+      attribute float aPhase;
+      attribute float aSpeedScale;
+      attribute float aColorMix;
+
+      uniform float uTime;
+      uniform float uSpeedFactor;
+
+      varying vec2 vUv;
+      varying float vColorMix;
+      varying float vEdgeFade;
+
+      void main() {
+        vUv = uv;
+        vColorMix = aColorMix;
+
+        vec3 transformed = position;
+        float stretch = (1.1 + uSpeedFactor * 2.5) * aSpeedScale;
+        transformed.z *= stretch;
+
+        vec4 worldBase = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+        float travel = mod(worldBase.z - uTime * (28.0 + uSpeedFactor * 36.0) * aSpeedScale + aPhase * 96.0, 96.0) - 48.0;
+
+        vec3 finalPos = vec3(worldBase.x, worldBase.y, travel) + transformed;
+        vEdgeFade = smoothstep(-46.0, -28.0, travel) * (1.0 - smoothstep(28.0, 46.0, travel));
+        gl_Position = projectionMatrix * viewMatrix * vec4(finalPos, 1.0);
+      }
+    `,
+      fragmentShader: `
+      uniform float uOpacity;
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+
+      varying vec2 vUv;
+      varying float vColorMix;
+      varying float vEdgeFade;
+
+      void main() {
+        float lengthFade = max(0.0, sin(vUv.y * 3.14159265));
+        float coreFade = max(0.0, 1.0 - abs(vUv.x - 0.5) * 2.0);
+        float alpha = pow(lengthFade, 1.6) * pow(coreFade, 1.5) * uOpacity * max(0.0, vEdgeFade);
+        if (alpha < 0.01) discard;
+
+        vec3 col = mix(uColorA, uColorB, vColorMix);
+        gl_FragColor = vec4(col, alpha);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `,
+    }),
+    l = new gi(t, a, e);
+  l.frustumCulled = !1;
+  for (let c = 0; c < e; c++) {
+    const u = c % 3;
+    let h = 0,
+      d = 0;
+    u === 0
+      ? ((h = -1.85 - Math.random() * 4.5), (d = 0.25 + Math.random() * 2.4))
+      : u === 1
+        ? ((h = 1.85 + Math.random() * 4.5), (d = 0.25 + Math.random() * 2.4))
+        : ((h = (Math.random() - 0.5) * 3.4), (d = 2.05 + Math.random() * 1.6));
+    const f = (Math.random() - 0.5) * 90;
+    (o.position.set(h, d, f),
+      o.updateMatrix(),
+      l.setMatrixAt(c, o.matrix),
+      (n[c] = Math.random()),
+      (i[c] = 0.75 + Math.random() * 0.7),
+      (s[c] = Math.random()));
+  }
+  return (
+    t.setAttribute("aPhase", new es(n, 1)),
+    t.setAttribute("aSpeedScale", new es(i, 1)),
+    t.setAttribute("aColorMix", new es(s, 1)),
+    (l.instanceMatrix.needsUpdate = !0),
+    r.add(l),
+    {
+      mesh: l,
+      material: a,
+      geometry: t,
+    }
+  );
+}
+function createVehicleStage({
+  canvas: r,
+  onTelemetry: e,
+  onLoadProgress: t,
+  onModelReady: n,
+}) {
+  if (!r) return null;
+  let lastActivity=performance.now(),lastDraw=0,framesRendered=0,idlePaused=false,wasEntered=false,lastDrawCost=0;
+  const wake=()=>{lastActivity=performance.now();};
+  const cabinControls=document.getElementById('cabin-view-controls');
+  let cabinView='driver';
+  const chooseCabinView=name=>{
+    if(!CABIN_VIEWS[name])return;cabinView=name;wake();
+    cabinControls?.querySelectorAll('[data-cabin-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.cabinView===name)));
+  };
+  const handleCabinView=event=>{const button=event.target.closest('[data-cabin-view]');if(button)chooseCabinView(button.dataset.cabinView);};
+  cabinControls?.addEventListener('click',handleCabinView);
+  const i =
+      matchMedia("(pointer: coarse)").matches ||
+      navigator.maxTouchPoints > 0 ||
+      window.innerWidth <= 768,
+    s = navigator.hardwareConcurrency || 4,
+    o = i || s <= 4;
+  let a;
+  try {
+    a = new Gu({
+      canvas: r,
+      antialias: !0,
+      powerPreference: "low-power",
+      alpha: !1,
+      stencil: !1,
+    });
+  } catch {
+    return null;
+  }
+  i || yx.init();
+  const l = () => {
+      const x0 = window.visualViewport,
+        Me = Math.max(
+          1,
+          Math.round((x0 == null ? void 0 : x0.width) || window.innerWidth),
+        ),
+        nt = Math.max(
+          1,
+          Math.round((x0 == null ? void 0 : x0.height) || window.innerHeight),
+        );
+      return {
+        w: Me,
+        h: nt,
+      };
+    },
+    c = () => {
+      const x0 = window.devicePixelRatio || 1;
+      return Math.min(x0,i||o?1:1.25);
+    },
+    u = .75;
+  const targetFps=i||o?24:30;
+  let h = c();
+  const d = l();
+  (a.setPixelRatio(h),
+    a.setSize(d.w, d.h, !1),
+    (a.toneMapping = fu),
+    (a.toneMappingExposure = 1.04),
+    (a.outputColorSpace = et),
+    (a.shadowMap.enabled = !i),
+    (a.shadowMap.type = Ic),
+    (a.shadowMap.autoUpdate = !1));
+  const f = new Wc();
+  f.background = new G0(395278);
+  const m = 0.014;
+  f.fog = new Gc(395278, m);
+  const v = new K2(a);
+  v.compileEquirectangularShader();
+  const g = new xx();
+  let _ = v.fromScene(g, 0.04).texture;
+  ((f.environment = _),
+    (f.environmentIntensity = i ? 0.72 : 0.68),
+    g.dispose(),
+    new vx().load(
+      "/assets/3d/lamborghini/royal_esplanade_1k.exr",
+      (x0) => {
+        const Me = v.fromEquirectangular(x0).texture;
+        (x0.dispose(),
+          _ && _.dispose(),
+          (_ = Me),
+          (f.environment = _),
+          (f.environmentIntensity = i ? 0.76 : 0.72),
+           v.dispose());
+        wake();
+      },
+      void 0,
+      () => {
+        v.dispose();
+      },
+    ));
+  const S = new jt(56, d.w / d.h, 0.05, 360),
+    E = new ov(0x9ebbd7, 0x04060c, .62);
+  f.add(E);
+  let y = null;
+  i ||
+    ((y = new hv(15857145, 1.05, 2.4, 12.5)),
+    y.position.set(0, 5.4, 0),
+    y.lookAt(0, 0.45, 0),
+    f.add(y));
+  const P = new Da(0xc6d9ee, 2.35);
+  (P.position.set(5.5, 9.5, 6.5),
+    i ||
+      ((P.castShadow = !0),
+      P.shadow.mapSize.set(o?512:1024, o?512:1024),
+      (P.shadow.camera.near = 1),
+      (P.shadow.camera.far = 30),
+      (P.shadow.camera.left = -4.5),
+      (P.shadow.camera.right = 4.5),
+      (P.shadow.camera.top = 5.5),
+      (P.shadow.camera.bottom = -5.5),
+      (P.shadow.bias = -5e-4),
+      (P.shadow.normalBias = 0.025)),
+    f.add(P));
+  const A = new Da(0x5c9add, 1.75);
+  (A.position.set(-7.5, 4.2, -5), f.add(A));
+  const T = new rr(0xe8ad75, 11, 25, 1.6);
+  (T.position.set(-4.6, 5.6, 8), f.add(T));
+  let C = null;
+  i ||
+    ((C = new Da(0x729dea,1.25)),
+    C.position.set(4.6, 5.6, -4),
+    f.add(C));
+  const w = new jc(),
+    M = Math.min(a.capabilities.getMaxAnisotropy(), i ? 4 : 8),
+    N = (x0, Me = !1) => (
+      Me && (x0.colorSpace = et),
+      (x0.wrapS = Gi),
+      (x0.wrapT = Gi),
+      x0.repeat.set(6, 66),
+      (x0.anisotropy = M),
+      x0
+    ),
+    F = N(w.load("/assets/3d/lamborghini/asphalt-albedo.png"), !0),
+    V = N(w.load("/assets/3d/lamborghini/asphalt-normal.png"), !1),
+    X = N(w.load("/assets/3d/lamborghini/asphalt-roughness.png"), !1),
+    e0 = new Pt({
+      color: 1711138,
+      map: F,
+      normalMap: V,
+      normalScale: new ae(0.10, 0.10),
+      roughnessMap: X,
+      roughness: 0.43,
+      metalness: 0.18,
+      envMapIntensity: 0.63,
+    }),
+    G = new xe(new di(20, 380), e0);
+  ((G.rotation.x = -Math.PI / 2),
+    (G.position.y = -0.004),
+    (G.position.z = 85),
+    (G.receiveShadow = !0),
+    f.add(G));
+  const j = createLaneTexture();
+  (j.repeat.set(1, 32), (j.anisotropy = M));
+  const W = new xe(
+    new di(12, 380),
+    new Dn({
+      map: j,
+      transparent: !0,
+      opacity: 0.78,
+      depthWrite: !1,
+    }),
+  );
+  ((W.rotation.x = -Math.PI / 2),
+    (W.position.y = 0.002),
+    (W.position.z = 85),
+    (W.matrixAutoUpdate = !1),
+    W.updateMatrix(),
+    (G.matrixAutoUpdate = !1),
+    G.updateMatrix(),
+    f.add(W));
+  const u0 = new Pt({
+      color: 2566707,
+      metalness: 0.75,
+      roughness: 0.42,
+    }),
+    U = new xe(new Rn(0.14, 0.26, 380), u0);
+  (U.position.set(-6.4, 0.48, 85), (U.matrixAutoUpdate = !1), U.updateMatrix());
+  const v0 = new xe(new Rn(0.14, 0.26, 380), u0);
+  (v0.position.set(6.4, 0.48, 85),
+    (v0.matrixAutoUpdate = !1),
+    v0.updateMatrix(),
+    f.add(U, v0));
+  const I0 = 27,
+    B0 = i ? 10 : 14,
+    t0 = B0 * 2,
+    a0 = new Pt({
+      color: 2500914,
+      roughness: 0.78,
+      metalness: 0.35,
+    }),
+    f0 = new Pt({
+      color: 1579552,
+      roughness: 0.5,
+      metalness: 0.75,
+    }),
+    d0 = new Pt({
+      color: 16708551,
+      emissive: 16639626,
+      emissiveIntensity: 1.9,
+      roughness: 0.2,
+    }),
+    C0 = new gi(new To(0.075, 0.11, 9.2, 8), a0, t0),
+    O0 = new gi(new Rn(2.1, 0.12, 0.12), f0, t0),
+    K0 = new gi(new Rn(2.2, 0.09, 0.09), f0, t0),
+    ne = new gi(new Rn(0.62, 0.14, 0.34), d0, t0);
+  [C0, O0, K0, ne].forEach((x0) => {
+    ((x0.frustumCulled = !1), f.add(x0));
+  });
+  const Y0 = new Float32Array(B0);
+  for (let x0 = 0; x0 < B0; x0++) Y0[x0] = -70 + x0 * I0;
+  const W0 = new Yc({
+    color: 4674921,
+    transparent: !0,
+    opacity: 0.55,
+  });
+  [-1, 1].forEach((x0) => {
+    const Me = x0 * 18.5;
+    [-0.85, 0, 0.85].forEach((nt) => {
+      const Ot = [];
+      for (let Pe = 0; Pe <= 56; Pe++) {
+        const Xi = -85 + (Pe / 56) * 350,
+          xt = Math.sin((Xi / I0) * Math.PI) * 0.26;
+        Ot.push(new z(Me + nt, 8.75 - Math.abs(xt), Xi));
+      }
+      f.add(new P9(new Ut().setFromPoints(Ot), W0));
+    });
+  });
+  const B = new $e();
+  function Ae() {
+    let x0 = 0;
+    for (let Me = 0; Me < B0; Me++) {
+      const nt = Y0[Me];
+      for (let Ot = -1; Ot <= 1; Ot += 2) {
+        const Pe = Ot * 18.5;
+        (B.position.set(Pe, 4.6, nt),
+          B.rotation.set(0, 0, 0),
+          B.scale.set(1, 1, 1),
+          B.updateMatrix(),
+          C0.setMatrixAt(x0, B.matrix),
+          B.position.set(Pe, 8.85, nt),
+          B.updateMatrix(),
+          O0.setMatrixAt(x0, B.matrix),
+          B.position.set(Pe - Ot * 1.15, 7.1, nt),
+          B.rotation.set(0, 0, Ot * 0.12),
+          B.updateMatrix(),
+          K0.setMatrixAt(x0, B.matrix),
+          B.position.set(Pe - Ot * 2.15, 6.95, nt),
+          B.rotation.set(0, 0, 0),
+          B.updateMatrix(),
+          ne.setMatrixAt(x0, B.matrix),
+          x0++);
+      }
+    }
+    ((C0.instanceMatrix.needsUpdate = !0),
+      (O0.instanceMatrix.needsUpdate = !0),
+      (K0.instanceMatrix.needsUpdate = !0),
+      (ne.instanceMatrix.needsUpdate = !0));
+  }
+  Ae();
+  const J0 = Ox(f, i ? 70 : 120),
+    q = {update(){}},
+    D0 = kx(f, 12),
+    re = Bx(f, i ? 24 : 40),
+    k0 = new ae(0, 0),
+    D = new ae(0, 0),
+    R = (x0) => {
+      lastActivity=performance.now();
+      ((k0.x = (x0.clientX / window.innerWidth) * 2 - 1),
+        (k0.y = -((x0.clientY / window.innerHeight) * 2 - 1)));
+    };
+  window.addEventListener("pointermove", R, {
+    passive: !0,
+  });
+  D0.points.visible=false;
+  const cinematicWorld=createCinematicWorld({mobile:i});f.add(cinematicWorld.group);
+  const Y = new zt();
+  ((Y.name = 'Nova_Supplied_Koenigsegg_Cinematic'), f.add(Y));
+  const c0 = 38,
+    $ = new J2(15661055, c0, 82, Math.PI * 0.24, 0.72, 1.35);
+  ($.position.set(-.68, .50, 1.94), $.target.position.set(-1.3, 0, 25));
+  const J = new J2(15661055, c0, 82, Math.PI * 0.24, 0.72, 1.35);
+  (J.position.set(.68, .50, 1.94), J.target.position.set(1.3, 0, 25));
+  const m0 = new rr(16718379, 3.8, 7.5, 1.8);
+  m0.position.set(0, 0.48, -2.58);
+  const g0 = new Ia(2.05, 22, 28, 1, !0);
+  (g0.translate(0, -11, 0), g0.rotateX(-Math.PI / 2));
+  const y0 = new tn({
+      transparent: !0,
+      depthWrite: !1,
+      blending: In,
+      side: lt,
+      forceSinglePass: !0,
+      uniforms: {
+        uColor: {
+          value: new G0(14412542),
+        },
+        uIntensity: {
+          value: 0.34,
+        },
+      },
+      vertexShader: `
+      varying vec2 vUv;
+      varying vec3 vNorm;
+      varying vec3 vView;
+      void main() {
+        vUv = uv;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNorm = normalize(normalMatrix * normal);
+        vView = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+      fragmentShader: `
+      uniform vec3 uColor;
+      uniform float uIntensity;
+      varying vec2 vUv;
+      varying vec3 vNorm;
+      varying vec3 vView;
+      void main() {
+        // vUv.y = 1.0 tại mũi chóa đèn -> 0.0 ở đầu xa 22m
+        float distNorm = clamp(1.0 - vUv.y, 0.0, 1.0);
+        float axial = smoothstep(0.0, 0.055, distNorm) * pow(clamp(1.0 - distNorm, 0.0, 1.0), 2.05);
+        float edge = pow(clamp(abs(dot(normalize(vNorm), normalize(vView))), 0.0, 1.0), 1.85);
+        float a = clamp(axial * edge * uIntensity, 0.0, 0.45);
+        if (a < 0.004) discard;
+        gl_FragColor = vec4(uColor * (1.15 * a), a);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `,
+    }),
+    q0 = new xe(g0, y0);
+  (q0.position.set(-.68, .50, 1.94), (q0.rotation.x = 0.018));
+  const _0 = new xe(g0, y0);
+  (_0.position.set(.68, .50, 1.94), (_0.rotation.x = 0.018));
+  const T0 = createLightTexture(),
+    F0 = new Xu({
+      map: T0,
+      color: 15792639,
+      transparent: !0,
+      opacity: 0.92,
+      blending: In,
+      depthWrite: !1,
+      depthTest: !0,
+    }),
+    U0 = new j5(F0);
+  (U0.position.set(-.68, .50, 1.98), U0.scale.set(.42, .25, 1));
+  const P0 = new j5(F0);
+  (P0.position.set(.68, .50, 1.98), P0.scale.set(.42, .25, 1));
+  const se = createGlowTexture(),
+    z0 = new Dn({
+      map: se,
+      color: 15267071,
+      transparent: !0,
+      opacity: 0.78,
+      blending: In,
+      depthWrite: !1,
+    }),
+    ee = new di(11.5, 36);
+  ee.rotateX(-Math.PI / 2);
+  const k = new xe(ee, z0);
+  k.position.set(0, 0.012, 20.4);
+  const i0 = new rr(14742270, 1.35, 3.2, 1.6);
+  i0.position.set(0, .99, .10);
+  const r0 = new rr(16777215, 1.25, 4.2, 1.6);
+  r0.position.set(2, 1.7, 2);
+  const o0 = createJeskoExhaust(),
+    w0 = new Dn({
+      map: createTrailTexture(),
+      color: 16719404,
+      transparent: !0,
+      opacity: 0,
+      blending: In,
+      depthWrite: !1,
+      side: lt,
+      forceSinglePass: !0,
+    }),
+    A0 = new di(0.22, 1);
+  (A0.translate(0, -0.5, 0), A0.rotateX(Math.PI / 2));
+  const Q0 = new di(0.14, 1);
+  (Q0.translate(0, -0.5, 0), Q0.rotateX(Math.PI / 2), Q0.rotateZ(Math.PI / 2));
+  const Ce = () => {
+      const x0 = new zt();
+      return (
+        x0.add(new xe(A0, w0)),
+        x0.add(new xe(Q0, w0)),
+        (x0.visible = !1),
+        x0
+      );
+    },
+    Be = Ce(),
+    R0 = Ce();
+  f.add(Be, R0);
+  // No static platform: the supercar stays on the moving highway.
+  const transformPlatform={update(){},dispose(){}};
+  let le = null,
+    Z0 = null;
+  let truck = null, modelError = null;
+  const ze = [];
+  let je = !1;
+  // Load the reviewed asset with separately owned trim fitted to its real interior.
+  queueMicrotask(async () => {
+    if (j0) return;
+    try {
+      t && t(10);
+      const loaded = await createSuppliedKoenigsegg({ onProgress: event => {
+        if (!j0 && event.total) t && t(10 + Math.round(event.loaded / event.total * 75));
+      } });
+      if (j0) { loaded.dispose(); return; }
+      truck = loaded;
+      le = truck.group;
+      Z0 = null;
+      ze.push(...truck.wheels);
+      [$.position, J.position, q0.position, _0.position, U0.position, P0.position].forEach((position, index) => {
+        position.set(...truck.attachments.headlights[index % 2]);
+      });
+      m0.position.set(0, .77, -2.02);
+      const exhaust = truck.attachments.exhaust;
+      o0.group.position.set(exhaust[0], exhaust[1] - .44, exhaust[2] + 2.65);
+      Y.add($, $.target, J, J.target, m0, q0, _0, U0, P0, k, i0, r0, o0.group, le);
+      Y.updateMatrixWorld(true);
+      je = true;
+      if (!i) a.shadowMap.needsUpdate = true;
+      const firstCamera=samplePrimeCamera(0,{aspect:S.aspect});
+      truck.setCabinMode(true);
+      Le.copy(firstCamera.pos);be.copy(firstCamera.tgt);
+      S.position.copy(firstCamera.pos);S.lookAt(firstCamera.tgt);S.fov=firstCamera.baseFov;S.updateProjectionMatrix();
+      a.compile(f, S);
+      // One static frame under the opening rift; no second continuously running
+      // render loop during the entrance. Portrait still renders neither scene.
+      if(!document.body.classList.contains('needs-landscape')){a.render(f,S);framesRendered++;}
+      t && t(100);
+      n && n(le);
+    } catch (error) {
+      if (j0) return;
+      modelError = error.message;
+      console.error('Error loading supplied Koenigsegg:', error);
+      je = true;
+      t && t(100);
+      n && n(null);
+    }
+  });
+  const Ne = {
+      pos: new z(6.8, 3.4, 8.4),
+      tgt: new z(-1.85, 1.65, 0),
+      fov: 43,
+    },
+    ce = {
+      pos: new z(6.5, 3.1, 7.6),
+      tgt: new z(-1.4, 1.65, .1),
+      fov: 46,
+    },
+    tt = [
+      {
+        p: 0.14,
+        pos: [6.3, 3.1, 7.1],
+        tgt: [-1.2, 1.65, .1],
+        fov: 48,
+        roll: -0.075,
+        idx: 1,
+      },
+      {
+        p: 0.23,
+        pos: [7.8, 2.8, 5.3],
+        tgt: [-1.35, 1.45, 0],
+        fov: 47,
+        roll: 0.088,
+        idx: 1,
+      },
+      {
+        p: 0.35,
+        pos: [.65, 3, 10],
+        tgt: [-1.8, 1.65, .2],
+        fov: 45,
+        roll: -0.072,
+        idx: 1,
+      },
+      {
+        p: 0.47,
+        pos: [-6.4, 1.7, 3.7],
+        tgt: [.4, 1.2, .1],
+        fov: 51,
+        roll: 0.105,
+        idx: 2,
+      },
+      {
+        p: 0.6,
+        pos: [-6.2, 5.2, -4.1],
+        tgt: [-1.2, 1.2, 0],
+        fov: 49,
+        roll: -0.096,
+        idx: 2,
+      },
+      {
+        p: 0.74,
+        pos: [-4.6, 2.2, -8.5],
+        tgt: [-.6, 1.3, -.4],
+        fov: 51,
+        roll: 0.072,
+        idx: 3,
+      },
+      {
+        p: 0.84,
+        pos: [1.2, 2.4, -9.8],
+        tgt: [7.4, 1.4, 18],
+        fov: 54,
+        roll: -0.042,
+        idx: 4,
+      },
+    ],
+    ge = {
+      pos: new z(1.15, 2.8, -12),
+      tgt: new z(13.8, 1.7, 40),
+      fov: 53,
+    },
+    ot = new d4(
+      tt.map((x0) => new z(...x0.pos)),
+      !1,
+      "centripetal",
+      0.5,
+    ),
+    p = new d4(
+      tt.map((x0) => new z(...x0.tgt)),
+      !1,
+      "centripetal",
+      0.5,
+    ),
+    x = new z(),
+    b = new z(),
+    L = new z(.36,.99,-.36),
+    I = new z(),
+    O = new z(),
+    H = new z(),
+    Q = new z(0, 1, 0),
+    K = new z();
+  let n0 = 0,
+    Z = 0,
+    s0 = 0,
+    l0 = 0,
+    p0 = 0,
+    b0 = 1,
+    S0 = !1,
+    M0 = 0,
+    h0 = 0,
+    _e = 0,
+    j0 = !1;
+  const Le = new z(.36,.99,-.36),
+    be = new z(.36,1.00,3.2);
+  function te(x0) {
+    const Me = Math.max(0, Math.min(1, x0));
+    return Me * Me * (3 - 2 * Me);
+  }
+  function recoveredCaboverCamera(x0) {
+    const { w: Me, h: nt } = l(),
+      Ot = Me / Math.max(1, nt),
+      Pe = Ot < 1.15,
+      Xi = i && Ot > 1.92,
+      xt = Math.max(0, Math.min(1, x0));
+    let ut = 56,
+      N0 = 0,
+      he = 0;
+    if (xt <= 0.08) {
+      const Ue = te(xt / 0.08);
+      (x.lerpVectors(Ne.pos, ce.pos, Ue),
+        b.lerpVectors(Ne.tgt, ce.tgt, Ue),
+        (ut = ht.lerp(Ne.fov, ce.fov, Ue)),
+        (N0 = 0),
+        (he = 0));
+    } else if (xt < 0.14) {
+      const Ue = (xt - 0.08) / 0.06,
+        Ge = te(Ue),
+        it = tt[0];
+      (x.set(
+        ht.lerp(ce.pos.x, it.pos[0], Ge) + Math.sin(Ge * Math.PI) * 0.72,
+        ht.lerp(ce.pos.y, it.pos[1], Ge) + Math.sin(Ge * Math.PI) * 0.18,
+        ht.lerp(ce.pos.z, it.pos[2], Ge),
+      ),
+        b.set(
+          ht.lerp(ce.tgt.x, it.tgt[0], Ge),
+          ht.lerp(ce.tgt.y, it.tgt[1], Ge),
+          ht.lerp(ce.tgt.z, it.tgt[2], Ge),
+        ),
+        (ut = ht.lerp(ce.fov, it.fov, Ge)),
+        (N0 = ht.lerp(0, it.roll, Ge)),
+        (he = Ue < 0.45 ? 0 : 1));
+    } else if (xt <= 0.84) {
+      const Ue = tt.length;
+      let Ge = Ue - 2;
+      for (let qi = 0; qi < Ue - 1; qi++)
+        if (xt >= tt[qi].p && xt <= tt[qi + 1].p) {
+          Ge = qi;
+          break;
+        }
+      const it = tt[Ge],
+        Yi = tt[Ge + 1],
+        Er = Math.max(
+          0,
+          Math.min(1, (xt - it.p) / Math.max(1e-4, Yi.p - it.p)),
+        ),
+        $n = (Ge + Er) / (Ue - 1);
+      (ot.getPoint($n, x), p.getPoint($n, b));
+      const Kn = te(Er);
+      ((ut = ht.lerp(it.fov, Yi.fov, Kn)),
+        (N0 = ht.lerp(it.roll, Yi.roll, Kn)),
+        (he = Er < 0.5 ? it.idx : Yi.idx));
+    } else {
+      const Ue = (xt - 0.84) / 0.16,
+        Ge = te(Ue),
+        it = tt[tt.length - 1];
+      (x.set(
+        ht.lerp(it.pos[0], ge.pos.x, Ge),
+        ht.lerp(it.pos[1], ge.pos.y, Ge),
+        ht.lerp(it.pos[2], ge.pos.z, Ge),
+      ),
+        b.set(
+          ht.lerp(it.tgt[0], ge.tgt.x, Ge),
+          ht.lerp(it.tgt[1], ge.tgt.y, Ge),
+          ht.lerp(it.tgt[2], ge.tgt.z, Ge),
+        ));
+      const Yi = Math.sin(Ue * Math.PI) * 9.5;
+      ((ut = ht.lerp(it.fov, ge.fov, Ge) + Yi),
+        (N0 = ht.lerp(it.roll, 0, Ge)),
+        (he = 4));
+    }
+    const Fe = Math.max(0, Math.min(1, (xt - 0.1) / 0.08));
+    // H is also a clean showroom view: centre the truck instead of reserving
+    // the left side for the profile card. Camera damping keeps the move smooth.
+    if (document.body.classList.contains('hud-hidden') && xt < .14) {
+      b.x = ht.lerp(b.x, 0, 1 - te((xt - .08) / .06));
+    }
+    if (Pe && Fe > 0) {
+      const Ue = 1 + Fe * 0.24;
+      ((x.x *= Ue), (x.y *= 1 + Fe * 0.1), (x.z *= Ue), (b.x *= 1 - Fe * 0.65));
+    } else if (Xi && Fe > 0) {
+      const Ue = 1 + Fe * 0.05;
+      ((x.x *= Ue), (x.z *= Ue), (ut = Math.max(38, ut - 2 * Fe)));
+    }
+    return {
+      pos: x,
+      tgt: b,
+      baseFov: ut,
+      baseRoll: N0,
+      camIdx: he,
+    };
+  }
+  function ye(x0, Me = 0) {
+    lastActivity=performance.now();
+    if (((n0 = Math.max(0, Math.min(1, x0))), Math.abs(Me) > 2e-4)) {
+      const nt = Math.min(0.6, Math.abs(Me) * 0.02);
+      ((s0 = Math.min(1, s0 + nt)),
+        nt > 0.15 &&
+          ((p0 = Math.max(p0, 0.75)), o0.triggerBackfire(0.65 + nt * 0.8)));
+    }
+  }
+  const Oe = [];
+  function ue() {
+    if (j0) return;
+    lastActivity=performance.now();
+    const { w: x0, h: Me } = l();
+    ((h = c()),
+      (S.aspect = x0 / Me),
+      S.updateProjectionMatrix(),
+      a.setPixelRatio(h),
+      a.setSize(x0, Me, !1),
+      (Ao = 0),
+      (Ba = 0),
+      (I9 = h0 + 2.5),
+      je && document.body.classList.contains('entered') &&
+        !document.body.classList.contains("needs-landscape") &&
+        a.render(f, S));
+  }
+  function pe() {
+    (ue(), Oe.push(setTimeout(ue, 140), setTimeout(ue, 340)));
+  }
+  (window.addEventListener("resize", ue, {
+    passive: !0,
+  }),
+    window.addEventListener("orientationchange", pe, {
+      passive: !0,
+    }),
+    window.visualViewport &&
+      window.visualViewport.addEventListener("resize", ue, {
+        passive: !0,
+      }));
+  const vt = new ju(),
+    at = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let Yt = 0,
+    wr = 0,
+    L9 = 0,
+    Ao = 0,
+    Ba = 0,
+    I9 = 2;
+  function r3(now=performance.now()) {
+    if (j0) return;
+    if (
+      (requestAnimationFrame(r3),
+      document.hidden || document.body.classList.contains("needs-landscape") || !document.body.classList.contains('entered'))
+    ) {
+      vt.getDelta();
+      return;
+    }
+    if(!wasEntered){wasEntered=true;lastActivity=now;}
+    const moving=Math.abs(n0-Z)>.000003||Math.abs(D.x-k0.x)>.0001||Math.abs(D.y-k0.y)>.0001;
+    idlePaused=now-lastActivity>1400&&!moving;
+    if(idlePaused){vt.getDelta();return;}
+    if(now-lastDraw<1000/targetFps-1)return;
+    lastDraw=now;
+    const frameStart=performance.now();
+    const x0 = Math.min(vt.getDelta(), 0.05);
+    if (
+      ((h0 += x0),
+      !je && Yt > 2 && Math.floor(h0 * 4) === Math.floor((h0 - x0) * 4))
+    )
+      return;
+    (Yt++,
+      je && document.body.classList.contains('entered') &&
+        h0 > I9 &&
+        ((Ba += x0),
+        Ao++,
+        Ao >= 45 &&
+          ((Ba / Ao) * 1e3 > (1000/targetFps)*1.25 &&
+            h > u &&
+            ((h = Math.max(u, +(h - 0.15).toFixed(2))),
+            a.setPixelRatio(h),
+            (I9 = h0 + 3)),
+          (Ao = 0),
+          (Ba = 0))));
+    const Me = Z;
+    Z += (n0 - Z) * Math.min(1, x0 * 10.5);
+    const nt = Math.abs(Z - Me) / Math.max(x0, 0.001);
+    const action=sampleAction(Z);
+    if(cabinControls)cabinControls.hidden=Z>.065;
+    if(Z>.065&&cabinView!=='driver')chooseCabinView('driver');
+    const transformBlend=te(action.transform);
+    const Pe = action.departure, xt = action.distance;
+    Pe > 0.035 && !S0
+      ? ((S0 = !0), (p0 = 1), o0.triggerBackfire(1.38))
+      : Pe < 0.015 && (S0 = !1);
+    const ut = 1 - te((Pe - 0.86) / 0.14);
+    f.fog.density = m + Pe * 0.0036;
+    const N0 = Math.min(
+      1,
+      s0 * 0.9 + nt * 1.65 + (Pe > 0.01 ? 0.95 * Math.max(0.25, ut) : 0),
+    );
+    ((l0 += (N0 - l0) * Math.min(1, x0 * 9)),
+      (s0 *= Math.exp(-x0 * 4)),
+      (p0 *= Math.exp(-x0 * 5)));
+    const he = Z * 126 + l0 * 10 * (1 - Z * 0.25) + Pe * 12,
+      Fe = action.speedKmh,
+      Ue = Math.min(9, Math.max(1, Math.floor((Fe-40) / 55) + 1));
+    Ue !== b0 && ((b0 = Ue), ut > 0.2 && ((p0 = 1), o0.triggerBackfire(1.15)));
+    const Ge = 55,
+      it = Fe === 0 ? 0 : ((Fe-30) % Ge) / Ge,
+      Yi = Math.round(2500 + it * 5500 + l0 * 400),
+      Er = Math.min(8500, Math.max(900, Yi)),
+      $n = Math.max(0, Math.min(1, 1 - (Z - 0.05) / 0.08)),
+      Kn = 1 - $n;
+    const qi = Math.sin(Pe * Math.PI) * 2.1,
+      za =
+        (at ? 2 : action.roadSpeed + Math.min(18,nt*2.5)),
+      Ha = za * x0;
+    _e += Ha;
+    const D9 = Ha * 0.19;
+    if (
+      ((F.offset.y -= D9),
+      (V.offset.y -= D9),
+      (X.offset.y -= D9),
+      (j.offset.y -= Ha * 0.088),
+      (L9 += Ha),
+      wr++,
+      !i || wr % 2 === 0)
+    ) {
+      const Zn = L9;
+      L9 = 0;
+      const O9 = B0 * I0;
+      for (let br = 0; br < B0; br++)
+        ((Y0[br] -= Zn), Y0[br] < -85 && (Y0[br] += O9));
+      (Ae(), q.update(Zn));
+    }
+    (D.lerp(k0, Math.min(1, x0 * 8)),
+      (J0.material.uniforms.uTime.value = h0),
+      (D0.material.uniforms.uTime.value = h0),
+      (D0.material.uniforms.uScrollTravel.value = _e * 0.45),
+      (D0.material.uniforms.uSpeedBoost.value = l0 + Pe * 1.25),
+      D0.material.uniforms.uPointer.value.copy(D),
+      (re.material.uniforms.uTime.value = h0),
+      (re.material.uniforms.uSpeedFactor.value =
+        0.6 + Z * 1.35 + l0 * 2.2 + nt * 1.8 + qi * 0.9),
+      (re.material.uniforms.uOpacity.value = Math.min(
+        0.78,
+        0.16 + l0 * 0.42 + Z * 0.22 + Math.sin(Pe * Math.PI) * 0.25,
+      )));
+    for (let Zn = 0; Zn < ze.length; Zn++)
+      ze[Zn].obj.rotation[ze[Zn].axis] += ze[Zn].sign * (za+Pe*85) / ze[Zn].radius * x0;
+    truck?.updateSteering(D.x*(1-action.runGain*.6));
+    truck?.updateTransform(Z);
+    truck?.setCabinMode(Z<.12&&S.position.x<.67&&S.position.x>-.67&&S.position.y<1.08);
+    i0.intensity=Z<.12 ? .12 : 1.35;
+    if(Z<.12)truck?.updateCabin(Fe,Er,Ue);
+    cinematicWorld.update(action);
+    transformPlatform.update(Z);
+    if(!i&&Z>.45&&wr%7===0&&Math.abs(n0-Me)>.00005)a.shadowMap.needsUpdate=true;
+    const meter=document.getElementById('transform-meter');
+    if(meter)meter.style.width=`${(truck?.state.driveBlend||0)*100}%`;
+    const readout=document.getElementById('transform-readout');
+    if(readout)readout.textContent=`SPRINT READY · ${String(Math.round((truck?.state.driveBlend||0)*100)).padStart(3,'0')}%`;
+    const percent=document.getElementById('hud-scene-percent');
+    if(percent)percent.textContent=String(Math.round(Z*100)).padStart(3,'0');
+    ((T.position.z = 18 - ((h0 * za) % 30)),
+      C && (C.position.z = 3 - ((h0 * za) % 30)),
+      y && (y.position.z = Math.sin(h0 * 2.2) * 1.8));
+    const fh = Math.max(0, Math.min(1, (Le.z - (xt + 1.2)) / 3.8));
+    ((y0.uniforms.uIntensity.value = (0.24 - $n * 0.12) * ut),
+      (z0.opacity = (0.52 - $n * 0.1) * ut),
+      (k.visible = z0.opacity > 0.015),
+      ($.intensity = c0 * ut),
+      (J.intensity = c0 * ut),
+      (m0.intensity = (3.8+action.runGain*2)*ut),
+      (F0.opacity = 0.94 * fh * Kn * ut),
+      (U0.visible = F0.opacity > 0.02),
+      (P0.visible = F0.opacity > 0.02));
+    const o3 = $n < 0.85 && ut > 0.02;
+    ((o0.group.visible = o3),
+      o3 &&
+        o0.update(x0, {
+          throttle: l0 * ut,
+          rpm: Er,
+          speedKmh: Fe,
+          outroT: Pe * ut,
+          visibilityGain: ut,
+          alwaysActive: !0,
+          reduceMotion: at,
+        }));
+    const ph = at
+        ? 0
+        : layeredNoise(h0 * 1.4) * (0.0012 + l0 * 0.003 + p0 * 0.0025) * Kn,
+      mh = at
+        ? 0
+        : (-l0 * 0.011 - (Pe > 0 ? Math.sin(Pe * Math.PI) * 0.022 : 0)) * Kn,
+      Co = at ? 0 : Math.sin(h0 * 1.1) * (0.028 * (1 - Pe * 0.85)) * Kn;
+    if (
+      (le &&
+        ((Y.visible = action.visible),
+         Y.position.set(Co, ph, xt),
+         (Y.rotation.x = mh),
+         (Y.rotation.z = -Co * 0.035)),
+      Z0 &&
+        (Z0.rotation.z =
+          D.x * 0.36 * $n + Co * 1.8 + layeredNoise(h0 * 0.9) * 0.01),
+      Pe > 0.015 && ut > 0.01)
+    ) {
+      const Zn = Math.max(2.2, Math.min(72, 2.5 + xt * 0.76)),
+        O9 = te((Pe - 0.015) / 0.14),
+        br = 1 - te((Pe - 0.66) / 0.31);
+      ((Be.visible = !0),
+        (R0.visible = !0),
+        Be.position.set(Co - .72, .77, xt - 2.02),
+        R0.position.set(Co + .72, .77, xt - 2.02),
+        Be.scale.set(1, 1, Zn),
+        R0.scale.set(1, 1, Zn),
+        (w0.opacity = Math.min(0.95, (0.28 + Pe * 0.68) * O9 * br)));
+    } else ((Be.visible = !1), (R0.visible = !1), (w0.opacity = 0));
+    const cs = samplePrimeCamera(Z,{hudHidden:document.body.classList.contains('hud-hidden'),aspect:S.aspect});
+    if(Z<=.065&&cabinView!=='driver'){
+      const shot=CABIN_VIEWS[cabinView];cs.pos.set(...shot.p);cs.tgt.set(...shot.t);cs.baseFov=shot.fov;cs.baseRoll=0;
+    }
+    L.copy(Le);
+    const a3 = Math.min(1, x0 * 9.5);
+    (Le.lerp(cs.pos, a3),
+      be.lerp(cs.tgt, a3),
+      I.subVectors(be, Le).normalize(),
+      O.crossVectors(I, Q).normalize(),
+      H.crossVectors(O, I).normalize());
+    const gh = ((Le.x - L.x) * O.x + (Le.z - L.z) * O.z) / Math.max(x0, 0.008),
+      _h = at ? 0 : ht.clamp(-gh * 0.014, -0.075, 0.075) * Kn * (1 - Pe * 0.8),
+      vh = at ? 0 : (cs.baseRoll + _h) * Kn;
+    M0 += (vh - M0) * Math.min(1, x0 * 6);
+    const Va = at ? 0 : Kn * (1 - Pe * 0.68),
+      N9 = D.x * 0.56 * Va,
+      U9 = D.y * 0.24 * Va,
+      xh = Math.max(0, (Fe - 80) / 240),
+      l3 = at
+        ? 0
+        : (xh * 0.005 + l0 * 0.004 + p0 * 0.008) * (1 - Pe * 0.55) * Kn,
+      yh = layeredNoise(h0 * 1.8) * l3,
+      Mh = layeredNoise(h0 * 2.1 + 19.7) * l3;
+    const cabinLookGain=Z<=.065&&cabinView!=='driver'?0:1;
+    (S.position.set(
+      Le.x + O.x * N9 + H.x * U9 + yh,
+      Math.max(0.32, Le.y + O.y * N9 + H.y * U9 + Mh),
+      Le.z + O.z * N9 + H.z * U9,
+    ),
+      K.set(
+        be.x - D.x * (0.18 * $n + 0.14 * Va) * cabinLookGain,
+        be.y + D.y * (0.09 * $n + 0.06 * Va) * cabinLookGain,
+        be.z,
+      ),
+      S.up.copy(Q),
+      S.lookAt(K),
+      Math.abs(M0) > 2e-4 && S.rotateZ(M0));
+    const c3 = cs.baseFov + (l0 * 1.5 + Math.min(1.8, nt))*(1-transformBlend);
+    (Math.abs(S.fov - c3) > 0.04 &&
+      ((S.fov += (c3 - S.fov) * Math.min(1, x0 * 6.5)),
+      S.updateProjectionMatrix()),
+      a.render(f, S),
+      e &&
+        e({
+          speed: Fe,
+          gear: `${Ue}`,
+          rpm: Er,
+          throttle: l0,
+          progress: Z,
+          camLabel: cameraLabels[cs.camIdx] || cameraLabels[0],
+           camIdx: cs.camIdx,
+         }));
+    framesRendered++;lastDrawCost=+(performance.now()-frameStart).toFixed(2);
+  }
+  r3();
+  const s3 = () => ({
+    calls: a.info.render.calls,
+    triangles: a.info.render.triangles,
+    geometries: a.info.memory.geometries,
+    textures: a.info.memory.textures,
+    dpr: h,
+    targetFps,framesRendered,idlePaused,lastDrawCpuMs:lastDrawCost,
+    tier: i ? "mobile" : o ? "low-desktop" : "desktop",
+    modelError,
+    cabinView,
+    vehicle: truck?.stats || null,
+    vehicleRig:truck?.getRigState()||[],
+    vehicleMotion: truck ? {
+      progress: Z,
+      wheelRotation: truck.wheels[0].obj.rotation.x,
+      steeringAngle: truck.wheels[0].pivot.rotation.y,
+      position: { x: Y.position.x, y: Y.position.y, z: Y.position.z },
+      roadTravel:_e,
+      speedKmh:sampleAction(Z).speedKmh,
+      roadSpeed:sampleAction(Z).roadSpeed,
+      cameraPosition: { x: S.position.x, y: S.position.y, z: S.position.z },
+      transform:truck.state.transform,
+      run:truck.state.run,
+      runPhase:truck.state.phase,
+      departure:sampleAction(Z).departure,
+      visible:Y.visible,
+      leftHip:truck.state.leftHip,
+      rightHip:truck.state.rightHip,
+      steeringRotation:null,
+      cabinGlassOpacity:truck.getCabinGlassOpacity(),
+      steeringTilt:null,
+      aero:truck.state.aero,
+      driveBlend:truck.state.driveBlend,
+      supportHeight:truck.state.supportHeight,
+      flight:truck.state.flight,
+    } : null,
+  });
+  return (
+    (window.__novaPerf = s3),
+    (window.__hwightPerf = s3),
+    {
+      setScroll: ye,
+      wake,
+      resize: ue,
+      getPerfStats: s3,
+      triggerBackfire: (x0 = 1, Me = null) => o0.triggerBackfire(x0, Me),
+      exhaustVFX: o0,
+      dispose() {
+        ((j0 = !0),
+          Oe.forEach((x0) => clearTimeout(x0)),
+          window.removeEventListener("resize", ue),
+          window.removeEventListener("orientationchange", pe),
+          window.visualViewport &&
+            window.visualViewport.removeEventListener("resize", ue),
+          window.removeEventListener("pointermove", R),
+          cabinControls?.removeEventListener('click',handleCabinView),
+          _ && _.dispose(),
+          truck?.dispose(),
+          transformPlatform.dispose(),
+          cinematicWorld.dispose(),
+          o0.dispose(),
+          T0.dispose(),
+          F0.dispose(),
+          se.dispose(),
+          ee.dispose(),
+          z0.dispose(),
+          g0.dispose(),
+          y0.dispose(),
+          A0.dispose(),
+          Q0.dispose(),
+          w0.dispose(),
+          J0.geometry.dispose(),
+          J0.material.dispose(),
+          D0.geometry.dispose(),
+          D0.material.dispose(),
+          re.geometry.dispose(),
+          re.material.dispose(),
+          a.dispose());
+      },
+    }
+  );
+}
+export { createVehicleStage };

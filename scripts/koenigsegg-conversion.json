@@ -1,0 +1,21 @@
+{
+  "subdivisionLevels": {"Body": 1},
+  "materials": {
+    "Window Glass": {
+      "Base Color": [0.5036768317, 0.5036768317, 0.5036768317, 1],
+      "Metallic": 0,
+      "Roughness": 0.1,
+      "IOR": 1.45,
+      "Transmission Weight": 0.9,
+      "Alpha": 1
+    },
+    "Rear Lights": {
+      "Base Color": [1, 0.0147270393, 0.0096000507, 1],
+      "Metallic": 0,
+      "Roughness": 0.5,
+      "Transmission Weight": 0.35,
+      "IOR": 1.45,
+      "Alpha": 1
+    }
+  }
+}

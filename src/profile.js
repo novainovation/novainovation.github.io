@@ -1,0 +1,54 @@
+/** Confirmed personal details; learning percentages are illustrative draft self-ratings. */
+const profile = {
+  name: 'Nova Inovation',
+  handle: 'Nova Inovation',
+  role: 'Developer and Gamer',
+  subtitle: 'Personal space · Coding & Gaming',
+  tagline: 'Still building. Still missing you.',
+  bio: 'Mình là Nova Inovation, hiện đang đi học. Coding và Gaming là hai điều mình yêu thích. Mọi thứ ở đây vẫn đang được xây dựng, từng chút một.',
+  studyStatus: 'Đang đi học',
+  interests: ['Coding', 'Gaming'],
+  // Discord's public lookup is unavailable; keep the local mark until an avatar is supplied.
+  avatar: '/assets/icons/nova-mark.svg',
+  music: { src: '/assets/audio/music.mp3', note: 'Nhạc nền cá nhân · Mình sẽ chọn sau.' },
+  discord: {
+    userId: '1484045893488349254',
+    profileUrl: 'https://discord.com/users/1484045893488349254',
+  },
+  socials: [
+    { id: 'github', label: 'GitHub', url: 'https://github.com/myzznhyy', value: 'myzznhyy' },
+    { id: 'discord', label: 'Discord', url: 'https://discord.com/users/1484045893488349254', value: 'Nova Inovation' },
+    { id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@nova_.2707', value: '@nova_.2707' },
+    { id: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/nova1312313/', value: 'nova1312313' },
+    { id: 'mail', label: 'Email', url: 'mailto:novainovationx@gmail.com', value: 'novainovationx@gmail.com' },
+  ],
+  setup: {
+    title: 'My creative corner',
+    note: 'Concept 3D minh họa — chưa phải cấu hình máy thực tế của mình.',
+    hardware: [],
+  },
+  skillsLabel: 'Tự đánh giá nháp · đang học',
+  // Not a verified skill test or a claim of measured expertise. All values stay below 20%.
+  skills: [
+    { name: 'JavaScript', percent: 18 },
+    { name: 'HTML/CSS', percent: 16 },
+    { name: 'Git', percent: 14 },
+    { name: 'Python', percent: 12 },
+    { name: 'Three.js', percent: 8 },
+  ],
+  projects: [
+    { title: 'OwO Tool', description: 'Chi tiết và demo đang chờ bổ sung.' },
+    {
+      title: 'Leno Cloud',
+      description: 'Website · Liên kết do mình cung cấp.',
+      url: 'https://leno-cloud.vercell.app',
+      note: 'Đường dẫn đã cung cấp cần được xác nhận lại.',
+    },
+    { title: 'Reg Token Discord', description: 'Chi tiết và demo đang chờ bổ sung.' },
+  ],
+  goals: [
+    { title: 'Someone to share the road', description: 'Tìm một người để yêu thương và cùng đồng hành.' },
+    { title: '> 30 triệu VND / tháng', description: 'Phấn đấu đạt thu nhập hơn 30 triệu đồng mỗi tháng trong tương lai.' },
+  ],
+};
+export { profile };

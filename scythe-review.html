@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova — Forward scythe slash / no spin</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/nova-mark.svg" />
+    <style>
+      #scythe-review-replay{position:fixed;inset:0;place-content:center;color:#ddd2ee;background:#060608;font:14px system-ui;letter-spacing:.1em}
+      #scythe-review-replay:not([hidden]){display:grid}
+    </style>
+  </head>
+  <body>
+    <a id="scythe-review-replay" href="?live=1" hidden>↻ XEM LẠI CÚ CHÉM TỚI</a>
+    <script type="module">
+      import markup from './index.html?raw';
+      import './src/styles/fonts.css';
+      import './src/styles/site.css';
+      import './src/styles/nova.css';
+      import './src/styles/cinematic.css';
+      import {createRiftIntro} from './src/rift-intro.js';
+
+      // The dedicated review build reuses the real entrance markup and renderer.
+      const template=new DOMParser().parseFromString(markup,'text/html');
+      document.body.append(template.getElementById('page-loader-screen'));
+      const live=new URLSearchParams(location.search).has('live');
+      window.__scytheReview=createRiftIntro({inspection:!live,onEnter:()=>{
+        document.body.classList.add('entered');
+        document.getElementById('scythe-review-replay').hidden=false;
+      }});
+      window.__scytheReview.setModelReady();
+    </script>
+  </body>
+</html>

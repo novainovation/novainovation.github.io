@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15191c">
+<title>Nova — Vehicle Atelier</title><link rel="icon" href="/assets/icons/nova-mark.svg"><script type="module" src="/src/vehicle-lab/showroom.js"></script></head>
+<body>
+  <canvas id="atelier-canvas" aria-label="Bản dựng xe 3D — kéo để xoay, cuộn để zoom"></canvas>
+  <header class="atelier-header"><div><span class="overline">NOVA / VEHICLE ATELIER</span><span class="atelier-status">STANDALONE STUDY · NOT ON THE MAIN SITE</span></div><button type="button" id="clean-ui" title="Ẩn/hiện giao diện (H)">Ẩn UI <kbd>H</kbd></button></header>
+  <aside class="atelier-panel">
+    <div class="overline">01 / SELECT A STUDY</div>
+    <div class="model-tabs" role="group" aria-label="Chọn xe"><button type="button" data-model="supplied">Your Koenigsegg</button><button type="button" data-model="jesko">Jesko / Silver</button><button type="button" data-model="nocturne" class="active">Nocturne / Black</button></div>
+    <h1 id="model-title">NOCTURNE GT</h1><p class="model-subtitle" id="model-subtitle">NOVA ORIGINAL / OBSIDIAN BLACK</p><p class="model-description" id="model-description"></p>
+    <div class="panel-rule"></div><div class="overline">02 / INSPECTION VIEWS</div>
+    <div class="view-grid" role="group" aria-label="Góc kiểm tra 3D">
+      <button type="button" data-view="front-quarter" class="active">Front ¾</button><button type="button" data-view="rear-quarter">Rear ¾</button>
+      <button type="button" data-view="side">Side</button><button type="button" data-view="front">Front</button>
+      <button type="button" data-view="rear">Rear</button><button type="button" data-view="roof">Roof / joins</button>
+      <button type="button" data-view="cockpit">Driver POV</button><button type="button" data-view="passenger">Cabin overview</button>
+      <button type="button" data-view="door">Door detail</button><button type="button" data-view="seat">Seat / console</button>
+    </div>
+    <div class="panel-rule"></div><div class="overline">03 / SURFACE & LIGHT</div>
+    <div class="control-row"><label for="finish">Surface</label><select id="finish"><option value="paint">Paint / PBR</option><option value="clay">Neutral clay</option><option value="wire">Wireframe</option></select></div>
+    <div class="control-row"><label for="light">Light rig</label><select id="light"><option value="studio">Neutral studio</option><option value="raking">Raking / defect check</option></select></div>
+    <label class="check-row"><input type="checkbox" id="rotate-model"> Turntable · 24 FPS cap</label>
+    <button type="button" class="export-model" id="export-model">Export this study · .GLB ↗</button>
+    <p class="lab-note">Kéo xoay ngoại thất · cuộn để zoom. Trong cabin, kéo để nhìn quanh tại đúng vị trí người lái. Xe chưa được gắn vào portfolio.</p>
+  </aside>
+  <div class="view-label"><span class="overline" id="view-kicker">DESIGN STUDY / 01</span><strong id="view-label">Front three-quarter</strong></div>
+  <footer class="atelier-footer"><span id="model-stats">Preparing the modelling study…</span><span id="draw-state">IDLE RENDERING</span></footer>
+  <div class="lab-loader" id="lab-loader"><span>NOVA ATELIER</span><p>Building the separate 3D study…</p></div>
+</body></html>

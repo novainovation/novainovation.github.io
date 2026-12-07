@@ -1,0 +1,14 @@
+node_modules/
+tools/rea/node_modules/
+dist/
+dist-vehicle-lab/
+dist-scythe-review/
+dist-cabin-review/
+evidence/
+tools/
+dist.rar
+.env
+.env.*
+!.env.example
+.vite/
+*.log

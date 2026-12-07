@@ -1,0 +1,48 @@
+{
+  "name": "nova-inovation-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nova Inovation portfolio with a click-armed 3D scythe and the user-supplied Koenigsegg cinematic",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "preview:main": "vite preview --host 127.0.0.1 --port 5192 --strictPort",
+    "test": "node --test scripts/test-cinema-math.mjs scripts/test-supplied-koenigsegg.mjs",
+    "test:browser": "node scripts/verify-cinema.mjs",
+    "test:visual": "node scripts/compare.mjs",
+    "test:geometry": "node scripts/measure.mjs",
+    "test:truck:visual": "node scripts/review-main-koenigsegg.mjs",
+    "test:cinematic": "node scripts/review-main-koenigsegg.mjs",
+    "test:vehicle:review": "node scripts/review-main-koenigsegg.mjs",
+    "assets:verify": "node scripts/check-assets.mjs",
+    "lab:dev": "vite --config vite.lab.config.js",
+    "lab:build": "vite build --config vite.lab.config.js",
+    "lab:preview": "vite preview --config vite.lab.config.js --host 127.0.0.1 --port 5189 --strictPort",
+    "lab:test": "node --test scripts/test-vehicle-surfaces.mjs",
+    "lab:review": "node scripts/review-vehicle-lab.mjs",
+    "lab:review:import": "node scripts/review-imported-koenigsegg.mjs",
+    "scythe:dev": "vite --config vite.scythe.config.js",
+    "scythe:build": "vite build --config vite.scythe.config.js",
+    "scythe:preview": "vite preview --config vite.scythe.config.js --host 127.0.0.1 --port 5191 --strictPort",
+    "scythe:review": "node scripts/review-scythe-swing.mjs",
+    "cabin:dev": "vite --config vite.cabin.config.js",
+    "cabin:build": "vite build --config vite.cabin.config.js",
+    "cabin:review": "node scripts/review-luxury-cabin.mjs"
+  },
+  "devDependencies": {
+    "@babel/generator": "^8.1.5",
+    "@babel/parser": "^8.1.5",
+    "@babel/traverse": "^8.1.5",
+    "@babel/types": "^8.1.5",
+    "pixelmatch": "^7.1.0",
+    "playwright": "^1.57.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.7.4",
+    "vite": "^6.4.1"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

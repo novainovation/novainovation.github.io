@@ -1,0 +1,215 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile}from'node:fs/promises';
+import {dirname}from'node:path';
+import {launchBrowser,ready,scrollToScene,waitForNav}from'./nova-browser-utils.mjs';
+
+const base=process.env.LOCAL_URL||'http://localhost:5173/';
+const file=process.env.VERIFICATION_FILE||'evidence/koenigsegg-main/verification.json';
+await mkdir(dirname(file),{recursive:true});
+const results=[],browser=await launchBrowser();
+async function save(complete=false){await writeFile(file,JSON.stringify({base,complete,passed:results.filter(x=>x.passed).length,failed:results.filter(x=>!x.passed).length,results},null,2));}
+async function check(name,fn){
+  try{const detail=await fn();results.push({name,passed:true,detail});console.log(`PASS ${name}`);}
+  catch(e){results.push({name,passed:false,error:e.message});console.error(`FAIL ${name}: ${e.message}`);}
+  await save();
+}
+try{
+  const context=await browser.newContext({viewport:{width:1280,height:800},deviceScaleFactor:1,hasTouch:false,permissions:['clipboard-read','clipboard-write']});
+  await context.addInitScript(()=>Object.defineProperty(navigator,'maxTouchPoints',{get:()=>0}));
+  const page=await context.newPage(),errors=[],httpFailures=[],requests=[];
+  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  page.on('response',r=>{if(r.status()>=400)httpFailures.push({url:r.url(),status:r.status()});});page.on('request',r=>requests.push(r.url()));
+   await ready(page,base,false,{enter:false});
+   await check('3D scythe remains armed until a click; the main scene is not also animating',async()=>{
+     const before=await page.evaluate(()=>window.__novaPerf().framesRendered);
+     await page.evaluate(()=>new Promise(resolve=>{let n=0;function frame(){if(++n>50)resolve();else requestAnimationFrame(frame);}requestAnimationFrame(frame);}));
+     const intro=await page.evaluate(()=>window.__novaIntro());assert.equal(intro.phase,'awaiting-slash');assert.equal(intro.progress,0);
+     assert.equal(await page.evaluate(()=>window.__novaPerf().framesRendered),before);
+     assert.ok(intro.authoredParts>100&&intro.triangles>4000);assert.equal(intro.meshCount,6);return intro;
+   });
+    await check('The held scythe strikes forward without reversing or spinning around the grip',async()=>{
+      // Start observing before the click. Polling for a short strike phase can
+      // miss its beginning and falsely report too little travel on busy devices.
+      await page.evaluate(()=>{window.__novaStrikeCheck=new Promise(resolve=>{const results=[];function tick(){const s=window.__novaIntro();
+        results.push(s);if(s.phase==='complete')resolve(results);else requestAnimationFrame(tick);}tick();});});
+      await page.locator('[data-intro-start]').click();
+      const frames=await page.evaluate(()=>window.__novaStrikeCheck);await page.evaluate(()=>{delete window.__novaStrikeCheck;});
+      const samples=frames.filter(s=>s.phase==='slash'),loaded=frames.findLast(s=>s.poseStep==='loaded'),impact=frames.find(s=>s.progress>=.47&&s.phase!=='complete');
+      assert.ok(samples.length>4);assert.ok(samples.every(s=>s.poseErrorPx<1.5&&s.shaftHead.x>s.shaftTail.x&&s.cut===0));
+      assert.ok(loaded&&impact);assert.ok(impact.grip[2]-loaded.grip[2]>3.4);
+      for(let axis=0;axis<3;axis++)assert.ok(Math.max(...frames.filter(s=>s.rotation).map(s=>s.rotation[axis]))-Math.min(...frames.filter(s=>s.rotation).map(s=>s.rotation[axis]))<.3);
+      return {samples:samples.length,maxPoseErrorPx:Math.max(...samples.map(s=>s.poseErrorPx)),forwardGripTravel:impact.grip[2]-loaded.grip[2]};
+   });
+   await check('Entrance completes and disposes its temporary renderer',async()=>{
+     await page.waitForFunction(()=>document.body.classList.contains('entered'));
+     const intro=await page.evaluate(()=>window.__novaIntro());assert.equal(intro.phase,'complete');assert.equal(intro.rendererDisposed,true);return intro;
+  });
+  await check('Ten chapters in the intended order',async()=>{
+    assert.deepEqual(await page.locator('.sector').evaluateAll(es=>es.map(e=>e.id)),['sector-01','sector-about','sector-02','sector-skills','sector-03','sector-transform','sector-walk','sector-depart','sector-goals','sector-04']);
+  });
+  await check('Confirmed identity, role, melancholy tagline and metadata',async()=>{
+    assert.equal(await page.locator('h1').innerText(),'Nova Inovation');assert.equal(await page.locator('.identity-sub').innerText(),'Developer and Gamer');
+    assert.equal(await page.locator('.identity-tagline').innerText(),'Still building. Still missing you.');assert.match(await page.title(),/Nova Inovation/);
+    assert.doesNotMatch(await page.locator('body').innerText(),/Hwight|Gia Hoài|The Command Line|mctiers|Minecraft|500\+/i);
+  });
+  await check('All five contacts remain exactly as supplied',async()=>{
+    assert.deepEqual(await page.locator('.connect-grid a').evaluateAll(es=>es.map(e=>e.href)),['https://github.com/myzznhyy','https://discord.com/users/1484045893488349254','https://www.tiktok.com/@nova_.2707','https://www.facebook.com/nova1312313/','mailto:novainovationx@gmail.com']);
+  });
+  await check('Learning percentages are all below 20 and explicitly marked draft',async()=>{
+    assert.deepEqual(await page.locator('.skill-pct').allTextContents(),['18%','16%','14%','12%','8%']);assert.match(await page.locator('.nova-draft-label').innerText(),/nháp.*đang học/);
+  });
+  await check('Three project cards without invented capabilities or missing-link buttons',async()=>{
+    assert.deepEqual(await page.locator('.nova-project-card h3').allTextContents(),['OwO Tool','Leno Cloud','Reg Token Discord']);
+    assert.equal(await page.locator('.nova-project-card a').count(),1);assert.equal(await page.locator('.nova-project-card a').getAttribute('href'),'https://leno-cloud.vercell.app');
+    assert.match(await page.locator('.nova-project-note').innerText(),/xác nhận/);
+  });
+  await check('Relationship and >30m VND income are future goals, not achievements',async()=>{
+    assert.match(await page.locator('.nova-goal-list').innerText(),/yêu thương/);assert.match(await page.locator('.nova-goal-list').innerText(),/> 30 triệu/);assert.match(await page.locator('.nova-future-note').innerText(),/không phải thu nhập hiện tại/);
+  });
+  await check('Unavailable avatar uses the local Nova mark, not a guessed person',async()=>{
+    assert.equal(await page.locator('.nova-avatar').getAttribute('src'),'/assets/icons/nova-mark.svg');
+  });
+   await check('The main site opens inside the supplied model with separately fitted black/red luxury trim',async()=>{
+     const p=await page.evaluate(()=>window.__novaPerf());assert.equal(p.vehicle.id,'koenigsegg-supplied');
+     assert.equal(p.vehicleMotion.transform,0);assert.ok(p.vehicleMotion.cameraPosition.z<.02&&p.vehicleMotion.cameraPosition.y<1.02);
+     assert.equal(p.vehicle.cabin.cameraAvailable,true);assert.equal(p.vehicle.cabin.sourceFitted,true);assert.equal(p.vehicle.cabin.seatCount,2);
+     assert.equal(p.vehicle.cabin.palette.nappa,'#721321');assert.equal(p.vehicle.cabin.palette.charcoal,'#111317');
+     assert.equal(p.vehicle.cabin.palette.stitch,'#b9283a');assert.equal(p.vehicle.cabin.palette.ambient,'#f0253d');
+     assert.equal(p.vehicle.triangles,127052);assert.equal(p.vehicle.meshCount,11);
+     assert.equal(await page.locator('#hud-cam-label').innerText(),'KOENIGSEGG · LUXURY CABIN');return p.vehicle;
+  });
+  await check('Driver, Lounge and Seats controls inspect the actual cabin without swapping the car',async()=>{
+    const uuid=await page.evaluate(()=>window.__novaPerf().vehicle.assemblyUUID);
+    await page.locator('[data-cabin-view="passenger"]').click();
+    await page.waitForFunction(()=>window.__novaPerf().vehicleMotion.cameraPosition.x<-.35);
+    assert.equal(await page.evaluate(()=>window.__novaPerf().cabinView),'passenger');
+    await page.locator('[data-cabin-view="seats"]').click();await page.waitForFunction(()=>window.__novaPerf().vehicleMotion.cameraPosition.z>.48);
+    assert.equal(await page.evaluate(()=>window.__novaPerf().vehicle.assemblyUUID),uuid);
+    await page.locator('[data-cabin-view="driver"]').click();await page.waitForFunction(()=>window.__novaPerf().vehicleMotion.cameraPosition.z<-.08);
+    assert.equal(await page.locator('[data-cabin-view="driver"]').getAttribute('aria-pressed'),'true');
+  });
+  await check('Desktop rendering uses a 24/30 FPS cap and DPR no higher than 1.25',async()=>{
+    const p=await page.evaluate(()=>window.__novaPerf());assert.ok(['desktop','low-desktop'].includes(p.tier));assert.equal(p.targetFps,p.tier==='desktop'?30:24);assert.ok(p.dpr<=1.25);return {tier:p.tier,targetFps:p.targetFps,dpr:p.dpr};
+  });
+  await check('The studio renderer is lazy, not constructed on the hero screen',async()=>{assert.equal(await page.evaluate(()=>typeof window.__novaSetup),'undefined');});
+  await check('The imported front-wheel steering responds to pointer input',async()=>{
+    await page.mouse.move(1220,400);await page.waitForFunction(()=>window.__novaPerf().vehicleMotion.steeringAngle>.06);await page.mouse.move(640,400);
+  });
+  await check('HUD keyboard/button controls restore the interface and wake the renderer',async()=>{
+    await page.keyboard.press('h');assert.equal(await page.locator('#toggle-hud-btn').getAttribute('aria-pressed'),'true');
+    await page.keyboard.press('Escape');assert.equal(await page.locator('#toggle-hud-btn').getAttribute('aria-pressed'),'false');
+    await page.locator('#toggle-hud-btn').click();await page.locator('#hud-restore-btn').click();assert.equal(await page.locator('#toggle-hud-btn').getAttribute('aria-pressed'),'false');
+  });
+   await check('Audio button reflects actual playback state',async()=>{
+    const before=await page.evaluate(()=>{const a=document.querySelector('#audio');return !a.paused&&!a.muted;});await page.locator('#mute').click();
+    await page.waitForFunction(before=>{const a=document.querySelector('#audio');return (!a.paused&&!a.muted)!==before;},before);
+   });
+   await check('All widgets use clear glass rather than a 22px frosted backdrop',async()=>{
+     const widgets=await page.locator('.stealth-card,.cinema-caption,.stealth-nav-pill,.island').evaluateAll(es=>es.map(e=>({
+       glass:e.classList.contains('glass'),filter:getComputedStyle(e).backdropFilter,background:getComputedStyle(e).backgroundColor})));
+     assert.ok(widgets.length>15);assert.ok(widgets.every(w=>w.glass&&!/blur/.test(w.filter)));return widgets.length;
+   });
+   await check('Music island expands, switches surfaces and preserves playback control',async()=>{
+     await page.locator('.island-compact').click();assert.equal(await page.locator('.island-panel').isVisible(),true);
+     await page.locator('[data-theme-btn="fusion"]').click();assert.equal(await page.locator('html').getAttribute('data-glass-theme'),'fusion');
+     await page.locator('[data-theme-btn="liquid"]').click();assert.equal(await page.locator('html').getAttribute('data-glass-theme'),'liquid');
+     const before=await page.evaluate(()=>document.getElementById('audio').paused);await page.locator('[data-island-play]').click();
+     await page.waitForFunction(before=>document.getElementById('audio').paused!==before,before);
+     await page.locator('.island-compact').click();
+   });
+  await check('Studio nav creates the illustrative 3D setup and preserves its controls',async()=>{
+    await page.locator('[data-scroll-target="#sector-02"]').click();await waitForNav(page,'#sector-02');await page.waitForFunction(()=>window.__novaSetup?.());
+    assert.equal(await page.locator('.dock-link.active').getAttribute('data-idx'),'1');assert.match(await page.locator('.nova-studio-copy').innerText(),/chưa phải cấu hình máy thực tế/);
+    for(const view of ['screen','orbit','desk']){await page.locator(`[data-setup-view="${view}"]`).click();assert.equal(await page.evaluate(()=>window.__novaSetup().view),view);}
+  });
+  await check('Setup pointer drag rotates the model',async()=>{
+    const b=await page.locator('#setup-canvas').boundingBox(),before=await page.evaluate(()=>window.__novaSetup().yaw);
+    await page.mouse.move(b.x+b.width*.4,b.y+b.height*.5);await page.mouse.down();await page.mouse.move(b.x+b.width*.6,b.y+b.height*.5,{steps:6});await page.mouse.up();
+    await page.waitForFunction(before=>Math.abs(window.__novaSetup().yaw-before)>.1,before);
+  });
+  await check('Static setup view stops rendering after it settles',async()=>{
+    await page.waitForFunction(()=>window.__novaSetup().idlePaused);const a=await page.evaluate(()=>window.__novaSetup().framesRendered);await page.waitForTimeout(500);assert.equal(await page.evaluate(()=>window.__novaSetup().framesRendered),a);
+  });
+   const originalAssembly=await page.evaluate(()=>window.__novaPerf().vehicle.assemblyUUID);let roadRig;
+   await check('Exterior retains the supplied body and all four independently turning wheels',async()=>{
+     await scrollToScene(page,.26);roadRig=await page.evaluate(()=>window.__novaPerf().vehicleRig);const p=await page.evaluate(()=>window.__novaPerf());
+     assert.equal(p.vehicleMotion.transform,0);assert.equal(p.vehicle.wheelCount,4);assert.equal(p.vehicle.imported,true);
+     assert.equal(p.vehicle.meshCount,11);assert.deepEqual(p.vehicleRig.map(w=>w.name),['FL','FR','RL','RR']);
+    const before=p.vehicleMotion.wheelRotation;await page.mouse.move(630,390);await page.waitForFunction(a=>window.__novaPerf().vehicleMotion.wheelRotation>a+.1,before);
+  });
+   await check('Sprint readiness progresses without inventing aero flaps, changing the mesh or stopping the road',async()=>{
+    await scrollToScene(page,.58);const p=await page.evaluate(()=>window.__novaPerf());assert.equal(p.vehicle.assemblyUUID,originalAssembly);assert.ok(p.vehicleMotion.driveBlend>.49&&p.vehicleMotion.driveBlend<.51);
+     assert.equal(p.vehicleMotion.transform,0);assert.equal(p.vehicleMotion.aero,0);assert.equal(p.vehicle.activeAero,false);
+     assert.deepEqual(p.vehicleRig.map(w=>w.position),roadRig.map(w=>w.position));
+    await page.mouse.move(620,390);await page.waitForFunction(a=>window.__novaPerf().vehicleMotion.roadTravel>a+.5,p.vehicleMotion.roadTravel);
+    assert.ok(await page.evaluate(()=>window.__novaPerf().vehicleMotion.wheelRotation)>p.vehicleMotion.wheelRotation);
+     assert.equal(p.vehicleMotion.flight,0);
+  });
+   await check('Full VMAX mode keeps all four car wheels spinning rather than freezing them',async()=>{
+    await scrollToScene(page,.72);const a=await page.evaluate(()=>window.__novaPerf().vehicleMotion);await scrollToScene(page,.73);const b=await page.evaluate(()=>window.__novaPerf().vehicleMotion);
+     assert.equal(b.driveBlend,1);assert.ok(b.runPhase>a.runPhase);assert.equal(b.flight,0);assert.ok(b.speedKmh>a.speedKmh);
+     assert.ok(b.wheelRotation>a.wheelRotation+.1);
+  });
+   await check('Sprint stays grounded and the same imported assembly is retained',async()=>{
+    await scrollToScene(page,.751);const a=await page.evaluate(()=>window.__novaPerf().vehicleMotion);await scrollToScene(page,.762);const b=await page.evaluate(()=>window.__novaPerf().vehicleMotion);
+     assert.equal(a.flight,0);assert.equal(b.flight,0);assert.equal(await page.evaluate(()=>window.__novaPerf().vehicle.assemblyUUID),originalAssembly);
+  });
+  await check('Idle main scene stops drawing and freezes the scroll-authored run pose',async()=>{
+    await page.waitForFunction(()=>window.__novaPerf().idlePaused,{},{timeout:15000});const a=await page.evaluate(()=>window.__novaPerf());await page.waitForTimeout(650);const b=await page.evaluate(()=>window.__novaPerf());
+    assert.equal(b.framesRendered,a.framesRendered);assert.equal(b.vehicleMotion.runPhase,a.vehicleMotion.runPhase);assert.equal(await page.evaluate(()=>window.__novaSetup().visible),false);return {framesBefore:a.framesRendered,framesAfter:b.framesRendered};
+  });
+   await check('Camera circles from the front of the supplied Koenigsegg to its rear',async()=>{
+     await scrollToScene(page,.735);const a=await page.evaluate(()=>window.__novaPerf().vehicleMotion.cameraPosition);await scrollToScene(page,.89);const b=await page.evaluate(()=>window.__novaPerf().vehicleMotion.cameraPosition);assert.ok(a.z>5&&b.z<-5);return {front:a,rear:b};
+  });
+   await check('Rear departure accelerates away along the road and eventually hides the car',async()=>{
+    await scrollToScene(page,.93);const a=await page.evaluate(()=>window.__novaPerf().vehicleMotion);await scrollToScene(page,.96);const b=await page.evaluate(()=>window.__novaPerf().vehicleMotion);
+    assert.ok(b.position.z>a.position.z+40);assert.ok(b.cameraPosition.z<0);await scrollToScene(page,1);assert.equal(await page.evaluate(()=>window.__novaPerf().vehicleMotion.visible),false);
+  });
+   await check('Reverse scroll restores the same supplied vehicle and decorated cabin',async()=>{
+    await scrollToScene(page,.26);let p=await page.evaluate(()=>window.__novaPerf());assert.equal(p.vehicleMotion.transform,0);assert.equal(p.vehicle.assemblyUUID,originalAssembly);
+     assert.equal(p.vehicleMotion.driveBlend,0);await scrollToScene(page,0);assert.equal(await page.locator('#hud-cam-label').innerText(),'KOENIGSEGG · LUXURY CABIN');
+  });
+  await check('Contact nav, UID copy and signature replay remain functional',async()=>{
+     await page.locator('[data-scroll-target="#sector-04"]').click();await waitForNav(page,'#sector-04');await page.locator('[data-copy]').click();assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'1484045893488349254');
+    const old=await page.locator('.nova-signature-svg').elementHandle();await page.locator('#nova-signature-stage').hover();assert.equal(await old.evaluate(e=>e.isConnected),false);
+  });
+   await check('Runtime resources remain local without the old model or previous-owner images',async()=>{
+     assert.deepEqual(requests.filter(url=>!url.startsWith(base)&&!url.startsWith('data:')&&!url.startsWith('blob:')),[]);
+     assert.ok(!requests.some(url=>/model\.glb|hwightvn|server-icon|avatar-discord|spider-logo|capes\//.test(url)));
+     assert.equal(requests.filter(url=>url.endsWith('/assets/3d/koenigsegg-supplied/koenigsegg.glb')).length,1);
+  });
+  await check('Desktop has no captured console/page/HTTP errors or horizontal overflow',async()=>{
+    assert.deepEqual(errors,[]);assert.deepEqual(httpFailures,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  });
+  await context.close();
+
+  // A single mobile context, after desktop closes. Never parallelize WebGL tests.
+  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:1});
+  await mobile.addInitScript(()=>Object.defineProperty(navigator,'maxTouchPoints',{get:()=>5}));const phone=await mobile.newPage();await ready(phone,base,true);
+  await check('Touch portrait shows the orientation gate without rendering either 3D scene',async()=>{
+    assert.equal(await phone.locator('#rotate-device-gate').getAttribute('aria-hidden'),'false');const a=await phone.evaluate(()=>window.__novaPerf().framesRendered);await phone.waitForTimeout(400);assert.equal(await phone.evaluate(()=>window.__novaPerf().framesRendered),a);assert.equal(await phone.evaluate(()=>typeof window.__novaSetup),'undefined');
+  });
+   await phone.setViewportSize({width:844,height:390});await phone.waitForFunction(()=>window.__novaIntro().phase==='awaiting-slash');
+   await phone.locator('[data-intro-start]').click();await phone.waitForFunction(()=>document.body.classList.contains('entered'));
+   await check('Mobile landscape uses a 24 FPS cap and supports sprint/reverse',async()=>{
+      assert.ok(await phone.evaluate(()=>window.__novaIntro().poseErrorPx)<1.5);
+    assert.equal(await phone.locator('#rotate-device-gate').getAttribute('aria-hidden'),'true');await scrollToScene(phone,.78);let p=await phone.evaluate(()=>window.__novaPerf());assert.equal(p.targetFps,24);assert.ok(p.dpr<=1);assert.equal(p.vehicleMotion.driveBlend,1);assert.equal(p.vehicle.id,'koenigsegg-supplied');
+    await scrollToScene(phone,0);assert.equal(await phone.evaluate(()=>window.__novaPerf().vehicleMotion.transform),0);assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  });
+  await mobile.close();
+  const reduced=await browser.newContext({viewport:{width:1152,height:720},reducedMotion:'reduce',hasTouch:false});const quiet=await reduced.newPage();await ready(quiet,base);
+   await check('Reduced-motion entrance preserves clear glass and does not allocate the scythe renderer',async()=>{
+     assert.equal(await quiet.evaluate(()=>window.__novaIntro().rendererDisposed),true);assert.equal(await quiet.evaluate(()=>window.__novaIntro().reducedMotion),true);
+     assert.ok(await quiet.locator('.stealth-card').first().evaluate(e=>e.classList.contains('glass')));
+   });
+   await check('Enter performs the slash and Escape supports keyboard skip',async()=>{
+     await quiet.emulateMedia({reducedMotion:'no-preference'});await quiet.reload({waitUntil:'domcontentloaded'});
+     await quiet.waitForFunction(()=>window.__novaIntro().phase==='awaiting-slash');await quiet.keyboard.press('Enter');
+     await quiet.waitForFunction(()=>document.body.classList.contains('entered'));assert.equal(await quiet.evaluate(()=>window.__novaIntro().skipped),false);
+     await quiet.reload({waitUntil:'domcontentloaded'});await quiet.keyboard.press('Escape');await quiet.waitForFunction(()=>document.body.classList.contains('entered'));
+    assert.equal(await quiet.evaluate(()=>window.__novaIntro().skipped),true);assert.equal(await quiet.locator('#page-loader-screen').count(),0);
+  });
+  await reduced.close();
+}catch(e){results.push({name:'Browser suite setup/completion',passed:false,error:e.stack});console.error(e);}
+finally{await browser.close();await save(true);}
+const failed=results.filter(x=>!x.passed).length;console.log(`${results.length-failed}/${results.length} checks passed`);if(failed)process.exitCode=1;

@@ -1,0 +1,141 @@
+/** User-supplied GLB, using the main site's existing Three.js engine/loader. */
+import { Sv as GLTFLoader, ai as Box3, z as Vector3, zt as Group } from './vendor/three.js';
+import { sampleAction } from './cinematic-math.js';
+import { createLuxuryCabin } from './luxury-cabin.js';
+
+export const SUPPLIED_VEHICLE_URL = '/assets/3d/koenigsegg-supplied/koenigsegg.glb';
+export const SUPPLIED_VEHICLE_ID = 'koenigsegg-supplied';
+
+export async function createSuppliedKoenigsegg({ onProgress } = {}) {
+  const gltf = await new GLTFLoader().loadAsync(SUPPLIED_VEHICLE_URL, onProgress);
+  return prepareSuppliedKoenigsegg(gltf);
+}
+
+/** Also accepts a parsed GLB for geometry/rig tests without a browser renderer. */
+export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
+  const root = new Group();
+  root.name = 'Nova_Supplied_Koenigsegg';
+  const assembly = gltf.scene;
+  const geometries = new Set(), materials = new Set(), textures = new Set();
+  let cabin=null,glassMesh=null,sourceGlass=null,insideGlass=null;
+  assembly.traverse(object => {
+    if (!object.isMesh) return;
+    geometries.add(object.geometry);
+    for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
+      materials.add(material);
+      for (const value of Object.values(material)) if (value?.isTexture) textures.add(value);
+    }
+    object.castShadow = true;
+    object.receiveShadow = true;
+  });
+  const dispose = () => {
+    cabin?.dispose();
+    geometries.forEach(geometry => geometry.dispose());
+    materials.forEach(material => material.dispose());
+    textures.forEach(texture => texture.dispose());
+    root.clear();
+  };
+
+  try {
+    root.add(assembly);
+    // Source nose is +X. The portfolio highway and cameras use forward +Z.
+    assembly.rotation.y = -Math.PI / 2;
+    root.updateMatrixWorld(true);
+    let bounds = new Box3().setFromObject(root);
+    const size = bounds.getSize(new Vector3());
+    if (!Number.isFinite(size.length()) || Math.max(size.x, size.z) <= 0) {
+      throw new Error('Supplied Koenigsegg has invalid geometry bounds');
+    }
+    assembly.scale.multiplyScalar(4.7 / Math.max(size.x, size.z));
+    root.updateMatrixWorld(true);
+    bounds = new Box3().setFromObject(root);
+    const center = bounds.getCenter(new Vector3());
+    assembly.position.sub(new Vector3(center.x, bounds.min.y, center.z));
+    root.updateMatrixWorld(true);
+
+    const wheels = ['FL', 'FR', 'RL', 'RR'].map(name => {
+      const mesh = assembly.getObjectByName(name);
+      if (!mesh?.isMesh) throw new Error(`Missing supplied wheel: ${name}`);
+      const wheelBounds = new Box3().setFromObject(mesh);
+      const wheelCenter = wheelBounds.getCenter(new Vector3());
+      const wheelSize = wheelBounds.getSize(new Vector3());
+      // Source origins are not wheel centres. Bake the unchanged wheel surface
+      // into the normalized frame, then spin about its measured axle, not the body.
+      const geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
+      geometry.translate(-wheelCenter.x, -wheelCenter.y, -wheelCenter.z);
+      geometries.add(geometry);
+      mesh.geometry = geometry;
+      mesh.removeFromParent();
+      mesh.position.set(0, 0, 0);
+      mesh.quaternion.identity();
+      mesh.scale.set(1, 1, 1);
+      const pivot = new Group(), spin = new Group();
+      pivot.name = `${name}_steering_pivot`;
+      spin.name = `${name}_axle_spin`;
+      pivot.position.copy(wheelCenter);
+      root.add(pivot);
+      pivot.add(spin);
+      spin.add(mesh);
+      return { name, obj: spin, pivot, mesh, front: name[0] === 'F', axis: 'x', sign: 1,
+        radius: (wheelSize.y + wheelSize.z) / 4 };
+    });
+    root.updateMatrixWorld(true);
+    bounds = new Box3().setFromObject(root);
+    let triangles = 0, meshCount = 0;
+    root.traverse(object => {
+      if (!object.isMesh) return;
+      meshCount++;
+      triangles += (object.geometry.index?.count ?? object.geometry.attributes.position.count) / 3;
+    });
+    const state = { transform: 0, aero: 0, driveBlend: 0, run: 0, phase: 0,
+      leftHip: 0, rightHip: 0, supportHeight: 0, flight: 0 };
+    const stats = {
+      id: SUPPLIED_VEHICLE_ID, imported: true, source: 'Koenigsegg_alterado.blend',
+      asset: SUPPLIED_VEHICLE_URL, assemblyUUID: root.uuid,
+      style: 'User-supplied dark Koenigsegg model; original body and four separate wheels',
+      wheelCount: wheels.length, axles: 2, partCount: 5, meshCount, triangles,
+      materialCount: materials.size, activeAero: false,
+      authoredLength: bounds.max.z - bounds.min.z,
+      bounds: { min: bounds.min.toArray(), max: bounds.max.toArray(), size: bounds.getSize(new Vector3()).toArray() },
+      cabin: { verified: false, cameraAvailable: false },
+    };
+    if(decorate){cabin=createLuxuryCabin({source:root});root.add(cabin.group);stats.cabin=cabin.stats;stats.totalTriangles=triangles+cabin.stats.triangles;}
+    glassMesh=root.getObjectsByProperty('isMesh',true).find(mesh=>mesh.material.name==='Window Glass');
+    if(glassMesh){
+      sourceGlass=glassMesh.material;insideGlass=sourceGlass.clone();materials.add(insideGlass);
+      insideGlass.name='Luxury_cabin_optical_view';insideGlass.transmission=0;insideGlass.transparent=true;
+      insideGlass.opacity=.035;insideGlass.depthWrite=false;insideGlass.envMapIntensity=.08;
+    }
+    return {
+      group: root, wheels, stats, state, cabin,
+      setCabinMode(inside){cabin?.setMode(inside);if(glassMesh)glassMesh.material=inside&&cabin?insideGlass:sourceGlass;},
+      getCabinGlassOpacity(){return glassMesh?.material.opacity??1;},
+      updateCabin(speed,rpm,gear){cabin?.update(speed,rpm,gear);},
+      attachments: {
+        headlights: [[-.78, .61, 2.10], [.78, .61, 2.10]],
+        taillights: [[-.72, .77, -2.02], [.72, .77, -2.02]],
+        exhaust: [0, .39, -2.24],
+      },
+      updateSteering(angle = 0) {
+        const steering = Math.max(-1, Math.min(1, angle)) * .10;
+        for (const wheel of wheels) if (wheel.front) wheel.pivot.rotation.y = steering;
+      },
+      updateTransform(progress) {
+        const action = sampleAction(progress);
+        // Chapter readiness is not a claim that this static source has active aero.
+        state.driveBlend = action.transform;
+        state.run = action.run;
+        state.phase = action.phase;
+      },
+      getRigState() {
+        return wheels.map(wheel => ({ name: wheel.name, front: wheel.front, radius: wheel.radius,
+          position: wheel.pivot.position.toArray(), rotation: wheel.obj.rotation.toArray().slice(0, 3),
+          steering: wheel.pivot.rotation.y }));
+      },
+      dispose,
+    };
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+}

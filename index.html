@@ -18,7 +18,7 @@
     <meta property="og:title" content="Nova Inovation" />
     <meta
       property="og:description"
-      content="Nova Inovation — a shadow-scythe entrance and a cinematic Koenigsegg Jesko Absolut journey."
+      content="Nova Inovation — a shadow-scythe entrance and a cinematic Koenigsegg night drive."
     />
     <meta property="og:image" content="/assets/icons/nova-social.svg" />
     <meta property="og:site_name" content="Nova Inovation" />
@@ -39,10 +39,7 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="/assets/index-Di8JO3Ol.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/animation-DTWvmW-n.js">
-    <link rel="modulepreload" crossorigin href="/assets/three-DIS7bfsO.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-CG_5bwNT.css">
+    <script type="module" src="/src/main.js"></script>
   </head>
   <body>
     <!-- Màn hình yêu cầu xoay ngang trên điện thoại (Stealth Dark Monochrome Gate) -->
@@ -117,7 +114,7 @@
         </h2>
         <p class="rotate-gate-desc">
           Xoay ngang màn hình để hiển thị đầy đủ thông tin và khám phá siêu xe
-          Jesko Absolut, khoang lái LHD và hành trình tương tác.
+          Koenigsegg cùng hành trình tương tác trên cao tốc đêm.
         </p>
         <button id="rotate-lock-btn" type="button" class="rotate-gate-btn mono">
           <span>Mở toàn màn hình ngang</span>
@@ -134,7 +131,17 @@
       <div class="rift-shutter rift-shutter-bottom"></div>
       <svg class="rift-seam" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" fill="none" stroke="#8b3dff" stroke-width="7"/><path pathLength="1" fill="none" stroke="#efe4ff" stroke-width="1.6"/></svg>
       <canvas id="rift-canvas" aria-hidden="true"></canvas>
-      <svg class="rift-fallback" viewBox="0 0 400 440" aria-hidden="true"><path d="M156 98 Q302 34 358 153 Q295 87 166 123 L136 386" fill="#1b1927" stroke="#9285ae" stroke-width="5"/><path d="m159 104-21 282" stroke="#9e60f3" stroke-width="3"/></svg>
+      <svg class="rift-fallback" viewBox="0 0 760 400" aria-hidden="true">
+        <path d="M101 69 642 255" fill="none" stroke="#64677b" stroke-width="10" stroke-linecap="round"/>
+        <path d="M101 69 642 255" fill="none" stroke="#20202d" stroke-width="6" stroke-linecap="round"/>
+        <path d="m80 54 23 6 13 16-17 1z" fill="#424152"/>
+        <path d="m250 120 68 24m79 27 66 23" fill="none" stroke="#0b0a10" stroke-width="13"/>
+        <path d="M640 251C500 285 352 277 149 250 305 352 538 365 675 284Z" fill="#20202d" stroke="#8c98b0" stroke-width="3"/>
+        <path d="M160 255C350 333 547 335 664 279" fill="none" stroke="#a882ff" stroke-width="2"/>
+        <path d="m656 245 26-19-9-25 35 21 7 27-29 23" fill="#20202d" stroke="#424152" stroke-width="3"/>
+        <path d="m638 235 31 14 14 21-31 12-30-11z" fill="#424152" stroke="#778397" stroke-width="3"/>
+        <path d="m653 251 11 4 3 12-11 6-9-9z" fill="#54178a" stroke="#a882ff" stroke-width="1.5"/>
+      </svg>
       <div class="rift-intro-copy"><h1>Nova Inovation</h1><p class="mono" data-rift-status role="status" aria-live="polite">FORGING THE NEXT CHAPTER</p><button type="button" class="rift-start mono" data-intro-start disabled>ĐANG CHUẨN BỊ…</button></div>
       <button type="button" class="rift-skip" data-intro-skip aria-label="Bỏ qua intro">SKIP INTRO ↗</button>
       <template id="archived-baseline-loader">
@@ -230,7 +237,7 @@
       </template>
     </div>
 
-    <!-- WebGL: Jesko Absolut cockpit / exterior / orbit / departure. -->
+    <!-- WebGL: supplied Koenigsegg / exterior / orbit / departure. -->
     <div id="webgl-stage" aria-hidden="true">
       <canvas id="hypercar-canvas"></canvas>
       <div class="stage-vignette"></div>
@@ -387,6 +394,9 @@
 
     <!-- Ten personal chapters interleaved with the supercar journey. -->
     <main id="app" class="app"></main>
+    <div id="cabin-view-controls" class="cabin-view-controls mono" role="group" aria-label="Góc xem cabin sang trọng">
+      <span>CABIN</span><button type="button" data-cabin-view="driver" aria-pressed="true">Driver</button><button type="button" data-cabin-view="passenger" aria-pressed="false">Lounge</button><button type="button" data-cabin-view="seats" aria-pressed="false">Seats</button>
+    </div>
 
     <!-- Thanh Chân Trang & Telemetry Mỏng 32px Liền Mạch -->
     <footer
@@ -405,7 +415,7 @@
           </span>
           <span class="tele-dot hide-md" aria-hidden="true"></span>
           <span class="tele-item tele-cam hide-md" id="hud-cam-label"
-            >NOVA · COCKPIT POV</span
+            >KOENIGSEGG · LUXURY CABIN</span
           >
           <span class="tele-dot hide-sm" aria-hidden="true"></span>
           <span class="tele-item hide-sm">
