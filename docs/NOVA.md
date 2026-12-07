@@ -23,8 +23,8 @@ seats, dashboard and steering remain; `src/luxury-cabin.js` adds source-fitted
 black/crimson upholstery, red stitched quilting, gunmetal trim, red ambient
 channels, instruments, leather grain, perforated-black inserts, carbon and console
 detail. The headrests/steering use a locally cached official Koenigsegg website
-shield. Separate glass clones serve interior and distant-moving views; source
-glass is restored at exterior rest without modifying its material. Driver /
+shield. Separate glass clones serve interior and exterior views; the exterior
+stays clear during scrolling and at rest, without modifying its source material. Driver /
 Lounge / Seats inspect the same assembly. See `docs/CABIN-ATELIER.md` and
 `docs/CABIN-REFINEMENT.md` for fit checks, provenance and performance limits.
 
@@ -129,9 +129,10 @@ still falls back to neutral DISCORD when unavailable.
   pixels update at most 8 Hz when readouts change and the cabin is active.
 - Scroll anchors are cached between layout changes; HUD writes are conditional.
   Card backdrop filtering pauses during scroll, while bevels/shadows remain.
-- Shader/light variants are prepared before entry. Distant motion glass avoids
-  transmission; close cabin uses separate optics and exterior rest restores source
-  glass. Micro-detail is distance-culled without removing the original seats.
+- Shader/light variants are prepared before entry. The stable clear exterior
+  clone avoids transmission during scrolling and at rest; close cabin uses
+  separate optics. The source glass returns only on disposal or in an undecorated
+  preview. Micro-detail is distance-culled without removing the original seats.
 - The official logos use curved source-badge geometry, not decal planes. The
   measured projector faces, spotlight origins and cone roots agree; detached
   headlamp flare sprites have been removed. See `docs/CABIN-FIXTURES.md`.

@@ -100,15 +100,18 @@ test('Invalid/missing-wheel imports fail explicitly rather than substituting the
 });
 
 test('Luxury trim adds to the original seats and keeps source geometry/materials immutable',async()=>{
-  const baseline=prepareSuppliedKoenigsegg(await parse(),{decorate:false}),vehicle=prepareSuppliedKoenigsegg(await parse());
-  const signature=root=>root.getObjectsByProperty('isMesh',true).filter(m=>!m.material.name.startsWith('Luxury_')).map(m=>({name:m.name,
+  const baselineGltf=await parse(),decoratedGltf=await parse();
+  const originals=gltf=>new Map(gltf.scene.getObjectsByProperty('isMesh',true).map(m=>[m,m.material]));
+  const baselineMaterials=originals(baselineGltf),decoratedMaterials=originals(decoratedGltf);
+  const baseline=prepareSuppliedKoenigsegg(baselineGltf,{decorate:false}),vehicle=prepareSuppliedKoenigsegg(decoratedGltf);
+  const signature=(root,sourceMaterials)=>root.getObjectsByProperty('isMesh',true).filter(m=>sourceMaterials.has(m)).map(m=>({name:m.name,
     positions:createHash('sha256').update(Buffer.from(m.geometry.attributes.position.array.buffer)).digest('hex'),
     normals:createHash('sha256').update(Buffer.from(m.geometry.attributes.normal.array.buffer)).digest('hex'),
-    material:m.material.toJSON(),visible:m.visible}));
+    material:sourceMaterials.get(m).toJSON(),visible:m.visible}));
   try{
-    const before=signature(baseline.group);
+    const before=signature(baseline.group,baselineMaterials);
     vehicle.setCabinMode(true);vehicle.updateCabin(108,5200,3);vehicle.setCabinMode(false);
-    const after=signature(vehicle.group);
+    const after=signature(vehicle.group,decoratedMaterials);
     // UUIDs differ across independently parsed models; all material values must not.
     const clean=items=>items.map(({material,...rest})=>{const {uuid,...values}=material;return{...rest,material:values};});
     assert.deepEqual(clean(after),clean(before));
@@ -129,7 +132,7 @@ test('Cabin eye is clear of source surfaces and looks through the original winds
     vehicle.group.updateMatrixWorld(true);
     const eye=new Vector3(...CABIN_EYE),direction=new Vector3(...CABIN_TARGET).sub(eye).normalize();
     const ray=new Raycaster(eye,direction,.008,4),hits=ray.intersectObject(vehicle.group,true);
-    assert.ok(hits.length);assert.ok(hits[0].distance>.65);assert.equal(hits[0].object.material.name,'Window Glass');
+    assert.ok(hits.length);assert.ok(hits[0].distance>.65);assert.equal(hits[0].object.material.name,'Luxury_clear_exterior_glass');
     ray.set(eye,new Vector3(0,1,0));const roof=ray.intersectObject(vehicle.group,true)[0];assert.ok(roof.distance>.04);
   }finally{vehicle.dispose();}
 });
@@ -143,7 +146,7 @@ test('Opaque additive lining blocks direct wheel sightlines without hiding any w
       const hits=ray.intersectObject(vehicle.cabin.enclosure,true);assert.ok(hits.length&&hits[0].distance<eye.distanceTo(target));
       assert.equal(wheel.mesh.visible,true);
     }
-    assert.equal(vehicle.group.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Window Glass').visible,true);
+    assert.equal(vehicle.group.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Luxury_clear_exterior_glass').visible,true);
     const sourceBounds=vehicle.stats.bounds,actual=new Box3().setFromObject(vehicle.cabin.group,true);
     for(let axis=0;axis<3;axis++){assert.ok(actual.min.getComponent(axis)>=sourceBounds.min[axis]-.005);assert.ok(actual.max.getComponent(axis)<=sourceBounds.max[axis]+.005);}
   }finally{vehicle.dispose();}
@@ -152,7 +155,7 @@ test('Opaque additive lining blocks direct wheel sightlines without hiding any w
 test('Cabin optics use a disposable clone and the exit crosses glass rather than the painted shell',async()=>{
   const vehicle=prepareSuppliedKoenigsegg(await parse());
   try{
-    const glass=vehicle.group.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Window Glass');
+    const glass=vehicle.group.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Luxury_clear_exterior_glass');
     const original=glass.material,values=JSON.stringify(original.toJSON());
     vehicle.setCabinMode(true);assert.notEqual(glass.material,original);assert.equal(glass.material.opacity,.035);
     assert.equal(JSON.stringify(original.toJSON()),values);
@@ -160,19 +163,32 @@ test('Cabin optics use a disposable clone and the exit crosses glass rather than
     vehicle.group.updateMatrixWorld(true);
     const from=samplePrimeCamera(.08).pos.clone(),to=samplePrimeCamera(.11).pos.clone();
     const ray=new Raycaster(from,to.clone().sub(from).normalize(),0,from.distanceTo(to));
-    const hits=ray.intersectObject(vehicle.group,true);assert.equal(hits.length,1);assert.equal(hits[0].object.material.name,'Window Glass');
+    const hits=ray.intersectObject(vehicle.group,true);assert.equal(hits.length,1);assert.equal(hits[0].object.material.name,'Luxury_clear_exterior_glass');
   }finally{vehicle.dispose();}
 });
 
-test('Motion-only optics keep the source glass unchanged and restore it when scrolling settles',async()=>{
-  const vehicle=prepareSuppliedKoenigsegg(await parse());
+test('Jesko exterior glass stays clear across scroll, idle and cabin exit without modifying the source',async()=>{
+  const gltf=await parse(),mesh=gltf.scene.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Window Glass');
+  const original=mesh.material,signature=JSON.stringify(original.toJSON()),vehicle=prepareSuppliedKoenigsegg(gltf);
+  const clear=mesh.material,disposed=new Set();
+  clear.addEventListener('dispose',()=>disposed.add(clear));
   try{
-    const mesh=vehicle.group.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Window Glass');
-    const original=mesh.material,signature=JSON.stringify(original.toJSON());
-    vehicle.setPerformanceOptics(true);assert.equal(vehicle.getOpticsMode(),'motion-lod');assert.notEqual(mesh.material,original);assert.equal(mesh.material.transmission,0);
-    vehicle.setCabinMode(true);assert.equal(vehicle.getOpticsMode(),'cabin');assert.equal(mesh.material.opacity,.035);
-    vehicle.setCabinMode(false);vehicle.setPerformanceOptics(false);assert.equal(mesh.material,original);assert.equal(JSON.stringify(original.toJSON()),signature);
+    assert.notEqual(clear,original);assert.equal(vehicle.getOpticsMode(),'clear-exterior');assert.equal(clear.transmission,0);
+    assert.equal(clear.opacity,.30);assert.equal(clear.transparent,true);assert.equal(clear.depthWrite,false);
+    assert.equal(clear.roughness,original.roughness);assert.equal(clear.color.getHex(),original.color.getHex());
+    const exterior=vehicle.getGlassState();
+    for(const progress of [.17,.20,.26,.26,.42,.78,.34,.20]){
+      vehicle.updateTransform(progress);vehicle.setCabinMode(false);assert.equal(mesh.material,clear);assert.deepEqual(vehicle.getGlassState(),exterior);
+    }
+    vehicle.setCabinMode(true);const inside=mesh.material;inside.addEventListener('dispose',()=>disposed.add(inside));
+    assert.equal(vehicle.getOpticsMode(),'cabin');assert.equal(inside.opacity,.035);assert.notEqual(inside,clear);
+    vehicle.setCabinMode(false);assert.equal(mesh.material,clear);assert.deepEqual(vehicle.getGlassState(),exterior);
+    assert.equal(JSON.stringify(original.toJSON()),signature);
   }finally{vehicle.dispose();}
+  assert.equal(disposed.size,2);assert.equal(mesh.material,original);assert.equal(JSON.stringify(original.toJSON()),signature);
+  const undecorated=prepareSuppliedKoenigsegg(await parse(),{decorate:false});
+  try{assert.equal(undecorated.getOpticsMode(),'source');assert.equal(undecorated.getGlassState().opacity,1);}
+  finally{undecorated.dispose();}
 });
 
 test('New upholstery detail is bounded and its micro-detail can be culled without losing the seats',async()=>{

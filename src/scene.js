@@ -1094,8 +1094,7 @@ function createVehicleStage({
       await environmentReady;
       const firstCamera=samplePrimeCamera(0,{aspect:S.aspect});
       const firstPos=firstCamera.pos.clone(),firstTarget=firstCamera.tgt.clone(),firstFov=firstCamera.baseFov;
-      truck.setCabinMode(false);truck.setPerformanceOptics(true);await a.compileAsync(f,S);
-      truck.setPerformanceOptics(false);S.position.set(4,1.5,5);S.lookAt(0,.6,0);await a.compileAsync(f,S);
+      truck.setCabinMode(false);S.position.set(4,1.5,5);S.lookAt(0,.6,0);await a.compileAsync(f,S);
       if(!document.body.classList.contains('needs-landscape')){a.render(f,S);framesRendered++;}
       Y.visible=false;await a.compileAsync(f,S);Y.visible=true;
       truck.setCabinMode(true);Le.copy(firstPos);be.copy(firstTarget);
@@ -1474,9 +1473,8 @@ function createVehicleStage({
     truck?.updateSteering(D.x*(1-action.runGain*.6));
     truck?.updateTransform(Z);
     truck?.setCabinMode(Z<.12&&S.position.x<.67&&S.position.x>-.67&&S.position.y<1.08);
-    // Distant moving glass needs reflection/tint, not a second full-scene
-    // refraction pass. Restore the exact source glass as soon as scroll settles.
-    truck?.setPerformanceOptics(Math.abs(n0-Z)>.001&&S.position.length()>3.8);
+    // Exterior windows retain the same clear clone while scrolling and at rest.
+    // Only the cabin view uses its separate, nearly invisible optical material.
     truck?.cabin?.setDetail(S.position.length()<3);
      i0.intensity=garageInterior?.20:garageShowing?.00001:Z<.12 ? .12 : 1.35;
      if(garageInterior){r0.position.set(0,.91,.11);r0.intensity=.18;}
@@ -1662,6 +1660,7 @@ function createVehicleStage({
       steeringRotation:null,
        cabinGlassOpacity:truck.getCabinGlassOpacity(),
        optics:truck.getOpticsMode(),
+       glass:truck.getGlassState(),
       steeringTilt:null,
       aero:truck.state.aero,
       driveBlend:truck.state.driveBlend,

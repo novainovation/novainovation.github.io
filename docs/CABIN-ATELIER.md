@@ -36,10 +36,13 @@ interior, not replace it with the older procedural car or an unrelated cockpit.
   intensity outside, preserving shader light counts. The previous bright cabin
   practical is dimmed inside and restored outside. There is no bloom/ray tracing.
 - Source glass is quite reflective/rough from inside. A **separate material clone**
-  supplies clear, lightly tinted interior optics. On exit, the mesh is assigned
-  its unchanged original glTF material again at rest. A separate reflection/tint
-  clone avoids the refraction pass in distant moving views. No source roughness, transmission,
-  opacity, color, position or normal buffer is overwritten by this operation.
+  supplies clear, lightly tinted interior optics. Exterior views always use the
+  same reflection/tint clone (opacity `.30`, transmission `0`), including at rest.
+  The earlier scroll-only clone/source-material swap caused cloudy windows after
+  stopping and has been removed. This also avoids a second refraction pass and
+  glass-shader switching. No source roughness, transmission,
+  opacity, color, position or normal buffer is overwritten by this operation;
+  source glass is restored on disposal or kept in an undecorated source preview.
 - The 1024×512 driver cluster reflects the existing cinematic speed/RPM/gear, not
   measured vehicle telemetry. Center climate/audio text is decorative, not a new
   real navigation or vehicle-control system. Instrument texture uploads are capped

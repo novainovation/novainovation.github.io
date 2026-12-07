@@ -65,19 +65,21 @@ try{
 
     if(!touch){
       await scrollToScene(page,.20);
-      assert.equal(await page.evaluate(()=>window.__novaPerf().vehicleMotion.optics),'source');
+      const glass=await page.evaluate(()=>window.__novaPerf().vehicleMotion.glass);
+      assert.equal(glass.mode,'clear-exterior');assert.equal(glass.opacity,.30);
       await page.evaluate(()=>{
         window.__reviewMotionFrames=[];window.__reviewMotionRecording=true;
         const record=()=>{
-          const p=window.__novaPerf();window.__reviewMotionFrames.push({at:performance.now(),optics:p.vehicleMotion.optics,progress:p.vehicleMotion.progress,calls:p.calls,programs:p.programCount});
+          const p=window.__novaPerf();window.__reviewMotionFrames.push({at:performance.now(),optics:p.vehicleMotion.optics,glass:p.vehicleMotion.glass,progress:p.vehicleMotion.progress,calls:p.calls,programs:p.programCount});
           if(window.__reviewMotionRecording)requestAnimationFrame(record);
         };requestAnimationFrame(record);
       });
       await page.mouse.move(1100,390);await page.mouse.wheel(0,1600);
-      await page.waitForFunction(()=>window.__reviewMotionFrames.some(f=>f.optics==='motion-lod'));
-      await page.waitForFunction(()=>window.__novaPerf().vehicleMotion.optics==='source'&&window.__novaPerf().idlePaused);
+      await page.waitForFunction(()=>{const f=window.__reviewMotionFrames;return f.some(s=>s.progress>f[0].progress+.003);});
+      await page.waitForFunction(()=>window.__novaPerf().vehicleMotion.optics==='clear-exterior'&&window.__novaPerf().idlePaused);
       const frames=await page.evaluate(()=>{window.__reviewMotionRecording=false;return window.__reviewMotionFrames;});
-      checks.push({name:'Real wheel scrolling activates motion optics and restores source glass at rest',samples:frames.length,motionSamples:frames.filter(f=>f.optics==='motion-lod').length,programCounts:[...new Set(frames.map(f=>f.programs))],final:frames.at(-1)});
+      assert.ok(frames.every(f=>f.optics==='clear-exterior'&&f.glass.materialUUID===glass.materialUUID&&f.glass.opacity===.30&&f.glass.transmission===0));
+      checks.push({name:'Real wheel scrolling and idle use the same clear Jesko glass material',samples:frames.length,programCounts:[...new Set(frames.map(f=>f.programs))],final:frames.at(-1)});
       await writeFile(`${output}/motion-optics.json`,JSON.stringify(frames,null,2));
     }
     await context.close();
@@ -87,6 +89,6 @@ try{
 finally{
   await browser.close();
   await writeFile(`${output}/review.json`,JSON.stringify({base,complete,checks,errors,records},null,2));
-  await writeFile(`${output}/gallery.html`,`<!doctype html><html lang="vi"><meta charset="utf-8"><title>Nova / Garage & Leno</title><style>body{margin:24px;background:#0c1016;color:#e2e4e9;font:14px system-ui}p{line-height:1.8;color:#a7a8b0}a{color:#dc626f}h2{font-size:14px;margin-top:34px}img{display:block;width:100%;max-width:1366px;border:1px solid #52303a;border-radius:7px}</style><h1>Nova / Garage & Leno</h1><p>Ảnh từ website thật. Garage dùng chung renderer và Koenigsegg đã được cung cấp; chưa có model xe thứ hai.</p><p><a href="${base}">Website chính ↗</a> · <a href="../visual-final/gallery.html">Cabin đen đỏ ↗</a></p>${records.map(r=>`<h2>${r.viewport.width}×${r.viewport.height} / ${r.name}</h2><img loading="lazy" src="${r.file}" alt="${r.name}">`).join('')}</html>`);
+  await writeFile(`${output}/gallery.html`,`<!doctype html><html lang="vi"><meta charset="utf-8"><title>Nova / Garage & Leno</title><style>body{margin:24px;background:#0c1016;color:#e2e4e9;font:14px system-ui}p{line-height:1.8;color:#a7a8b0}a{color:#dc626f}h2{font-size:14px;margin-top:34px}img{display:block;width:100%;max-width:1366px;border:1px solid #52303a;border-radius:7px}</style><h1>Nova / Garage & Leno</h1><p>Ảnh từ website thật. Garage dùng chung renderer với bộ sưu tập 5 xe. Kính Jesko giữ độ trong khi cuộn và đứng yên.</p><p><a href="${base}">Website chính ↗</a> · <a href="../visual-final/gallery.html">Cabin đen đỏ ↗</a></p>${records.map(r=>`<h2>${r.viewport.width}×${r.viewport.height} / ${r.name}</h2><img loading="lazy" src="${r.file}" alt="${r.name}">`).join('')}</html>`);
 }
 if(!complete||errors.length)process.exitCode=1;

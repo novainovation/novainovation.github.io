@@ -25,8 +25,10 @@ fits the driver cluster to its original housing, and rebuilds the dashboard/
 centre-stack trim. Headlight emission, spotlight origins and beam roots now use
 the measured projector lenses; detached flare sprites are removed. See
 `docs/CABIN-FIXTURES.md` and `evidence/cabin-rework/gallery.html`.
-Cabin and distant-moving optics use disposable glass clones; the exact source
-glass returns at rest outside. See `docs/CABIN-ATELIER.md`.
+Jesko exterior glass now keeps the same clear, lightly tinted clone during
+scrolling **and at rest**, instead of turning cloudy on scroll-end. Cabin uses
+its own clearer clone; the source material/file stays untouched and is restored
+only on disposal or in an undecorated source preview. See `docs/CABIN-ATELIER.md`.
 
 **Garage replaces the active Computer viewer**, using the same scene/renderer:
 **Jesko, Ferrari LaFerrari, Lamborghini Aventador, Apollo Project Evo and BMW M4
@@ -97,7 +99,12 @@ source preservation, cabin fitting/optics, framing and the post-entry audio gate
 `test:garage` loads all models/textures in a real WebGL browser, checks one actual
 context, rotating centred wheels, three Aventador cabin views, delayed/reduced-motion
 entry silence, request cancellation, failure/retry and bounded GPU resources.
-`test:refinement` retains the earlier six-project-card and moving-glass review.
+`test:glass` records real forward/reverse wheel input and verifies unchanged
+exterior opacity/material at rest, all three Garage views and after cabin re-entry.
+Its latest desktop/touch review passed with **12 captures**, no captured errors,
+and one unchanged exterior-glass material/opacity throughout both scroll traces:
+`evidence/garage-collection/clear-glass/gallery.html`.
+`test:refinement` retains the six-project-card and stable-clear-glass review.
 Chromium testing is emulation, not physical-phone FPS measurement.
 
 Current validation: **55/55 unit tests**, **37/37 production browser checks**,

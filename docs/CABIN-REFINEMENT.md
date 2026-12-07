@@ -6,6 +6,9 @@ ordinary laptop/PC performance request. No push or deployment is included.
 **Historical revision:** the user subsequently reported parallax drift in the
 flat steering logo and detached headlight glows. Those placements and the earlier
 dashboard are superseded by `docs/CABIN-FIXTURES.md`; captures here are not current QA.
+The scroll-only glass/source-at-idle behavior below is also superseded: Jesko now
+uses the same clear exterior clone both moving and stationary. Current checks and
+captures are in `evidence/garage-collection/clear-glass/` (`npm run test:glass`).
 
 ## Visible changes
 

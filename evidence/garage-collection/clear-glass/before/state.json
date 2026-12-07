@@ -1,0 +1,412 @@
+{
+  "calls": 60,
+  "triangles": 303802,
+  "geometries": 52,
+  "textures": 23,
+  "programCount": 62,
+  "dpr": 1,
+  "targetFps": 24,
+  "framesRendered": 40,
+  "idlePaused": true,
+  "lastDrawCpuMs": 13.1,
+  "shadersPrepared": true,
+  "garageView": "quarter",
+  "tier": "low-desktop",
+  "modelError": null,
+  "garage": {
+    "selected": "koenigsegg-supplied",
+    "requested": "koenigsegg-supplied",
+    "status": "ready",
+    "progress": 1,
+    "error": null,
+    "vehicle": null,
+    "visible": false,
+    "visibleVehicleId": "koenigsegg-supplied",
+    "wheels": [],
+    "cabinMode": false,
+    "jeskoVisible": true,
+    "extraHeadlampEffects": false,
+    "framing": {
+      "left": 0.181680488099474,
+      "right": 0.756966248798343,
+      "top": 0.36325717874663793,
+      "bottom": 0.7630674094102159,
+      "controlsRight": 0.04
+    }
+  },
+  "headlightFit": {
+    "sourceFitted": true,
+    "anchors": [
+      [
+        -0.7391752600669861,
+        0.6104671657085419,
+        1.8986719861984254
+      ],
+      [
+        0.7391749024391174,
+        0.6104672849178314,
+        1.8986719861984254
+      ]
+    ],
+    "spots": [
+      [
+        -0.7391752600669861,
+        0.6104671657085419,
+        1.8986719861984254
+      ],
+      [
+        0.7391749024391174,
+        0.6104672849178314,
+        1.8986719861984254
+      ]
+    ],
+    "beams": [
+      [
+        -0.7391752600669861,
+        0.6104671657085419,
+        1.8986719861984254
+      ],
+      [
+        0.7391749024391174,
+        0.6104672849178314,
+        1.8986719861984254
+      ]
+    ],
+    "targets": [
+      [
+        -0.9978866010904313,
+        0,
+        25.898671986198426
+      ],
+      [
+        0.9978861182928086,
+        0,
+        25.898671986198426
+      ]
+    ],
+    "flareVisible": false
+  },
+  "cabinView": "driver",
+  "vehicle": {
+    "id": "koenigsegg-supplied",
+    "name": "Koenigsegg Jesko",
+    "imported": true,
+    "source": "Koenigsegg_alterado.blend",
+    "asset": "/assets/3d/koenigsegg-supplied/koenigsegg.glb",
+    "assemblyUUID": "7f6b1990-cc4d-4b28-a389-8b5872720f8e",
+    "style": "User-supplied dark Koenigsegg model; original body and four separate wheels",
+    "wheelCount": 4,
+    "axles": 2,
+    "partCount": 5,
+    "meshCount": 11,
+    "triangles": 127052,
+    "materialCount": 7,
+    "activeAero": false,
+    "authoredLength": 4.700000000000001,
+    "bounds": {
+      "min": [
+        -1.1515677167055243,
+        4.0857258021276266e-8,
+        -2.3500000000000005
+      ],
+      "max": [
+        1.1515677167055243,
+        1.2336915860187125,
+        2.3500000000000005
+      ],
+      "size": [
+        2.3031354334110485,
+        1.2336915451614545,
+        4.700000000000001
+      ]
+    },
+    "cabin": {
+      "custom": true,
+      "sourceFitted": true,
+      "authoredParts": 239,
+      "meshCount": 19,
+      "triangles": 48673,
+      "palette": {
+        "nappa": "#721321",
+        "charcoal": "#111317",
+        "metal": "#92979e",
+        "stitch": "#b9283a",
+        "ambient": "#f0253d"
+      },
+      "seatCount": 2,
+      "sourceParts": [
+        {
+          "name": "original-seat",
+          "min": [
+            0.13007380068302155,
+            0.24219514429569244,
+            -0.2927238643169403
+          ],
+          "max": [
+            0.6289592385292053,
+            1.0702394247055054,
+            0.20614707469940186
+          ],
+          "sourceTriangles": 4676
+        },
+        {
+          "name": "original-seat",
+          "min": [
+            -0.6289592385292053,
+            0.24219506978988647,
+            -0.29272380471229553
+          ],
+          "max": [
+            -0.13007380068302155,
+            1.0702394247055054,
+            0.20614707469940186
+          ],
+          "sourceTriangles": 4676
+        }
+      ],
+      "cameraAvailable": true,
+      "verified": false,
+      "surfaceDetail": "Smoothed additive upholstery, perforation, leather grain, carbon weave, brushed metal",
+      "logoSource": "/assets/brands/koenigsegg-shield.png",
+      "badgeFits": [
+        {
+          "name": "headrest",
+          "surfaceFitted": true,
+          "normalOffset": 0.00028,
+          "sourceBounds": {
+            "min": [
+              0.3619467616081238,
+              0.9184245467185974,
+              -0.24392661452293396
+            ],
+            "max": [
+              0.3963184356689453,
+              0.9638955593109131,
+              -0.2375841587781906
+            ]
+          },
+          "front": 1,
+          "vertices": 582
+        },
+        {
+          "name": "headrest",
+          "surfaceFitted": true,
+          "normalOffset": 0.00028,
+          "sourceBounds": {
+            "min": [
+              -0.3961494565010071,
+              0.9184244871139526,
+              -0.24392661452293396
+            ],
+            "max": [
+              -0.36177772283554077,
+              0.9638954997062683,
+              -0.2375841587781906
+            ]
+          },
+          "front": 1,
+          "vertices": 582
+        },
+        {
+          "name": "steering",
+          "surfaceFitted": true,
+          "normalOffset": 0.00028,
+          "sourceBounds": {
+            "min": [
+              0.3896932303905487,
+              0.7456561326980591,
+              0.40581023693084717
+            ],
+            "max": [
+              0.4240649342536926,
+              0.7904481291770935,
+              0.4206365942955017
+            ]
+          },
+          "front": -1,
+          "vertices": 585
+        }
+      ],
+      "dashboard": {
+        "integrated": true,
+        "sourceCluster": true,
+        "ventCount": 4,
+        "sourceRotaries": 3
+      },
+      "logoLoaded": true,
+      "clusterUpdates": 2
+    },
+    "lighting": {
+      "sourceFitted": true,
+      "projectors": [
+        {
+          "position": [
+            -0.7391752600669861,
+            0.6104671657085419,
+            1.8986719861984254
+          ],
+          "target": [
+            -0.9978866010904313,
+            0,
+            25.898671986198426
+          ],
+          "direction": [
+            0,
+            -0.025,
+            1
+          ],
+          "sourceBounds": {
+            "min": [
+              -0.7761247754096985,
+              0.5735175609588623,
+              1.8696620464324951
+            ],
+            "max": [
+              -0.7022257447242737,
+              0.6474167704582214,
+              1.8983219861984253
+            ]
+          },
+          "surfaceOffset": 0.00035,
+          "sourceTriangles": 528,
+          "emitterTriangles": 144
+        },
+        {
+          "position": [
+            0.7391749024391174,
+            0.6104672849178314,
+            1.8986719861984254
+          ],
+          "target": [
+            0.9978861182928086,
+            0,
+            25.898671986198426
+          ],
+          "direction": [
+            0,
+            -0.025,
+            1
+          ],
+          "sourceBounds": {
+            "min": [
+              0.7022252678871155,
+              0.5735176801681519,
+              1.8696620464324951
+            ],
+            "max": [
+              0.7761245369911194,
+              0.647416889667511,
+              1.8983219861984253
+            ]
+          },
+          "surfaceOffset": 0.00035,
+          "sourceTriangles": 528,
+          "emitterTriangles": 144
+        }
+      ],
+      "flareBillboards": false,
+      "meshCount": 1,
+      "triangles": 288
+    },
+    "totalTriangles": 176013
+  },
+  "vehicleRig": [
+    {
+      "name": "FL",
+      "front": true,
+      "radius": 0.34197659555821597,
+      "position": [
+        0.8919580475407128,
+        0.3416390034572172,
+        1.3675624381544584
+      ],
+      "rotation": [
+        253.78676273082064,
+        0,
+        0
+      ],
+      "steering": -0.000001465558646105245
+    },
+    {
+      "name": "FR",
+      "front": true,
+      "radius": 0.3419765955582186,
+      "position": [
+        -0.8919582371581475,
+        0.3416388145369913,
+        1.3675623204516567
+      ],
+      "rotation": [
+        253.78676273081874,
+        0,
+        0
+      ],
+      "steering": -0.000001465558646105245
+    },
+    {
+      "name": "RL",
+      "front": false,
+      "radius": 0.3600481702509598,
+      "position": [
+        0.9086266982081869,
+        0.36472407874876583,
+        -1.4231074390612646
+      ],
+      "rotation": [
+        241.04867150396365,
+        0,
+        0
+      ],
+      "steering": 0
+    },
+    {
+      "name": "RR",
+      "front": false,
+      "radius": 0.36004817025096514,
+      "position": [
+        -0.908626432735598,
+        0.3647239015608298,
+        -1.4231074390612655
+      ],
+      "rotation": [
+        241.04867150396012,
+        0,
+        0
+      ],
+      "steering": 0
+    }
+  ],
+  "vehicleMotion": {
+    "progress": 0.25999999999706475,
+    "wheelRotation": 253.78676273082064,
+    "steeringAngle": -0.000001465558646105245,
+    "position": {
+      "x": 0.025090542926995855,
+      "y": 0.00027844073268943264,
+      "z": 0
+    },
+    "roadTravel": 86.78913311642675,
+    "speedKmh": 99,
+    "roadSpeed": 48.33886718734908,
+    "cameraPosition": {
+      "x": 4.803345510512458,
+      "y": 1.313018983376951,
+      "z": 4.402959292304614
+    },
+    "transform": 0,
+    "run": 0,
+    "runPhase": 0,
+    "departure": 0,
+    "visible": true,
+    "leftHip": 0,
+    "rightHip": 0,
+    "steeringRotation": null,
+    "cabinGlassOpacity": 1,
+    "optics": "source",
+    "steeringTilt": null,
+    "aero": 0,
+    "driveBlend": 0,
+    "supportHeight": 0,
+    "flight": 0
+  }
+}

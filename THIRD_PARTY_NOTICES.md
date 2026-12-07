@@ -112,7 +112,8 @@ fit logic to that supplied model. Upholstery overlays reuse the source seats and
 interior surfaces, so this does not claim authorship or new redistribution rights
 over the underlying mesh. The original GLB/Blender files and exterior materials
 remain unchanged; separate cloned glass materials are used for interior and
-distant-moving optics, restoring the exact source exterior material at rest.
+exterior optics. The clear exterior clone stays active during scrolling and at
+rest; the source material is restored on disposal, not on scroll-end.
 Surface-detail maps in `src/cabin-surfaces.js` are locally generated textures.
 `src/cabin-dashboard.js` and `src/fitted-headlights.js` also copy/fit source
 surfaces for instruments, badges and projector emission; this does not create

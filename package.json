@@ -33,6 +33,7 @@
     "test:refinement": "node scripts/review-cabin-refinement.mjs",
     "test:fixtures": "node scripts/review-fixture-rework.mjs",
     "test:garage": "node scripts/review-garage-collection.mjs",
+    "test:glass": "node scripts/review-jesko-glass.mjs",
     "profile:scroll": "node scripts/profile-scroll.mjs"
   },
   "devDependencies": {

@@ -17,6 +17,14 @@ Driver, Lounge and Seats**. **H** hides the interface; **H / Escape** restores i
 Leaving Garage restores Jesko; returning reveals the same selected extra assembly
 without another request. The earlier Computer renderer remains inactive.
 
+Jesko glass now retains its clear exterior clone while scrolling **and at rest**.
+The former scroll-only material switch, which made stationary windows cloudy,
+is removed. The original glass/GLB is untouched; cabin retains separate optics.
+`npm run test:glass` and `clear-glass/` cover real wheel input, idle, reverse,
+Garage views and cabin re-entry, including stable material/opacity and shader count.
+The correction passes **55/55 unit tests**, **37/37 production browser checks**
+and a **12-capture** desktop/touch glass review with no captured errors.
+
 Local production preview: **http://127.0.0.1:5192/** after `npm run build` and
 `npm run preview:main`. Do not interfere with the separate project on port 5173.
 Publication targets `main` in `novainovation/novainovation.github.io`. Its existing

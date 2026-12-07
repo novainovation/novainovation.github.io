@@ -1,0 +1,4720 @@
+[
+  {
+    "touch": false,
+    "start": 0.2000355029585808,
+    "end": 0.3130833333327171,
+    "frames": [
+      {
+        "progress": 0.2000355029585808,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.20003550295858064,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550295858064,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20589756812630344,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20589756812630344,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.21578786950338935,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.21578786950338935,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.22810505969661068,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.22810505969661068,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2415410168754665,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2415410168754665,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2542778014593958,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2542778014593958,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.27071203082624423,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.27071203082624423,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2820074707069195,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2820074707069195,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.29061877631389527,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2961675591481203,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3004688364744032,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.30265331765584075,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.30561987388257594,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.30714355286388084,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3084124236699914,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3090823538483939,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3090823538483939,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31018819011797943,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31067144307011085,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3111258701707252,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3111258701707252,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31167917870983636,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31167917870983636,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3119863245118461,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3119863245118461,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31220381861036606,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31239122624292337,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31251199612933755,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31264426972870146,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31264426972870146,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31279447850967057,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31279447850967057,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31291857410447016,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31291857410447016,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31297946398211074,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31297946398211074,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31302636099418774,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31304143587511857,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31304143587511857,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130548975284535,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130548975284535,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130646908196577,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31307357770592226,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31307357770592226,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130786994103131,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130807527016028,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130807527016028,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130818338572657,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130818338572657,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308236287242275,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130828265101228,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130828265101228,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130830111711595,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.313083124153434,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.313083124153434,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130832339728812,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130832632891826,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130832632891826,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308328770657357,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308328770657357,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308330274971624,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308330274971624,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833130258116,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833130258116,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308332038221137,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308332038221137,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308332504655795,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308332823116575,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308332823116575,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833302562161,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833302562161,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833317747735,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833325161025,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833328198672,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308333296273916,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833330915392,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308333316415,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308333322632487,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308333325374044,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308333325374044,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308333328700233,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308333328700233,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833333028614,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833333183153,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31308333332493826,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833333293457,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833333293457,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.313083333330719,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833333319406,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833333323574,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833333327171,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3130833333327171,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.3130833333327171,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.3130833333327171,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.3130833333327171,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.3130833333327171,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.3130833333327171,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.3130833333327171,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.3130833333327171,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.31161046423147043,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.31161046423147043,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3007380239990223,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.3007380239990223,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2914689959120917,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2914689959120917,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.28176777326126723,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.28176777326126723,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.27037932429513545,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.27037932429513545,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2533340749961469,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2533340749961469,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.24037468621935817,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.23279324500787402,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.22361016068053322,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.21591273624192386,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.21428659780989273,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.21227349528734762,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.21227349528734762,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20905850437578666,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20717087477111326,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20570359981829345,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20474163612730611,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20310754822120827,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20310754822120827,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2020786347573721,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2020786347573721,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20138796839009446,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20114927164834498,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20089062724853776,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20068276174364405,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20068276174364405,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20052573173256882,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20035350889603903,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20024701733796732,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20014728173429816,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20011301036167692,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20009412955829217,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20009412955829217,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20007504660008582,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20007504660008582,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20006209210313342,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20006209210313342,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000516784646657,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000436109310054,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20004132934756383,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20004132934756383,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003833778814148,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003833778814148,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000371114408735,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003654903503934,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003654903503934,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003618217602462,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003618217602462,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003592400547396,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003578872310704,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003578872310704,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000356780036409,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000356780036409,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003558610498387,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003558610498387,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003554245312177,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003552561659857,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003551588611246,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000355112438355,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550753784066,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550753784066,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000355060713324,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000355060713324,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550443713733,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550443713733,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550389221497,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550389221497,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000355035863561,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000355035863561,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550335894418,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550335894418,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000355032118103,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000355032118103,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550311475973,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550306408718,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550306408718,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550301933098,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550298743666,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550298743666,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550297440784,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550296849135,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550296849135,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550296328784,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550296091008,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550296091008,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000355029598947,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.2000355029598947,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550295944877,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550295944877,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550295912856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": false
+      },
+      {
+        "progress": 0.20003550295912856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.20003550295912856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.20003550295912856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.20003550295912856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.20003550295912856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.20003550295912856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.20003550295912856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.20003550295912856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      },
+      {
+        "progress": 0.20003550295912856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "6739752c-c368-4631-b5ce-fbb0e6a0a1dd",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 63,
+        "idle": true
+      }
+    ]
+  },
+  {
+    "touch": true,
+    "start": 0.20000000000000007,
+    "end": 0.4194405590964423,
+    "frames": [
+      {
+        "progress": 0.20000000000000007,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": true
+      },
+      {
+        "progress": 0.20000000000000007,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": true
+      },
+      {
+        "progress": 0.20000000000000007,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": true
+      },
+      {
+        "progress": 0.20000000000000007,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000000000007,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000000000007,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000000000004,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000000000004,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000000000004,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.30714185314685316,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.30714185314685316,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.30714185314685316,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.36609867395104895,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.36609867395104895,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.36609867395104895,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.39410316383304195,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.39410316383304195,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.39410316383304195,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4067933984198956,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4067933984198956,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4067933984198956,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41340659891918374,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41340659891918374,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41340659891918374,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41657442819290597,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41657442819290597,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41657442819290597,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41807914709792404,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41807914709792404,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41807914709792404,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4187252733964204,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4187252733964204,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4187252733964204,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41910079856959337,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41910079856959337,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41910079856959337,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4192791730268505,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4192791730268505,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4192791730268505,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4193627147039271,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4193627147039271,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4193627147039271,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41940358319065907,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41940358319065907,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41940358319065907,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194228404215933,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194228404215933,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194228404215933,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194321429065505,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194321429065505,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194321429065505,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194365439121848,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194365439121848,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194365439121848,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194386520645815,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194386520645815,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194386520645815,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194393630389773,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194393630389773,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194393630389773,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194399911498079,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194399911498079,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194399911498079,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41944028950245243,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41944028950245243,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41944028950245243,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194404312199586,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194404312199586,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194404312199586,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41944049692019447,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41944049692019447,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41944049692019447,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405297433861,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405297433861,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405297433861,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.419440545240856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.419440545240856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.419440545240856,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405526807906,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405526807906,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405526807906,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41944055622966925,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41944055622966925,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.41944055622966925,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405579153866,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405579153866,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405579153866,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405587161023,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405587161023,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405587161023,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405590964423,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.4194405590964423,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": true
+      },
+      {
+        "progress": 0.4194405590964423,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": true
+      },
+      {
+        "progress": 0.4194405590964423,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": true
+      },
+      {
+        "progress": 0.38533949632272446,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.38533949632272446,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.38533949632272446,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2892038995105306,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2892038995105306,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2892038995105306,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.24237185226750205,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.24237185226750205,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.24237185226750205,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2201266298270635,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2201266298270635,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2201266298270635,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.21023640394012147,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.21023640394012147,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.21023640394012147,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20487304009185098,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20487304009185098,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20487304009185098,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20231469404362923,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20231469404362923,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20231469404362923,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20110677095725105,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20110677095725105,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20110677095725105,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20052571620469425,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20052571620469425,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20052571620469425,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20024971519722978,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20024971519722978,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20024971519722978,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20011940132158668,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20011940132158668,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20011940132158668,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20005671562775368,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20005671562775368,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20005671562775368,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.200026939923183,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.200026939923183,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.200026939923183,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20001282475042115,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20001282475042115,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20001282475042115,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000609175645004,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000609175645004,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000609175645004,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000289358431378,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000289358431378,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000289358431378,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000138052907757,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000138052907757,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000138052907757,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000065865042274,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000065865042274,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000065865042274,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2000003128589508,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2000003128589508,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2000003128589508,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000014860800164,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000014860800164,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000014860800164,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000009056171622,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000009056171622,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000009056171622,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2000000432069948,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2000000432069948,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2000000432069948,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000002056868987,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000002056868987,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000002056868987,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2000000097701277,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2000000097701277,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2000000097701277,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2000000046818452,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2000000046818452,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.2000000046818452,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000222387648,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000222387648,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000222387648,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000105634133,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000105634133,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000105634133,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000050176214,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000050176214,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000050176214,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": false
+      },
+      {
+        "progress": 0.20000000050176214,
+        "glass": {
+          "mode": "clear-exterior",
+          "materialUUID": "27fc2104-003a-4ed0-becf-0e9feac59ace",
+          "opacity": 0.3,
+          "transmission": 0,
+          "roughness": 0.10000000149011612
+        },
+        "programs": 62,
+        "idle": true
+      }
+    ]
+  }
+]

@@ -18,7 +18,7 @@ export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
   root.name = 'Nova_Supplied_Koenigsegg';
   const assembly = gltf.scene;
   const geometries = new Set(), materials = new Set(), textures = new Set();
-  let cabin=null,headlights=null,glassMesh=null,sourceGlass=null,insideGlass=null,motionGlass=null,insideMode=false,motionOptics=false;
+  let cabin=null,headlights=null,glassMesh=null,sourceGlass=null,insideGlass=null,exteriorGlass=null,insideMode=false;
   assembly.traverse(object => {
     if (!object.isMesh) return;
     geometries.add(object.geometry);
@@ -30,6 +30,7 @@ export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
     object.receiveShadow = true;
   });
   const dispose = () => {
+    if(glassMesh&&sourceGlass)glassMesh.material=sourceGlass;
     cabin?.dispose();
     headlights?.dispose();
     geometries.forEach(geometry => geometry.dispose());
@@ -104,22 +105,29 @@ export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
     headlights=createFittedHeadlights(root);
     if(decorate){cabin=createLuxuryCabin({source:root});root.add(cabin.group,headlights.group);stats.cabin=cabin.stats;stats.lighting=headlights.stats;stats.totalTriangles=triangles+cabin.stats.triangles+headlights.stats.triangles;}
     glassMesh=root.getObjectsByProperty('isMesh',true).find(mesh=>mesh.material.name==='Window Glass');
-    if(glassMesh){
-      sourceGlass=glassMesh.material;insideGlass=sourceGlass.clone();materials.add(insideGlass);
+    sourceGlass=glassMesh?.material;
+    if(glassMesh&&cabin){
+      insideGlass=sourceGlass.clone();materials.add(insideGlass);
       insideGlass.name='Luxury_cabin_optical_view';insideGlass.transmission=0;insideGlass.transparent=true;
       insideGlass.opacity=.035;insideGlass.depthWrite=false;insideGlass.envMapIntensity=.08;
       insideGlass.forceSinglePass=true;
-      motionGlass=sourceGlass.clone();materials.add(motionGlass);
-      motionGlass.name='Luxury_motion_glass_LOD';motionGlass.transmission=0;motionGlass.transparent=true;
-      motionGlass.opacity=.30;motionGlass.depthWrite=false;
-      motionGlass.forceSinglePass=true;
+      // Keep the former scrolling-glass appearance at rest too. Restoring the
+      // source transmission material on scroll-end made the windows turn cloudy.
+      // A stable clone also avoids an extra refraction pass and shader changes.
+      exteriorGlass=sourceGlass.clone();materials.add(exteriorGlass);
+      exteriorGlass.name='Luxury_clear_exterior_glass';exteriorGlass.transmission=0;exteriorGlass.transparent=true;
+      exteriorGlass.opacity=.30;exteriorGlass.depthWrite=false;
+      exteriorGlass.forceSinglePass=true;
     }
-    const applyOptics=()=>{if(glassMesh)glassMesh.material=insideMode&&cabin?insideGlass:motionOptics?motionGlass:sourceGlass;};
+    const applyOptics=()=>{if(glassMesh)glassMesh.material=insideMode&&cabin?insideGlass:exteriorGlass||sourceGlass;};
+    const getOpticsMode=()=>insideMode&&cabin?'cabin':exteriorGlass?'clear-exterior':'source';
+    applyOptics();
     return {
       group: root, wheels, stats, state, cabin, headlights,
       setCabinMode(inside){insideMode=inside;cabin?.setMode(inside);applyOptics();},
-      setPerformanceOptics(active){if(motionOptics===active)return;motionOptics=active;applyOptics();},
-      getOpticsMode(){return insideMode?'cabin':motionOptics?'motion-lod':'source';},
+      getOpticsMode,
+      getGlassState(){return glassMesh?{mode:getOpticsMode(),materialUUID:glassMesh.material.uuid,opacity:glassMesh.material.opacity,
+        transmission:glassMesh.material.transmission,roughness:glassMesh.material.roughness}:null;},
       getCabinGlassOpacity(){return glassMesh?.material.opacity??1;},
       updateCabin(speed,rpm,gear){cabin?.update(speed,rpm,gear);},
       attachments: {

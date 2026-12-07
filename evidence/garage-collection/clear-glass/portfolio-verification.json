@@ -1,0 +1,465 @@
+{
+  "base": "http://127.0.0.1:5192/",
+  "complete": true,
+  "passed": 37,
+  "failed": 0,
+  "results": [
+    {
+      "name": "ASCII Scythe Slash waits for a click; the main scene is not also animating",
+      "passed": true,
+      "detail": {
+        "phase": "awaiting-slash",
+        "effect": "Scythe Slash",
+        "effectId": "crescent",
+        "renderer": "canvas2d",
+        "durationMs": 2400,
+        "source": "fens.lol public entry artwork; REA static analysis + public thumbnail",
+        "progress": 0,
+        "cut": 0,
+        "frames": 62,
+        "skipped": false,
+        "rendererDisposed": false,
+        "reducedMotion": false,
+        "webglContexts": 0,
+        "glyphCount": 1986,
+        "cellSize": 6,
+        "grip": {
+          "x": 370.55333451423286,
+          "y": 652.3001738023763
+        },
+        "bladeTip": {
+          "x": 1014.1490403212308,
+          "y": 289.92188511318176
+        },
+        "angle": -0.12220215946570528,
+        "swing": 0,
+        "tearOpen": 0,
+        "weaponAlpha": 1
+      }
+    },
+    {
+      "name": "Scythe Slash pulls back, sweeps an ASCII trail and tears the overlay diagonally",
+      "passed": true,
+      "detail": {
+        "samples": 106,
+        "slashSamples": 33,
+        "openSamples": 40,
+        "effect": "crescent"
+      }
+    },
+    {
+      "name": "Entrance completes and disposes its temporary renderer",
+      "passed": true,
+      "detail": {
+        "phase": "complete",
+        "effect": "Scythe Slash",
+        "effectId": "crescent",
+        "renderer": "canvas2d",
+        "durationMs": 2400,
+        "source": "fens.lol public entry artwork; REA static analysis + public thumbnail",
+        "progress": 1,
+        "cut": 1,
+        "frames": 156,
+        "skipped": false,
+        "rendererDisposed": true,
+        "reducedMotion": false,
+        "webglContexts": 0,
+        "glyphCount": 0,
+        "cellSize": 6,
+        "grip": {
+          "x": 57.41425512400253,
+          "y": 695.4466756615252
+        },
+        "bladeTip": {
+          "x": 707.574094442629,
+          "y": 1045.9115668898694
+        },
+        "angle": 0.8849999999999999,
+        "swing": 1,
+        "tearOpen": 1,
+        "weaponAlpha": 0
+      }
+    },
+    {
+      "name": "Ten chapters in the intended order",
+      "passed": true
+    },
+    {
+      "name": "Confirmed identity, role, melancholy tagline and metadata",
+      "passed": true
+    },
+    {
+      "name": "All five contacts remain exactly as supplied",
+      "passed": true
+    },
+    {
+      "name": "Learning percentages are all below 20 and explicitly marked draft",
+      "passed": true
+    },
+    {
+      "name": "Six Leno project cards use the corrected official domain and attributed public details",
+      "passed": true
+    },
+    {
+      "name": "Relationship and >30m VND income are future goals, not achievements",
+      "passed": true
+    },
+    {
+      "name": "Unavailable avatar uses the local Nova mark, not a guessed person",
+      "passed": true
+    },
+    {
+      "name": "The main site opens inside the supplied model with separately fitted black/red luxury trim",
+      "passed": true,
+      "detail": {
+        "id": "koenigsegg-supplied",
+        "name": "Koenigsegg Jesko",
+        "imported": true,
+        "source": "Koenigsegg_alterado.blend",
+        "asset": "/assets/3d/koenigsegg-supplied/koenigsegg.glb",
+        "assemblyUUID": "ff0d656f-6325-46a0-a94d-7d30b1c12c3e",
+        "style": "User-supplied dark Koenigsegg model; original body and four separate wheels",
+        "wheelCount": 4,
+        "axles": 2,
+        "partCount": 5,
+        "meshCount": 11,
+        "triangles": 127052,
+        "materialCount": 7,
+        "activeAero": false,
+        "authoredLength": 4.700000000000001,
+        "bounds": {
+          "min": [
+            -1.1515677167055243,
+            4.0857258021276266e-8,
+            -2.3500000000000005
+          ],
+          "max": [
+            1.1515677167055243,
+            1.2336915860187125,
+            2.3500000000000005
+          ],
+          "size": [
+            2.3031354334110485,
+            1.2336915451614545,
+            4.700000000000001
+          ]
+        },
+        "cabin": {
+          "custom": true,
+          "sourceFitted": true,
+          "authoredParts": 239,
+          "meshCount": 19,
+          "triangles": 48673,
+          "palette": {
+            "nappa": "#721321",
+            "charcoal": "#111317",
+            "metal": "#92979e",
+            "stitch": "#b9283a",
+            "ambient": "#f0253d"
+          },
+          "seatCount": 2,
+          "sourceParts": [
+            {
+              "name": "original-seat",
+              "min": [
+                0.13007380068302155,
+                0.24219514429569244,
+                -0.2927238643169403
+              ],
+              "max": [
+                0.6289592385292053,
+                1.0702394247055054,
+                0.20614707469940186
+              ],
+              "sourceTriangles": 4676
+            },
+            {
+              "name": "original-seat",
+              "min": [
+                -0.6289592385292053,
+                0.24219506978988647,
+                -0.29272380471229553
+              ],
+              "max": [
+                -0.13007380068302155,
+                1.0702394247055054,
+                0.20614707469940186
+              ],
+              "sourceTriangles": 4676
+            }
+          ],
+          "cameraAvailable": true,
+          "verified": false,
+          "surfaceDetail": "Smoothed additive upholstery, perforation, leather grain, carbon weave, brushed metal",
+          "logoSource": "/assets/brands/koenigsegg-shield.png",
+          "badgeFits": [
+            {
+              "name": "headrest",
+              "surfaceFitted": true,
+              "normalOffset": 0.00028,
+              "sourceBounds": {
+                "min": [
+                  0.3619467616081238,
+                  0.9184245467185974,
+                  -0.24392661452293396
+                ],
+                "max": [
+                  0.3963184356689453,
+                  0.9638955593109131,
+                  -0.2375841587781906
+                ]
+              },
+              "front": 1,
+              "vertices": 582
+            },
+            {
+              "name": "headrest",
+              "surfaceFitted": true,
+              "normalOffset": 0.00028,
+              "sourceBounds": {
+                "min": [
+                  -0.3961494565010071,
+                  0.9184244871139526,
+                  -0.24392661452293396
+                ],
+                "max": [
+                  -0.36177772283554077,
+                  0.9638954997062683,
+                  -0.2375841587781906
+                ]
+              },
+              "front": 1,
+              "vertices": 582
+            },
+            {
+              "name": "steering",
+              "surfaceFitted": true,
+              "normalOffset": 0.00028,
+              "sourceBounds": {
+                "min": [
+                  0.3896932303905487,
+                  0.7456561326980591,
+                  0.40581023693084717
+                ],
+                "max": [
+                  0.4240649342536926,
+                  0.7904481291770935,
+                  0.4206365942955017
+                ]
+              },
+              "front": -1,
+              "vertices": 585
+            }
+          ],
+          "dashboard": {
+            "integrated": true,
+            "sourceCluster": true,
+            "ventCount": 4,
+            "sourceRotaries": 3
+          },
+          "logoLoaded": true,
+          "clusterUpdates": 2
+        },
+        "lighting": {
+          "sourceFitted": true,
+          "projectors": [
+            {
+              "position": [
+                -0.7391752600669861,
+                0.6104671657085419,
+                1.8986719861984254
+              ],
+              "target": [
+                -0.9978866010904313,
+                0,
+                25.898671986198426
+              ],
+              "direction": [
+                0,
+                -0.025,
+                1
+              ],
+              "sourceBounds": {
+                "min": [
+                  -0.7761247754096985,
+                  0.5735175609588623,
+                  1.8696620464324951
+                ],
+                "max": [
+                  -0.7022257447242737,
+                  0.6474167704582214,
+                  1.8983219861984253
+                ]
+              },
+              "surfaceOffset": 0.00035,
+              "sourceTriangles": 528,
+              "emitterTriangles": 144
+            },
+            {
+              "position": [
+                0.7391749024391174,
+                0.6104672849178314,
+                1.8986719861984254
+              ],
+              "target": [
+                0.9978861182928086,
+                0,
+                25.898671986198426
+              ],
+              "direction": [
+                0,
+                -0.025,
+                1
+              ],
+              "sourceBounds": {
+                "min": [
+                  0.7022252678871155,
+                  0.5735176801681519,
+                  1.8696620464324951
+                ],
+                "max": [
+                  0.7761245369911194,
+                  0.647416889667511,
+                  1.8983219861984253
+                ]
+              },
+              "surfaceOffset": 0.00035,
+              "sourceTriangles": 528,
+              "emitterTriangles": 144
+            }
+          ],
+          "flareBillboards": false,
+          "meshCount": 1,
+          "triangles": 288
+        },
+        "totalTriangles": 176013
+      }
+    },
+    {
+      "name": "Driver, Lounge and Seats controls inspect the actual cabin without swapping the car",
+      "passed": true
+    },
+    {
+      "name": "Desktop rendering uses a 24/30 FPS cap and DPR no higher than 1.25",
+      "passed": true,
+      "detail": {
+        "tier": "low-desktop",
+        "targetFps": 24,
+        "dpr": 1
+      }
+    },
+    {
+      "name": "Garage uses the existing car renderer; the old computer canvas is absent",
+      "passed": true
+    },
+    {
+      "name": "The imported front-wheel steering responds to pointer input",
+      "passed": true
+    },
+    {
+      "name": "HUD keyboard/button controls restore the interface and wake the renderer",
+      "passed": true
+    },
+    {
+      "name": "Audio button reflects actual playback state",
+      "passed": true
+    },
+    {
+      "name": "All widgets use clear glass rather than a 22px frosted backdrop",
+      "passed": true,
+      "detail": 23
+    },
+    {
+      "name": "Music island expands, switches surfaces and preserves playback control",
+      "passed": true
+    },
+    {
+      "name": "Garage nav and camera controls inspect the same supplied vehicle",
+      "passed": true
+    },
+    {
+      "name": "Garage offers the five actual supplied models without eagerly requesting the extra GLBs",
+      "passed": true
+    },
+    {
+      "name": "Garage does not start a second render loop and shaders were prepared before entry",
+      "passed": true
+    },
+    {
+      "name": "Exterior retains the supplied body and all four independently turning wheels",
+      "passed": true
+    },
+    {
+      "name": "Sprint readiness progresses without inventing aero flaps, changing the mesh or stopping the road",
+      "passed": true
+    },
+    {
+      "name": "Full VMAX mode keeps all four car wheels spinning rather than freezing them",
+      "passed": true
+    },
+    {
+      "name": "Sprint stays grounded and the same imported assembly is retained",
+      "passed": true
+    },
+    {
+      "name": "Idle main scene stops drawing and freezes the scroll-authored run pose",
+      "passed": true,
+      "detail": {
+        "framesBefore": 481,
+        "framesAfter": 481
+      }
+    },
+    {
+      "name": "Camera circles from the front of the supplied Koenigsegg to its rear",
+      "passed": true,
+      "detail": {
+        "front": {
+          "x": 4.337958720571496,
+          "y": 1.205803697228303,
+          "z": 5.3617181298441885
+        },
+        "rear": {
+          "x": 1.5019514988597698,
+          "y": 1.2051203539406266,
+          "z": -6.061687955520961
+        }
+      }
+    },
+    {
+      "name": "Rear departure accelerates away along the road and eventually hides the car",
+      "passed": true
+    },
+    {
+      "name": "Reverse scroll restores the same supplied vehicle and decorated cabin",
+      "passed": true
+    },
+    {
+      "name": "Contact nav, UID copy and signature replay remain functional",
+      "passed": true
+    },
+    {
+      "name": "Runtime resources remain local without the old model or previous-owner images",
+      "passed": true
+    },
+    {
+      "name": "Desktop has no captured console/page/HTTP errors or horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "Touch portrait shows the orientation gate without rendering either 3D scene",
+      "passed": true
+    },
+    {
+      "name": "Mobile landscape uses a 24 FPS cap and supports sprint/reverse",
+      "passed": true
+    },
+    {
+      "name": "Reduced-motion entrance preserves clear glass and allocates no intro WebGL context",
+      "passed": true
+    },
+    {
+      "name": "Enter performs the slash and Escape supports keyboard skip",
+      "passed": true
+    }
+  ]
+}
