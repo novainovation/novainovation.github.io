@@ -2,8 +2,10 @@
 
 Original assets downloaded from the public reference. Digests are in `evidence/asset-inventory.json`.
 The original Lamborghini GLB and its seven embedded textures are archived, not loaded by the current portfolio. The supplied scythe video is a reference only, not application playback.
-The active car is the user-supplied `Koenigsegg_alterado.blend`, converted to `public/assets/3d/koenigsegg-supplied/koenigsegg.glb` and loaded/rigged by `src/supplied-koenigsegg.js`. The source remains unchanged; conversion hashes and settings are in `evidence/koenigsegg-import/`.
-The shadow-scythe intro uses locally authored geometry in `src/dark-scythe.js` and `src/rift-intro.js`. The studio remains in `src/setup-viewer.js`. The previous procedural Jesko/cockpit in `src/koenigsegg.js` is retained but not loaded by the main site.
+The cinematic car is the user-confirmed Koenigsegg Jesko, supplied as `Koenigsegg_alterado.blend` and converted to `public/assets/3d/koenigsegg-supplied/koenigsegg.glb`. Its original Blender/GLB hashes remain unchanged; conversion details are in `evidence/koenigsegg-import/`.
+Garage also loads Ferrari LaFerrari, Lamborghini Aventador, Apollo Project Evo and BMW M4 Widebody from the four supplied ZIPs, only when selected. The Aventador comes from the ZIP’s `Lamborghini.blend`, not the archived reference model. Optimized runtime derivatives, embedded attributions and source-integrity evidence are documented in `docs/GARAGE-COLLECTION.md` and `evidence/garage-collection/`.
+The active ASCII Scythe Slash in `src/scythe-slash.js` adapts the public fens.lol crescent effect; its provenance and reuse limits are in `docs/SCYTHE-SLASH.md`. The earlier 3D scythe and `src/setup-viewer.js` are retained but inactive. All five Garage vehicles share the existing scene/renderer.
+The official monochrome Koenigsegg shield is cached at `public/assets/brands/koenigsegg-shield.png`; its official source URL and digest are in `evidence/cabin-refinement/logo-source.json`. Public availability does not establish a redistribution license. Other new cabin surface maps are locally generated canvas textures.
 Current literal asset paths and SHA-256 digests are listed in `evidence/jesko/asset-inventory.json`; the table below preserves the original reference inventory.
 Road textures and EXR lighting are still used. SVG UI icons remain inline. The active vehicle uses a small central sports-car exhaust effect, not diesel-stack haze. Historical unused modules are included in the conservative literal-path scan.
 Public access does not grant redistribution rights; see `THIRD_PARTY_NOTICES.md`.
@@ -41,4 +43,4 @@ Public access does not grant redistribution rights; see `THIRD_PARTY_NOTICES.md`
 | `public/assets/images/spider-logo.png` | 36086 | Katana/spider loading sequence |
 | `public/assets/icons/og-image.svg` | 512 | Social preview metadata |
 
-Verified 30 archived assets and 16 current literal asset paths; 0 errors.
+Verified 30 archived assets and 21 current literal asset paths; 0 errors.

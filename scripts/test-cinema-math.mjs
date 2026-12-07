@@ -192,11 +192,16 @@ test('Semantic anchors remain ordered and map each chapter correctly',()=>{
   for(const [y,p]of anchors)assert.ok(Math.abs(mapSceneProgress(y,10000)-p)<1e-9);
   delete globalThis.document;
 });
-test('Confirmed identity, draft learning levels and three supplied projects',()=>{
+test('Confirmed identity, draft learning levels and six publicly attributed Leno projects',()=>{
   assert.equal(profile.name,'Nova Inovation');assert.equal(profile.role,'Developer and Gamer');
   assert.ok(profile.skills.every(s=>s.percent>=0&&s.percent<20));assert.match(profile.skillsLabel,/nháp/);
-  assert.deepEqual(profile.projects.map(p=>p.title),['OwO Tool','Leno Cloud','Reg Token Discord']);
-  assert.equal(profile.projects[1].url,'https://leno-cloud.vercell.app');assert.equal(profile.setup.hardware.length,0);
+   assert.deepEqual(profile.projects.map(p=>p.title),['OwO Tool','Leno Cloud','Reg Token Discord','Leno Discord Mod','Microsoft Rewards Tool','Auto Quest']);
+   assert.equal(profile.projects[1].url,'https://leno-cloud.vercel.app');assert.equal(profile.setup.hardware.length,0);
+});
+test('Cached semantic anchors allow mapping without layout reads during scroll',()=>{
+  globalThis.document={getElementById(){throw Error('Unexpected layout read');}};
+  try{assert.equal(mapSceneProgress(500,2000,[[0,0],[1000,.5],[2000,1]]),.25);}
+  finally{delete globalThis.document;}
 });
 test('UI escapes supplied text, blocks unsafe URLs and renders ten chapters',()=>{
   const root={innerHTML:''};renderSections(root,profile);

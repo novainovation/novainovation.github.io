@@ -1,0 +1,180 @@
+{
+  "checkedAt": "2026-12-07T14:42:40.558Z",
+  "complete": true,
+  "method": "SHA-256 comparison of original archive entries, recorded preparation inputs and runtime derivatives; no original file is written",
+  "records": [
+    {
+      "id": "ferrari-laferrari",
+      "archive": {
+        "file": "ferrari-laferrari-wwwvecarzcom.zip",
+        "bytes": 28102561,
+        "sha256": "fc70ba5e4e5e5cbba8ee136adb09fb0c78c818e47b7a5cff014621f06ee43a86"
+      },
+      "entry": "source/ferrari_laferrari.glb",
+      "source": {
+        "file": "ferrari/source/ferrari_laferrari.glb",
+        "bytes": 27014460,
+        "sha256": "ef5f91ca4dc540744d22b297cd91bd71981498a80df6e36a9fad5b1827092553",
+        "matchesArchive": true,
+        "unchangedFromRecordedInput": true
+      },
+      "preparationInput": {
+        "file": "ferrari/source/ferrari_laferrari.glb",
+        "bytes": 27014460,
+        "sha256": "ef5f91ca4dc540744d22b297cd91bd71981498a80df6e36a9fad5b1827092553",
+        "unchanged": true
+      },
+      "runtime": {
+        "asset": "/assets/3d/ferrari-laferrari/ferrari-laferrari.glb",
+        "bytes": 9564012,
+        "sha256": "8f7933b1558d27661370a6070a92c9a423fd4f0d98cbb75733e5841110bc7ded",
+        "matchesPreparation": true
+      }
+    },
+    {
+      "id": "lamborghini-aventador",
+      "archive": {
+        "file": "lamborghini-aventador.zip",
+        "bytes": 69106236,
+        "sha256": "d8604344c48157f46735d6b68ceb0304ae4d72c28be1d102ed44e776f26acb6d"
+      },
+      "entry": "source/Lamborghini.blend",
+      "source": {
+        "file": "lamborghini/source/Lamborghini.blend",
+        "bytes": 65757148,
+        "sha256": "4557faf897bb6c2868755c49f4982563ae958092fd6cad52196a0eb2898e868c",
+        "matchesArchive": true,
+        "unchangedFromRecordedInput": true
+      },
+      "preparationInput": {
+        "file": "lamborghini/converted/aventador.glb",
+        "bytes": 45560320,
+        "sha256": "03727c3cd2d4e9f3397aff169910e2d4ffcd787ed26afe301bb1cd4aaf311cfc",
+        "unchanged": true
+      },
+      "runtime": {
+        "asset": "/assets/3d/lamborghini-aventador/aventador.glb",
+        "bytes": 17771208,
+        "sha256": "860805a4074c62f6086689ac4bac46c048d23ecac5bc91033e9a1c0c7c982ce8",
+        "matchesPreparation": true
+      }
+    },
+    {
+      "id": "apollo-project-evo",
+      "archive": {
+        "file": "2022-apollo-project-evo.zip",
+        "bytes": 78298295,
+        "sha256": "9c906acc376801527be91596ad6972f5ebb317dfe9219676d036d79a54bc5322"
+      },
+      "entry": "source/2022 Apollo Project Evo.glb",
+      "source": {
+        "file": "apollo/source/2022 Apollo Project Evo.glb",
+        "bytes": 77150208,
+        "sha256": "3c82f503b025c4583f04acdefeaea3bb6a3c07b26b318c575277b2593f3ec80a",
+        "matchesArchive": true,
+        "unchangedFromRecordedInput": true
+      },
+      "preparationInput": {
+        "file": "apollo/source/2022 Apollo Project Evo.glb",
+        "bytes": 77150208,
+        "sha256": "3c82f503b025c4583f04acdefeaea3bb6a3c07b26b318c575277b2593f3ec80a",
+        "unchanged": true
+      },
+      "runtime": {
+        "asset": "/assets/3d/apollo-project-evo/apollo-project-evo.glb",
+        "bytes": 18611484,
+        "sha256": "4257c6e853e0615776383b8c915e9ab5b8cc281c0fa3803846034aa053f9be0b",
+        "matchesPreparation": true
+      }
+    },
+    {
+      "id": "bmw-m4-widebody",
+      "archive": {
+        "file": "bmw-m4-widebody-wwwvecarzcom.zip",
+        "bytes": 23441125,
+        "sha256": "abc50e40ef4e9e89e98e7a11dd229db1eded389e82a9bb8dda95c64000d4e852"
+      },
+      "entry": "source/bmw_m4_modified_widebody_knitro_builds.glb",
+      "source": {
+        "file": "bmw/source/bmw_m4_modified_widebody_knitro_builds.glb",
+        "bytes": 21945796,
+        "sha256": "751c816b8ec140120a5a9a498db606a760cde8bdf3f2e98ff83781a6b6bd23ea",
+        "matchesArchive": true,
+        "unchangedFromRecordedInput": true
+      },
+      "preparationInput": {
+        "file": "bmw/source/bmw_m4_modified_widebody_knitro_builds.glb",
+        "bytes": 21945796,
+        "sha256": "751c816b8ec140120a5a9a498db606a760cde8bdf3f2e98ff83781a6b6bd23ea",
+        "unchanged": true
+      },
+      "runtime": {
+        "asset": "/assets/3d/bmw-m4-widebody/bmw-m4-widebody.glb",
+        "bytes": 10748136,
+        "sha256": "ee780e9d415a380374c21079368d5104eaf956a6f20c6c6cb183aef23a1e6a6a",
+        "matchesPreparation": true
+      }
+    }
+  ],
+  "jesko": [
+    {
+      "role": "original-blend",
+      "file": "Koenigsegg_alterado.blend",
+      "bytes": 4518788,
+      "sha256": "b413c53d4b6e35f96d2093250a4fe816609197426ab203779cf1e941e6e92513",
+      "unchanged": true
+    },
+    {
+      "role": "runtime-glb",
+      "file": "koenigsegg.glb",
+      "bytes": 4097176,
+      "sha256": "68c36abf8a9a06658fbd0bfc4390d37aae9fa29db997fdd7c634f0def6fc9b15",
+      "unchanged": true
+    }
+  ],
+  "lamborghiniConversion": {
+    "source": "Lamborghini.blend",
+    "sourceSha256": "4557faf897bb6c2868755c49f4982563ae958092fd6cad52196a0eb2898e868c",
+    "sourceUnchanged": true,
+    "blenderVersion": "4.5.17 LTS",
+    "autoExecuteScripts": false,
+    "output": "aventador.glb",
+    "outputBytes": 45560320,
+    "outputSha256": "03727c3cd2d4e9f3397aff169910e2d4ffcd787ed26afe301bb1cd4aaf311cfc",
+    "meshObjects": [
+      "Door",
+      "EngineHood",
+      "Trunk",
+      "Undercarriage",
+      "Front Fins",
+      "Mid Fins",
+      "Exhaust",
+      "Back Fins",
+      "Lamborghini",
+      "Body",
+      "Emblem",
+      "Mirror",
+      "Headlights",
+      "Headlights Glass",
+      "Taillights",
+      "Taillights Glass",
+      "Front Window",
+      "Back Side Windows",
+      "Door Windows",
+      "Back Window",
+      "Caps",
+      "Wheels",
+      "Tires",
+      "Brake",
+      "Brake disk new"
+    ],
+    "materialConversions": [],
+    "modifierChanges": [],
+    "animationsExported": false,
+    "geometryDecimated": false,
+    "notes": [
+      "Only visible-to-render mesh objects exported, excluding source cameras and lights.",
+      "Source .blend was read but never saved or modified."
+    ]
+  }
+}

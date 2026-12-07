@@ -8,8 +8,8 @@ export function sceneAnchors(maximum){
     [top('sector-depart'),.84],[top('sector-goals'),.98],
     [Math.min(maximum*.995,top('sector-04')),.995],[maximum,1]];
 }
-export function mapSceneProgress(scroll,maximum){
-  const anchors=sceneAnchors(maximum),y=Math.max(0,Math.min(maximum,scroll));
+export function mapSceneProgress(scroll,maximum,anchors=sceneAnchors(maximum)){
+  const y=Math.max(0,Math.min(maximum,scroll));
   for(let i=1;i<anchors.length;i++){
     const [end,b]=anchors[i],[start,a]=anchors[i-1];
     if(y<=end)return a+(b-a)*Math.max(0,Math.min(1,(y-start)/Math.max(1,end-start)));

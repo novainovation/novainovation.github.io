@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Nova Inovation portfolio with a click-armed 3D scythe and the user-supplied Koenigsegg cinematic",
+  "description": "Nova Inovation portfolio with an ASCII Scythe Slash entry and the user-supplied Koenigsegg cinematic",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "preview:main": "vite preview --host 127.0.0.1 --port 5192 --strictPort",
-    "test": "node --test scripts/test-cinema-math.mjs scripts/test-supplied-koenigsegg.mjs",
+    "test": "node --test scripts/test-cinema-math.mjs scripts/test-scythe-slash.mjs scripts/test-supplied-koenigsegg.mjs scripts/test-garage-models.mjs scripts/test-audio-entry.mjs",
     "test:browser": "node scripts/verify-cinema.mjs",
     "test:visual": "node scripts/compare.mjs",
     "test:geometry": "node scripts/measure.mjs",
@@ -29,7 +29,11 @@
     "scythe:review": "node scripts/review-scythe-swing.mjs",
     "cabin:dev": "vite --config vite.cabin.config.js",
     "cabin:build": "vite build --config vite.cabin.config.js",
-    "cabin:review": "node scripts/review-luxury-cabin.mjs"
+    "cabin:review": "node scripts/review-luxury-cabin.mjs",
+    "test:refinement": "node scripts/review-cabin-refinement.mjs",
+    "test:fixtures": "node scripts/review-fixture-rework.mjs",
+    "test:garage": "node scripts/review-garage-collection.mjs",
+    "profile:scroll": "node scripts/profile-scroll.mjs"
   },
   "devDependencies": {
     "@babel/generator": "^8.1.5",

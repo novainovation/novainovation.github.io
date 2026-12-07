@@ -68,8 +68,9 @@ export function batchStatic(group, ownedGeometries) {
     const source = object.geometry.index ? object.geometry.toNonIndexed() : object.geometry.clone();
     source.applyMatrix4(object.matrixWorld.clone().premultiply(inverse));
     let batch = batches.get(object.material);
-    if (!batch) batches.set(object.material, batch = { position: [], normal: [], uv: [], names: [] });
+    if (!batch) batches.set(object.material, batch = { position: [], normal: [], uv: [], names: [], ranges:[] });
     const p = source.attributes.position, n = source.attributes.normal, uv = source.attributes.uv;
+    batch.ranges.push({name:object.name,start:batch.position.length/3,count:p.count});
     for (let i = 0; i < p.count; i++) {
       batch.position.push(p.getX(i), p.getY(i), p.getZ(i));
       batch.normal.push(n.getX(i), n.getY(i), n.getZ(i));
@@ -85,6 +86,7 @@ export function batchStatic(group, ownedGeometries) {
     ownedGeometries.add(g);
     const mesh = new Mesh(g, material);
     mesh.name = `${material.name}_batch`; mesh.userData.parts = batch.names;
+    mesh.userData.partRanges=batch.ranges;
     mesh.castShadow = !material.transparent; mesh.receiveShadow = true;
     group.add(mesh);
   }

@@ -3,15 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nova — Forward scythe slash / no spin</title>
+    <title>Nova — Scythe Slash / ASCII entry</title>
     <link rel="icon" type="image/svg+xml" href="/assets/icons/nova-mark.svg" />
     <style>
       #scythe-review-replay{position:fixed;inset:0;place-content:center;color:#ddd2ee;background:#060608;font:14px system-ui;letter-spacing:.1em}
       #scythe-review-replay:not([hidden]){display:grid}
+      #scythe-review-backdrop{position:fixed;inset:0;display:grid;place-content:center;background:radial-gradient(ellipse at 50% 60%,#571623,#14151d 65%);color:#dad6da;text-align:center;font:14px system-ui;letter-spacing:.3em}
+      #scythe-review-backdrop strong{font-size:clamp(32px,7vw,80px);font-weight:300;margin-bottom:16px}
+      #scythe-review-replay{z-index:2}
     </style>
   </head>
   <body>
-    <a id="scythe-review-replay" href="?live=1" hidden>↻ XEM LẠI CÚ CHÉM TỚI</a>
+    <div id="scythe-review-backdrop"><strong>NOVA</strong><span>ENTRY REVEAL / CANVAS 2D</span></div>
+    <a id="scythe-review-replay" href="?live=1" hidden>↻ XEM LẠI SCYTHE SLASH</a>
     <script type="module">
       import markup from './index.html?raw';
       import './src/styles/fonts.css';
@@ -23,12 +27,14 @@
       // The dedicated review build reuses the real entrance markup and renderer.
       const template=new DOMParser().parseFromString(markup,'text/html');
       document.body.append(template.getElementById('page-loader-screen'));
-      const live=new URLSearchParams(location.search).has('live');
+      const params=new URLSearchParams(location.search),live=params.has('live');
+      window.__scytheReviewEntered=0;
       window.__scytheReview=createRiftIntro({inspection:!live,onEnter:()=>{
+        window.__scytheReviewEntered++;
         document.body.classList.add('entered');
         document.getElementById('scythe-review-replay').hidden=false;
       }});
-      window.__scytheReview.setModelReady();
+      if(!params.has('defer'))window.__scytheReview.setModelReady();
     </script>
   </body>
 </html>

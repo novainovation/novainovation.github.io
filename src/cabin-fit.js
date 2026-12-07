@@ -42,6 +42,32 @@ export function extractInteriorSurface(geometry,{indices=geometry.index.array,fi
   return result;
 }
 
+/** Clip source triangles to a trim region without replacing them by chords
+ * between grid samples. The resulting band stays on the original curved shell. */
+export function clipInteriorSurface(geometry,part,{min=[-Infinity,-Infinity,-Infinity],max=[Infinity,Infinity,Infinity],offset=.0005}={}){
+  const p=geometry.attributes.position,n=geometry.attributes.normal,positions=[],normals=[];
+  for(let i=0;i<part.indices.length;i+=3){
+    let polygon=Array.from(part.indices.slice(i,i+3),id=>({p:[p.getX(id),p.getY(id),p.getZ(id)],n:[n.getX(id),n.getY(id),n.getZ(id)]}));
+    for(let axis=0;axis<3;axis++)for(const [bound,sign] of [[min[axis],1],[max[axis],-1]]){
+      if(!Number.isFinite(bound)||!polygon.length)continue;
+      const clipped=[];
+      for(let j=0;j<polygon.length;j++){
+        const a=polygon[j],b=polygon[(j+1)%polygon.length],da=(a.p[axis]-bound)*sign,db=(b.p[axis]-bound)*sign;
+        if(da>=0)clipped.push(a);
+        if((da>=0)!==(db>=0)){
+          const t=da/(da-db);clipped.push({p:a.p.map((v,k)=>v+(b.p[k]-v)*t),n:a.n.map((v,k)=>v+(b.n[k]-v)*t)});
+        }
+      }
+      polygon=clipped;
+    }
+    for(let j=1;j+1<polygon.length;j++)for(const vertex of [polygon[0],polygon[j],polygon[j+1]]){
+      const length=Math.hypot(...vertex.n)||1,normal=vertex.n.map(v=>v/length);
+      positions.push(...vertex.p.map((v,k)=>v+normal[k]*offset));normals.push(...normal);
+    }
+  }
+  const result=new BufferGeometry();result.setAttribute('position',new Attribute(positions,3));result.setAttribute('normal',new Attribute(normals,3));return result;
+}
+
 /** Foremost seat surface at x/y, used to stitch the real seat instead of a guessed shell. */
 export function sampleSeatSurface(geometry,part,x,y) {
   const p=geometry.attributes.position,n=geometry.attributes.normal;
@@ -58,6 +84,59 @@ export function sampleSeatSurface(geometry,part,x,y) {
     front={point:[x,y,z],normal:normal.toArray()};
   }
   return front;
+}
+
+/** A surface copy, not a floating XY plane. UVs project onto the actual curved
+ * component; offset is measured along each source normal in normalized units. */
+export function fitComponentGraphic(geometry,part,{front=-1,offset=.00025,square=true,padding=0}={}){
+  const normals=geometry.attributes.normal;
+  const result=extractInteriorSurface(geometry,{indices:part.indices,offset,
+    filter:(_vertices,ids)=>ids.reduce((sum,id)=>sum+normals.getZ(id)*front,0)/3>.15});
+  const p=result.attributes.position,uv=[],cx=(part.min[0]+part.max[0])/2,cy=(part.min[1]+part.max[1])/2;
+  const height=part.max[1]-part.min[1],width=square?height:part.max[0]-part.min[0],scale=1+padding*2;
+  for(let i=0;i<p.count;i++)uv.push(.5+(p.getX(i)-cx)*front/(width*scale),.5+(p.getY(i)-cy)/(height*scale));
+  result.setAttribute('uv',new Attribute(uv,2));
+  result.userData={surfaceFitted:true,normalOffset:offset,sourceBounds:{min:[...part.min],max:[...part.max]},front};
+  return result;
+}
+
+/** Sample only the dashboard/console region in front of the eye, not the rear
+ * bulkhead that shares the same source mesh. */
+export function sampleCabinFront(geometry,part,x,y,{minZ=.42,maxZ=1.1}={}){
+  const p=geometry.attributes.position,n=geometry.attributes.normal;let hit=null;
+  for(let i=0;i<part.indices.length;i+=3){
+    const [a,b,c]=part.indices.slice(i,i+3);
+    if([a,b,c].some(id=>p.getZ(id)<minZ||p.getZ(id)>maxZ))continue;
+    const ax=p.getX(a),ay=p.getY(a),bx=p.getX(b),by=p.getY(b),cx=p.getX(c),cy=p.getY(c);
+    const det=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);if(Math.abs(det)<1e-10)continue;
+    const u=((by-cy)*(x-cx)+(cx-bx)*(y-cy))/det,v=((cy-ay)*(x-cx)+(ax-cx)*(y-cy))/det,w=1-u-v;
+    if(Math.min(u,v,w)<-1e-5)continue;
+    const z=u*p.getZ(a)+v*p.getZ(b)+w*p.getZ(c);if(hit&&z>=hit.point[2])continue;
+    const normal=new Vector3(...[0,1,2].map(axis=>u*n.getComponent(a,axis)+v*n.getComponent(b,axis)+w*n.getComponent(c,axis))).normalize();
+    hit={point:[x,y,z],normal:normal.toArray()};
+  }
+  return hit;
+}
+
+/** Continuous rounded display inset sampled onto the source face. Whole source
+ * triangles are not used as its border, so bevels cannot form a sawtooth edge. */
+export function fitRoundedSurfaceGraphic(geometry,part,{center,width,height,radius=.012,offset=.0003,columns=32,rows=16}={}){
+  const positions=[],uv=[],indices=[],valid=[],[cx,cy]=center;
+  for(let row=0;row<=rows;row++){
+    const y=cy-height/2+height*row/rows,dy=Math.max(0,Math.abs(y-cy)-(height/2-radius));
+    const half=width/2-radius+Math.sqrt(Math.max(0,radius*radius-dy*dy));
+    for(let col=0;col<=columns;col++){
+      const x=cx+(col/columns*2-1)*half,sample=sampleCabinFront(geometry,part,x,y,{minZ:part.min[2]-.001,maxZ:part.max[2]+.001});
+      positions.push(...(sample?[x,y,sample.point[2]-offset]:[x,y,part.min[2]]));valid.push(!!sample);
+      uv.push(.5-(x-cx)/width,(y-cy)/height+.5);
+    }
+  }
+  for(let row=0;row<rows;row++)for(let col=0;col<columns;col++){
+    const a=row*(columns+1)+col,b=a+columns+1;
+    if([a,a+1,b,b+1].every(i=>valid[i]))indices.push(a,b,a+1,b,b+1,a+1);
+  }
+  const result=new BufferGeometry();result.setAttribute('position',new Attribute(positions,3));result.setAttribute('uv',new Attribute(uv,2));result.setIndex(indices);result.computeVertexNormals();
+  result.userData={surfaceFitted:true,normalOffset:offset};return result;
 }
 
 /** Lowest supplied roof surface above the eye; handles the source's large roof faces. */

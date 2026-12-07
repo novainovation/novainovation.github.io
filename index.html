@@ -18,7 +18,7 @@
     <meta property="og:title" content="Nova Inovation" />
     <meta
       property="og:description"
-      content="Nova Inovation — a shadow-scythe entrance and a cinematic Koenigsegg night drive."
+      content="Nova Inovation — ASCII Scythe Slash, Koenigsegg Jesko night drive & a five-car Garage."
     />
     <meta property="og:image" content="/assets/icons/nova-social.svg" />
     <meta property="og:site_name" content="Nova Inovation" />
@@ -114,7 +114,7 @@
         </h2>
         <p class="rotate-gate-desc">
           Xoay ngang màn hình để hiển thị đầy đủ thông tin và khám phá siêu xe
-          Koenigsegg cùng hành trình tương tác trên cao tốc đêm.
+          Koenigsegg Jesko cùng Garage và hành trình tương tác trên cao tốc đêm.
         </p>
         <button id="rotate-lock-btn" type="button" class="rotate-gate-btn mono">
           <span>Mở toàn màn hình ngang</span>
@@ -125,24 +125,14 @@
       </div>
     </div>
 
-    <!-- Original solid 3D scythe; it remains armed and idle until clicked. -->
-    <div id="page-loader-screen" class="rift-intro" aria-label="Lưỡi hái bóng tối — mở hành trình Nova">
-      <div class="rift-shutter rift-shutter-top"></div>
-      <div class="rift-shutter rift-shutter-bottom"></div>
-      <svg class="rift-seam" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" fill="none" stroke="#8b3dff" stroke-width="7"/><path pathLength="1" fill="none" stroke="#efe4ff" stroke-width="1.6"/></svg>
+    <!-- Scythe Slash / crescent: monochrome ASCII artwork, click-to-enter. -->
+    <div id="page-loader-screen" class="rift-intro" aria-label="Scythe Slash — mở hành trình Nova">
       <canvas id="rift-canvas" aria-hidden="true"></canvas>
-      <svg class="rift-fallback" viewBox="0 0 760 400" aria-hidden="true">
-        <path d="M101 69 642 255" fill="none" stroke="#64677b" stroke-width="10" stroke-linecap="round"/>
-        <path d="M101 69 642 255" fill="none" stroke="#20202d" stroke-width="6" stroke-linecap="round"/>
-        <path d="m80 54 23 6 13 16-17 1z" fill="#424152"/>
-        <path d="m250 120 68 24m79 27 66 23" fill="none" stroke="#0b0a10" stroke-width="13"/>
-        <path d="M640 251C500 285 352 277 149 250 305 352 538 365 675 284Z" fill="#20202d" stroke="#8c98b0" stroke-width="3"/>
-        <path d="M160 255C350 333 547 335 664 279" fill="none" stroke="#a882ff" stroke-width="2"/>
-        <path d="m656 245 26-19-9-25 35 21 7 27-29 23" fill="#20202d" stroke="#424152" stroke-width="3"/>
-        <path d="m638 235 31 14 14 21-31 12-30-11z" fill="#424152" stroke="#778397" stroke-width="3"/>
-        <path d="m653 251 11 4 3 12-11 6-9-9z" fill="#54178a" stroke="#a882ff" stroke-width="1.5"/>
+      <svg class="rift-fallback" viewBox="0 0 506 414" aria-hidden="true">
+        <path d="M39 398 212 85" fill="none" stroke="#777" stroke-width="11"/>
+        <path d="M197 86 187 51 213 58 234 37 248 45C317 12 396 27 441 56L464 79C488 112 493 149 480 176C477 130 443 92 399 83C350 61 288 71 246 92L219 113Z" fill="#555" stroke="#bcbcbc" stroke-width="3"/>
       </svg>
-      <div class="rift-intro-copy"><h1>Nova Inovation</h1><p class="mono" data-rift-status role="status" aria-live="polite">FORGING THE NEXT CHAPTER</p><button type="button" class="rift-start mono" data-intro-start disabled>ĐANG CHUẨN BỊ…</button></div>
+      <div class="rift-intro-copy"><h1>Nova Inovation</h1><p class="mono" data-rift-status role="status" aria-live="polite">ĐANG CHUẨN BỊ HÀNH TRÌNH</p><button type="button" class="rift-start mono" data-intro-start disabled>ĐANG CHUẨN BỊ…</button></div>
       <button type="button" class="rift-skip" data-intro-skip aria-label="Bỏ qua intro">SKIP INTRO ↗</button>
       <template id="archived-baseline-loader">
       <div class="loader-radial-backdrop" id="loader-radial-backdrop"></div>
@@ -282,7 +272,7 @@
             data-idx="1"
           >
             <span class="nav-idx mono">02</span>
-            <span class="nav-txt">Studio</span>
+            <span class="nav-txt">Garage</span>
           </a>
           <a
             href="#sector-03"
@@ -415,7 +405,7 @@
           </span>
           <span class="tele-dot hide-md" aria-hidden="true"></span>
           <span class="tele-item tele-cam hide-md" id="hud-cam-label"
-            >KOENIGSEGG · LUXURY CABIN</span
+            >JESKO · LUXURY CABIN</span
           >
           <span class="tele-dot hide-sm" aria-hidden="true"></span>
           <span class="tele-item hide-sm">

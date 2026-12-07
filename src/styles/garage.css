@@ -1,0 +1,31 @@
+.sector-garage{align-items:flex-start;padding-top:42px}
+.nova-garage-wrap{max-width:360px}
+.nova-garage{padding:22px;border-radius:14px}
+.garage-heading{display:flex;align-items:center;gap:10px;color:#aab2bd;font-size:7px;letter-spacing:.8px;margin-bottom:16px}
+.garage-heading img{filter:invert(1);width:34px;height:34px;object-fit:contain;opacity:.88}
+.garage-monogram{display:grid;place-items:center;width:30px;height:30px;border:1px solid #d6869045;border-radius:7px;font-size:16px;color:#ead7dc;flex:none}
+.garage-live{margin-left:auto;color:#d68690;white-space:nowrap}
+.nova-garage h2{max-width:280px;font-size:clamp(25px,3vw,34px);font-weight:400;line-height:1.14;letter-spacing:-1.2px;margin:0 0 12px;color:#f2f0f1}
+.garage-label{display:block;font-size:8px;color:#aeb3be;letter-spacing:1.5px;margin:18px 0 9px}
+.garage-select{width:100%;min-height:42px;background:#0b0e16e8;color:#f0e9ec;border:1px solid #a9a8b638;border-radius:6px;font:11px Inter,sans-serif;padding:10px;cursor:pointer}
+.garage-views{display:flex;gap:6px;margin:10px 0 16px}
+.garage-views button{flex:1;min-height:32px;font:8px 'JetBrains Mono',monospace;letter-spacing:.4px;background:#11141b8c;color:#a9adb7;border:1px solid #ffffff20;border-radius:5px;cursor:pointer}
+.garage-views button[aria-pressed="true"]{color:#f3cbd1;background:#941c2b32;border-color:#db566966}
+.garage-cabin-views[hidden]{display:none}.garage-cabin-views{margin-top:-8px}.garage-cabin-views button{font-size:7px}
+.garage-views button:focus-visible,.garage-select:focus-visible{outline:2px solid #df7d8b;outline-offset:3px}
+.garage-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:7px;letter-spacing:.5px;color:#8b93a0;border-top:1px solid #ffffff18;padding-top:12px}
+.garage-specs strong{display:block;font-size:12px;font-weight:500;color:#dde0e6;margin-bottom:6px}
+.garage-pending{margin-top:16px;padding:10px;border:1px dashed #ffffff25;border-radius:7px;background:#11141b50}
+.garage-pending>span{font-size:7px;letter-spacing:1.4px;color:#a9b0bb}
+.garage-pending>strong{display:block;font-size:12px;font-weight:500;color:#e2d8dd;margin-bottom:5px}.garage-pending>span{display:block;font-size:8px;letter-spacing:.3px}
+.garage-pending p{font-size:10px;line-height:1.8;color:#9ea8b6;margin-top:8px}
+.garage-progress{height:2px;background:#ffffff14;margin-top:10px;overflow:hidden}.garage-progress i{display:block;height:100%;width:100%;transform:scaleX(var(--garage-progress,0));transform-origin:left;background:#d68690}.garage-progress[hidden],.garage-retry[hidden]{display:none}.garage-retry{background:#941c2b22;border:1px solid #db566955;border-radius:5px;padding:7px 10px;color:#e9b9c2;font-size:8px;cursor:pointer}.garage-retry:focus-visible{outline:2px solid #df7d8b;outline-offset:2px}
+.garage-footnote{font-size:6px;letter-spacing:1px;color:#838b98;margin-top:14px}
+@media(max-height:500px) and (orientation:landscape){
+ .sector-garage:not(.sector-cinema){align-items:flex-start;padding:8px 0 36px}
+ .nova-garage-wrap{max-width:285px}.nova-garage{padding:14px}.garage-heading{margin-bottom:9px;font-size:6px;gap:7px}.garage-heading img,.garage-monogram{width:22px;height:22px}.garage-monogram{font-size:13px}
+ .nova-garage h2{font-size:20px;letter-spacing:-.6px;margin-bottom:8px;max-width:none}.nova-garage>.nova-body-copy,.garage-specs,.garage-footnote{display:none}.garage-label{margin:10px 0 7px}
+ .garage-select{min-height:32px;font-size:9px;padding:7px}.garage-views{margin:8px 0}.garage-views button{min-height:28px;font-size:7px}
+ .garage-pending{margin-top:8px;padding:8px}.garage-pending p{font-size:9px;line-height:1.6;margin-top:5px}.sector-garage .section-eyebrow{font-size:8px;margin-bottom:8px}
+ .garage-pending>span{display:none}.garage-pending>strong{font-size:10px}
+}

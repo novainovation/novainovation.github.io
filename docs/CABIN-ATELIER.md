@@ -1,4 +1,4 @@
-# Nova / additive Koenigsegg cabin
+# Nova / additive Jesko cabin
 
 The user's request is to keep the current supplied vehicle and decorate its real
 interior, not replace it with the older procedural car or an unrelated cockpit.
@@ -13,25 +13,39 @@ interior, not replace it with the older procedural car or an unrelated cockpit.
 - The user-confirmed palette is **black/red**, not cognac: obsidian nappa
   (`#111317`), crimson leather (`#721321`), red stitching and subtle red ambient
   channels, with neutral brushed gunmetal hardware. Screens use matching red accents.
-- Crimson leather overlays use the **exact existing seat surfaces**. Polygon offset
-  avoids fighting the retained original faces without expanding the seat shape.
+- Crimson leather overlays copy the **existing seat surfaces**. Only additive-copy
+  normals are smoothed, and world-scale texture UVs give grain consistent density.
+  Polygon offset avoids fighting the retained original faces without expanding
+  the seat shape.
   Stitch curves sample the real front surface rather than a guessed seat shell.
 - Black soft-touch trim follows the original interior. New gunmetal inlays,
-  handles, speaker grilles, bound floor mats, console cradle, red ambient channels
-  and subtle headrest monograms are additive local detailing.
+  handles, speaker grilles, bound floor mats, console cradle, red ambient channels,
+  continuous perforated-black inserts, carbon door/console accents and a knurled
+  drive dial are additive local detailing. Headrests/steering use the official
+  Koenigsegg website shield. All three marks now follow their actual curved source
+  badge surfaces, offset 0.00028 scene units rather than floating planes.
+  See `docs/CABIN-FIXTURES.md` for the correction and fit tests.
+- `src/cabin-dashboard.js` fits instruments onto the original cluster, clips
+  leather/carbon bands directly from the dashboard, frames the four vent openings,
+  and joins the centre stack to the tunnel. It reuses the three source rotaries;
+  the earlier thick add-on screens and detached climate cylinders are removed.
 - The Alcantara lining samples the *innermost* source roof surface, not the outer
   painted skin. Opaque floor/door/firewall/bulkhead liners prevent direct views of
   the road and wheels through gaps, without hiding any source wheel or window.
-- Two small neutral/soft-rose cabin lights are active only inside. The previous bright cabin
+- Two small neutral/soft-rose cabin lights are dimmed to a negligible nonzero
+  intensity outside, preserving shader light counts. The previous bright cabin
   practical is dimmed inside and restored outside. There is no bloom/ray tracing.
 - Source glass is quite reflective/rough from inside. A **separate material clone**
   supplies clear, lightly tinted interior optics. On exit, the mesh is assigned
-  its unchanged original glTF material again. No source roughness, transmission,
+  its unchanged original glTF material again at rest. A separate reflection/tint
+  clone avoids the refraction pass in distant moving views. No source roughness, transmission,
   opacity, color, position or normal buffer is overwritten by this operation.
-- The 768×320 driver cluster reflects the existing cinematic speed/RPM/gear, not
+- The 1024×512 driver cluster reflects the existing cinematic speed/RPM/gear, not
   measured vehicle telemetry. Center climate/audio text is decorative, not a new
-  real navigation or vehicle-control system. All new textures are local canvas
-  textures; no downloaded imagery or external services are used.
+  real navigation or vehicle-control system. Instrument texture uploads are capped
+  at 8 Hz and skipped when readouts have not changed. Surface/display textures are
+  locally generated; the official shield is cached locally, not fetched remotely
+  by the running site.
 
 ## Main-site use
 
@@ -42,8 +56,22 @@ including these buttons. Scrolling exits through the side window, hides the
 controls, resets the inspection view and resumes the original exterior/sprint/
 departure sequence. Reverse scrolling restores the same decorated assembly.
 
-The regular personal content, navigation, HUD, music, desk viewer, mobile landscape
-gate and click-armed scythe are not replaced by this update.
+The regular personal content, navigation, HUD, music, mobile landscape gate and
+ASCII Scythe Slash remain. Garage replaces the active desk viewer and shares the
+renderer with all five supplied cars. Jesko stays the opening/sprint vehicle;
+extra models load only on selection. See `GARAGE-COLLECTION.md`.
+
+## Additional Aventador cabin
+
+The separate `src/aventador-cabin.js` fills the supplied Aventador exterior with
+a locally authored black/crimson sport cabin: two bucket seats, steering/controls,
+instruments, centre stack, four vents, doors, pedals and closed floor/firewall/
+bulkhead/roof lining. It adds **126 parts / 20 meshes / 33,812 triangles**, with
+Driver / Lounge / Seats cameras and reversible optical-glass clones. Its Driver
+eye clears the instrument digits; the Seats eye is behind the rear-view mirror.
+This is artistic local modelling, not a factory-CAD reconstruction. The original
+Aventador ZIP/Blender/source buffers remain untouched. This cabin does not replace
+or alter the fitted Jesko cabin; details/evidence are in `GARAGE-COLLECTION.md`.
 
 ## Isolated fitting workbench
 
@@ -58,28 +86,33 @@ Original/decorated toggle, using the same source, engine and decoration module.
 It is a separate, on-demand inspection page, excluded from the normal main build.
 The toggle removes only the additive group; source geometry remains present.
 
-## Validation
+## Preserved Jesko fixture validation
 
-- **30/30 local tests**: `npm test`. Tests compare original source mesh position /
+- The fixture correction passed **42/42 local tests**; the expanded Garage suite
+  now passes **55/55** with `npm test`. Tests compare original source mesh position /
   normal buffers and material values with decoration on/off, retain four wheels,
   check both fitted seats, clear windshield/roof eye rays, opaque wheel sightlines,
   reversible glass-clone restoration, a glass-only exit, normalized bounds,
   disposal, reversible motion and prior content/intro behavior.
 - Source asset stays **127,052 triangles / 11 meshes / seven materials**.
-- Added cabin: **41,724 triangles / 18 meshes / 161 authored detail parts**.
+- Added cabin: **48,673 triangles / 19 meshes / 239 authored detail parts**.
+  The fitted external projector emission adds one batch / 288 triangles.
   It is a source-preserving decorative layer, not an optimization of the source.
 - Runtime DPR/FPS caps, portrait suspension and idle drawing suspension remain.
   These are not physical-phone FPS measurements or a factory-interior certification.
 - **37/37 production browser checks** pass, including Driver / Lounge / Seats,
   the unchanged vehicle assembly, reverse scrolling and retained portfolio controls.
-- **20 actual desktop/touch captures** cover the three cabin views, glass exit,
-  exterior/sprint sequence and portrait gate. No console/page/HTTP errors were
-  captured. Reports and gallery are in `evidence/koenigsegg-cabin/`.
+- **20 actual desktop/touch captures** cover the three cabin views, pointer-look
+  changes, scrolling/parallax, glass exit and close/front/quarter headlight views.
+  No console/page/HTTP errors were captured. Latest reports/gallery:
+  `evidence/cabin-rework/visual/`. Earlier cabin and Garage/project reviews in
+  `evidence/cabin-refinement/` and `evidence/koenigsegg-cabin/` are historical.
 - Both `npm run build` and `npm run cabin:build` pass.
 - Source Blender SHA-256:
   `b413c53d4b6e35f96d2093250a4fe816609197426ab203779cf1e941e6e92513`.
 - Source GLB SHA-256:
   `68c36abf8a9a06658fbd0bfc4390d37aae9fa29db997fdd7c634f0def6fc9b15`.
 
-No Blender reconversion, commit, deployment or push is part of this task.
+No Jesko Blender reconversion is needed for this update. Publication uses the
+existing `main` / GitHub Pages workflow documented in `GARAGE-COLLECTION.md`.
 Original author/redistribution rights are still unverified; see third-party notices.

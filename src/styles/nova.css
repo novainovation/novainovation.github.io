@@ -185,6 +185,9 @@ html[data-glass-theme="fusion"] .glass{
    background:linear-gradient(155deg,rgba(18,22,38,.62) 0%,rgba(10,12,22,.74) 100%) !important;
   border-color:rgba(130,170,255,.26) !important;
 }
+/* Keep the optical bevel while scrolling; avoid recapturing the moving WebGL
+   backdrop through every card. Restore its subtle optical filter at rest. */
+body.is-scrolling .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .island-dock{position:fixed;top:18px;right:22px;z-index:85;pointer-events:auto}
 .island{border-radius:26px;padding:6px 12px;min-width:176px;max-width:290px;color:#edf2ff;overflow:hidden}
 .island-compact{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;color:inherit;cursor:pointer;padding:2px 0;font:inherit}

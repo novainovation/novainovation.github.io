@@ -5,7 +5,7 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5173,
     strictPort: true,
-    watch: { ignored: ['**/evidence/**'] },
+    watch: { ignored: ['**/evidence/**','**/dist*/**','**/public/assets/3d/**/*.glb'] },
   },
   build: {
     sourcemap: true,

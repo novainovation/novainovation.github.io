@@ -2,13 +2,14 @@
 import { Sv as GLTFLoader, ai as Box3, z as Vector3, zt as Group } from './vendor/three.js';
 import { sampleAction } from './cinematic-math.js';
 import { createLuxuryCabin } from './luxury-cabin.js';
+import { createFittedHeadlights } from './fitted-headlights.js';
 
 export const SUPPLIED_VEHICLE_URL = '/assets/3d/koenigsegg-supplied/koenigsegg.glb';
 export const SUPPLIED_VEHICLE_ID = 'koenigsegg-supplied';
 
 export async function createSuppliedKoenigsegg({ onProgress } = {}) {
   const gltf = await new GLTFLoader().loadAsync(SUPPLIED_VEHICLE_URL, onProgress);
-  return prepareSuppliedKoenigsegg(gltf);
+  const vehicle=prepareSuppliedKoenigsegg(gltf);await vehicle.cabin?.ready;return vehicle;
 }
 
 /** Also accepts a parsed GLB for geometry/rig tests without a browser renderer. */
@@ -17,7 +18,7 @@ export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
   root.name = 'Nova_Supplied_Koenigsegg';
   const assembly = gltf.scene;
   const geometries = new Set(), materials = new Set(), textures = new Set();
-  let cabin=null,glassMesh=null,sourceGlass=null,insideGlass=null;
+  let cabin=null,headlights=null,glassMesh=null,sourceGlass=null,insideGlass=null,motionGlass=null,insideMode=false,motionOptics=false;
   assembly.traverse(object => {
     if (!object.isMesh) return;
     geometries.add(object.geometry);
@@ -30,6 +31,7 @@ export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
   });
   const dispose = () => {
     cabin?.dispose();
+    headlights?.dispose();
     geometries.forEach(geometry => geometry.dispose());
     materials.forEach(material => material.dispose());
     textures.forEach(texture => texture.dispose());
@@ -90,7 +92,7 @@ export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
     const state = { transform: 0, aero: 0, driveBlend: 0, run: 0, phase: 0,
       leftHip: 0, rightHip: 0, supportHeight: 0, flight: 0 };
     const stats = {
-      id: SUPPLIED_VEHICLE_ID, imported: true, source: 'Koenigsegg_alterado.blend',
+      id: SUPPLIED_VEHICLE_ID, name:'Koenigsegg Jesko', imported: true, source: 'Koenigsegg_alterado.blend',
       asset: SUPPLIED_VEHICLE_URL, assemblyUUID: root.uuid,
       style: 'User-supplied dark Koenigsegg model; original body and four separate wheels',
       wheelCount: wheels.length, axles: 2, partCount: 5, meshCount, triangles,
@@ -99,20 +101,30 @@ export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
       bounds: { min: bounds.min.toArray(), max: bounds.max.toArray(), size: bounds.getSize(new Vector3()).toArray() },
       cabin: { verified: false, cameraAvailable: false },
     };
-    if(decorate){cabin=createLuxuryCabin({source:root});root.add(cabin.group);stats.cabin=cabin.stats;stats.totalTriangles=triangles+cabin.stats.triangles;}
+    headlights=createFittedHeadlights(root);
+    if(decorate){cabin=createLuxuryCabin({source:root});root.add(cabin.group,headlights.group);stats.cabin=cabin.stats;stats.lighting=headlights.stats;stats.totalTriangles=triangles+cabin.stats.triangles+headlights.stats.triangles;}
     glassMesh=root.getObjectsByProperty('isMesh',true).find(mesh=>mesh.material.name==='Window Glass');
     if(glassMesh){
       sourceGlass=glassMesh.material;insideGlass=sourceGlass.clone();materials.add(insideGlass);
       insideGlass.name='Luxury_cabin_optical_view';insideGlass.transmission=0;insideGlass.transparent=true;
       insideGlass.opacity=.035;insideGlass.depthWrite=false;insideGlass.envMapIntensity=.08;
+      insideGlass.forceSinglePass=true;
+      motionGlass=sourceGlass.clone();materials.add(motionGlass);
+      motionGlass.name='Luxury_motion_glass_LOD';motionGlass.transmission=0;motionGlass.transparent=true;
+      motionGlass.opacity=.30;motionGlass.depthWrite=false;
+      motionGlass.forceSinglePass=true;
     }
+    const applyOptics=()=>{if(glassMesh)glassMesh.material=insideMode&&cabin?insideGlass:motionOptics?motionGlass:sourceGlass;};
     return {
-      group: root, wheels, stats, state, cabin,
-      setCabinMode(inside){cabin?.setMode(inside);if(glassMesh)glassMesh.material=inside&&cabin?insideGlass:sourceGlass;},
+      group: root, wheels, stats, state, cabin, headlights,
+      setCabinMode(inside){insideMode=inside;cabin?.setMode(inside);applyOptics();},
+      setPerformanceOptics(active){if(motionOptics===active)return;motionOptics=active;applyOptics();},
+      getOpticsMode(){return insideMode?'cabin':motionOptics?'motion-lod':'source';},
       getCabinGlassOpacity(){return glassMesh?.material.opacity??1;},
       updateCabin(speed,rpm,gear){cabin?.update(speed,rpm,gear);},
       attachments: {
-        headlights: [[-.78, .61, 2.10], [.78, .61, 2.10]],
+        headlights: headlights.fixtures.map(f=>[...f.position]),
+        headlightTargets:headlights.fixtures.map(f=>[...f.target]),
         taillights: [[-.72, .77, -2.02], [.72, .77, -2.02]],
         exhaust: [0, .39, -2.24],
       },

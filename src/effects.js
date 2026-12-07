@@ -5,45 +5,7 @@
  * See docs/FINDINGS.md and evidence/source-provenance.json.
  */
 import { gsap } from "./vendor/animation.js";
-const Vx =
-    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>',
-  Gx =
-    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
-function createAudio(r) {
-  const e = document.getElementById("audio"),
-    t = document.getElementById("mute"),
-    n = document.getElementById("audio-icon");
-  e && ((e.src = r.src), (e.volume = 0.32));
-  function i() {
-    return !!(e && !e.paused && !e.muted && e.volume > 0.01);
-  }
-  function s() {
-    const o = i();
-    (t &&
-      (t.classList.toggle("is-playing", o),
-      t.setAttribute("aria-pressed", o ? "true" : "false")),
-      n && (n.innerHTML = o ? Gx : Vx));
-  }
-  return (
-    t &&
-      e &&
-      t.addEventListener("click", () => {
-        e.paused
-          ? ((e.muted = !1), e.play().then(s).catch(s))
-          : ((e.muted = !e.muted), s());
-      }),
-    e &&
-      (e.addEventListener("play", s),
-      e.addEventListener("pause", s),
-      e.addEventListener("error", s)),
-    s(),
-    {
-      play() {
-        e && e.play().then(s).catch(s);
-      },
-    }
-  );
-}
+import { createAudio } from './audio.js';
 function initCountUps() {
   const r = new IntersectionObserver(
     (e) =>

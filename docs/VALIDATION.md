@@ -2,8 +2,9 @@
 
 **Scope:** this report predates the requested Optimus Prime customization. Its
 results and comparison images describe the recovered Lamborghini baseline only.
-For the current Nova cabin/long-nose/robot version and new test outputs, see
-`NOVA.md` and `../evidence/nova/`. `OPTIMUS.md` and `../evidence/optimus/` cover
+For the current Jesko/five-car Garage version and new test outputs, see
+`NOVA.md`, `GARAGE-COLLECTION.md` and `../evidence/garage-collection/`.
+`OPTIMUS.md` and `../evidence/optimus/` cover
 the superseded square G1 intermediate customization, not the current version.
 
 Target: **https://giahoai.bond/**. Local development: `http://localhost:5173/`.

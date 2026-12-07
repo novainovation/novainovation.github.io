@@ -1,15 +1,15 @@
-# Nova — Supplied Koenigsegg / Shadow Scythe
+# Nova — Jesko cinematic / five-car Garage / ASCII Scythe Slash
 
 ## Experience
 
-**Click-armed 3D scythe → dimensional cut → source-fitted luxury cabin → exterior tour →
+**Click-armed ASCII Scythe Slash → diagonal tear → source-fitted Jesko cabin → five-car Garage / exterior tour →
 sprint readiness → front-to-rear orbit → accelerating rear departure.**
 
 `src/supplied-koenigsegg.js` loads the reviewed **4,097,176-byte GLB** converted
 from the user's `Koenigsegg_alterado.blend`. It uses the main site's existing
 vendor GLTFLoader/Three.js instance, not a second engine. The model contains
-**127,052 triangles, 11 rendered material meshes and seven materials**. It is not
-claimed to be a particular factory subtype, exact CAD or licensed factory mesh.
+**127,052 triangles, 11 rendered material meshes and seven materials**. The user
+identifies it as **Jesko**; this is not a claim of exact factory CAD or a licensed factory mesh.
 The original `.blend` and exported GLB are not modified by runtime rigging.
 
 The adapter rotates the +X source nose to portfolio +Z, normalizes the length to
@@ -21,10 +21,12 @@ Headlight, rear-trail and exhaust effect anchors are adjusted for this assembly.
 The opening camera is now calibrated **inside the supplied model**. The original
 seats, dashboard and steering remain; `src/luxury-cabin.js` adds source-fitted
 black/crimson upholstery, red stitched quilting, gunmetal trim, red ambient
-channels, instruments and console detail. A separate optical-view glass clone
-is used only inside; source glass is restored on exit without modifying its
-material. Driver / Lounge / Seats inspect the same assembly. See
-`docs/CABIN-ATELIER.md` for fit checks and limitations.
+channels, instruments, leather grain, perforated-black inserts, carbon and console
+detail. The headrests/steering use a locally cached official Koenigsegg website
+shield. Separate glass clones serve interior and distant-moving views; source
+glass is restored at exterior rest without modifying its material. Driver /
+Lounge / Seats inspect the same assembly. See `docs/CABIN-ATELIER.md` and
+`docs/CABIN-REFINEMENT.md` for fit checks, provenance and performance limits.
 
 The earlier `src/koenigsegg.js` is retained, but is no longer imported by the
 active scene. No moving aero flaps or
@@ -33,30 +35,26 @@ meter advances as a cinematic chapter indicator, not an active-aero simulation.
 
 ## Entrance
 
-- The original solid crescent has a bevelled blade, socket, faceted amethyst,
-  engraved runes, shaft fittings and wrapped grip. Static parts are combined into
-  six material batches.
-- The supplied holding-pose sketch guides the new silhouette: a long staff runs
-  from the upper-left pommel to the lower-right socket, with a returning crescent
-  sweeping left beneath it. Only the weapon is modeled: no character or hands.
+- `src/scythe-slash.js` draws the monochrome ASCII crescent and glyph trail with
+  Canvas2D, not WebGL or video. It adapts the publicly served fens.lol effect;
+  static REA provenance, unobserved/Premium runtime limits and rights are in
+  `docs/SCYTHE-SLASH.md`. No pixel-perfect full-screen runtime match is asserted.
 - The loaded scene waits in `awaiting-slash`. Click/tap or Enter/Space charges and
   slashes; there is no automatic slash when the vehicle finishes loading.
-- The whole held weapon retracts in depth, then drives directly toward the camera
-  in a 0.455-second accelerating strike. The shaft keeps facing the same way;
-  wrist tilt is small, with no half-turn or spinning showcase motion.
-  `src/scythe-math.js` shares the solid cutting-edge profile with the model and
-  projects its contact pose into the SVG seam, portal ribbon and shutters. The
-  fracture is an impact imprint, not a lateral tip-sweep curve.
-- The fracture starts after the strike, followed by the shutters opening. A light
-  blade trail and brief violet impact glow reinforce the hit without a white flash.
-- Dark-violet procedural smoke, branching energy, embers and instanced fragments
-  are interactive WebGL effects, not playback of the reference video.
+- The 2400 ms sequence pulls back, sweeps the ASCII silhouette and fades it while
+  opening a diagonal tear. Deterministic sampling lives in
+  `src/scythe-slash-math.js`; readiness/lifecycle in `src/rift-intro.js`.
 - Escape / Skip bypasses the entrance. A skip requested during loading is queued.
-  Reduced motion and unavailable WebGL use an explicit click/keyboard entrance
-  with a static version of the same stance. Reduced motion does not construct
-  the temporary scythe renderer.
-- All intro-owned geometry/materials are disposed and its WebGL context is lost
-  before the main stage starts drawing continuously.
+  Reduced motion keeps an explicit click/keyboard entrance with static artwork.
+- Intro canvas/resources are disposed before the main stage starts drawing
+  continuously. The intro creates **zero WebGL contexts**.
+- Music is gated by actual intro removal plus `body.entered`, not an early
+  pointer/wheel handler. Loading/charging/slash input cannot attempt playback.
+  Autoplay rejection can retry on a later post-entry gesture, respecting explicit
+  pause/mute. Hidden/portrait-gated completion waits rather than entering early.
+- The earlier solid weapon, sketch-derived stance, forward strike, violet smoke
+  and analytic 3D cut tests are retained as legacy code/evidence; they are not the
+  active entry. See `src/legacy-rift-intro.js` and `evidence/scythe-swing/`.
 
 ## Scroll chapters
 
@@ -67,6 +65,7 @@ Progress comes from responsive section anchors, not raw page percentages.
 | 0–.065 | Luxury cabin; Driver / Lounge / Seats inspection controls |
 | .065–.17 | Camera exits through the side window and moves to the front |
 | .17–.48 | Front, side and rear exterior tour |
+| Near .26 | Five-car Garage; exterior views and an authored Aventador cabin |
 | .48–.68 | Sprint readiness advances; source body geometry remains unchanged |
 | .68–.89 | VMAX sprint; wheels continue turning, car stays grounded |
 | .735–.89 | Continuous front-to-rear camera arc |
@@ -89,54 +88,106 @@ This is an inexpensive optical treatment, not physically simulated refraction.
 
 The music island retains expansion, play/pause and Liquid/Fusion controls. **H** /
 eye hides all HUD elements including the island; **H / Escape** restores them.
-Four navigation links, clock, copy-UID, signature, touch landscape gate and the
-illustrative setup's Desk / Screen / 360° / drag controls remain available.
+Four navigation links, clock, copy-UID, signature and touch landscape gate remain.
+Garage replaces the active Computer/desk renderer and reuses the existing scene.
+Jesko, Ferrari LaFerrari, Aventador, Apollo Project Evo and BMW M4 Widebody are
+all supplied assets, not invented substitutes. Only the selected extra is loaded;
+old extras are disposed after successful replacement and stale loads cannot win.
+Jesko stays resident and returns outside Garage. Four measured source-wheel rigs,
+Ferrari heading correction, viewport/card-aware framing, the additive Aventador
+cabin, optimized derivatives and rights are detailed in `GARAGE-COLLECTION.md`.
 
 ## Personal content
 
 `src/profile.js` still contains the supplied Nova Inovation identity, Developer
 and Gamer role, Coding/Gaming interests, study status, five contacts and future
-goals. Learning percentages below 20 are explicitly draft self-ratings. OwO Tool,
-Leno Cloud and Reg Token Discord remain three project cards without invented
-features. The supplied `https://leno-cloud.vercell.app` link is kept exactly.
+goals. Learning percentages below 20 are explicitly draft self-ratings. Six cards
+cover OwO Tool, Leno Cloud, Reg Token Discord, Leno Discord Mod, Microsoft Rewards
+Tool and Auto Quest. The corrected **https://leno-cloud.vercel.app** supersedes
+the earlier typo. Public descriptions are attributed to Leno, without inventing
+Nova's individual contribution or independently verifying its tool capabilities.
 
-The avatar stays the local Nova mark until a public image is supplied. Real setup
-photos/specifications and replacement music are non-blocking follow-ups. No
+The avatar stays the local Nova mark until a public image is supplied. Project
+contribution details and replacement music are non-blocking follow-ups. No
 Discord login credential is used or stored. Optional public-ID Lanyard presence
 still falls back to neutral DISCORD when unavailable.
 
 ## Performance and diagnostics
 
 - Main stage: desktop 30 FPS target, touch/low-core 24; DPR ≤1.25 / ≤1.
-- Intro: 24/30 FPS cap, ≤620,000 internal pixels, six weapon material batches,
-  instanced fragments and a single noise-based smoke plane.
+- Intro: Canvas2D, ≤850,000 internal pixels, idle 24 FPS and slash 30/60 FPS targets.
 - Main stage is static behind the entrance; it suspends drawing when hidden,
-  portrait-gated or idle after damping. The setup is lazily constructed and its
-  static views also stop drawing when settled.
+  portrait-gated or idle after damping. Garage adds no renderer or render loop.
+- Four extra runtime derivatives total 56.69 MB (9.56–18.61 MB each) instead of
+  loading 171.67 MB of input GLBs. WebP maps are capped at 1024 px. Extra model
+  requests are lazy; steady state retains Jesko and at most one extra. The
+  Aventador addition is 20 meshes / 33,812 triangles. Counts are not FPS guarantees.
 - The imported body's seven material primitives remain intact. Four centred
   wheel/steering rigs are animated independently, without constructing the old car.
-- Additive cabin detail: 18 meshes / 41,724 triangles, on top of the untouched
+- Additive cabin detail: 19 meshes / 48,673 triangles, on top of the untouched
   source's 11 meshes / 127,052 triangles. Static trims are batched; instrument
-  pixels update only when their readouts change and the cabin is active.
+  pixels update at most 8 Hz when readouts change and the cabin is active.
+- Scroll anchors are cached between layout changes; HUD writes are conditional.
+  Card backdrop filtering pauses during scroll, while bevels/shadows remain.
+- Shader/light variants are prepared before entry. Distant motion glass avoids
+  transmission; close cabin uses separate optics and exterior rest restores source
+  glass. Micro-detail is distance-culled without removing the original seats.
+- The official logos use curved source-badge geometry, not decal planes. The
+  measured projector faces, spotlight origins and cone roots agree; detached
+  headlamp flare sprites have been removed. See `docs/CABIN-FIXTURES.md`.
 - PBR/environment lighting, practical lights and a soft contact shadow are used.
   There is no ray tracing, multipass bloom or screen-space-reflection pipeline.
 
-`window.__novaIntro()`, `window.__novaPerf()` and `window.__novaSetup()` expose live
-test state. `poseErrorPx` checks the rendered forward strike against analytic
-projection; `alignmentErrorPx` checks blade-tip / fracture alignment only at the
-exact contact pose (otherwise null until that pose is inspected).
+`window.__novaIntro()`, `window.__novaPerf()` and `window.__novaGarage()` expose live
+test state, including logo readiness, shader counts and the active optics mode.
 Counters and FPS caps do not independently prove visual quality or device FPS.
-Intro diagnostics also expose grip, rotation, blade world position and projected
-shaft endpoints. Deterministic `inspectAt()` is explicitly opt-in and is not
-enabled by the normal portfolio initialization.
+Intro diagnostics expose ASCII pose, glyph counts, tear opening and disposal.
+Deterministic `inspectAt()` is opt-in, not enabled by normal initialization.
 
 ## Validation
 
-Run `npm test`, `npm run assets:verify`, `npm run test:browser`,
-`npm run cabin:review`, and `npm run build`. Browser suites use one modest-size
+Run `npm test`, `npm run assets:verify`, `npm run build`, then against the preview
+`npm run test:garage`, `npm run test:fixtures` and `npm run test:browser` sequentially.
+Browser suites use one modest-size
 context at a time and close it before moving to another device tier.
 
-### Luxury-cabin update
+### Current five-car / wheel / Aventador / audio correction
+
+- **55/55 local tests**, **37/37 production browser checks**, 52 Garage captures
+  and 20 renewed Jesko fixture captures pass. Garage reports and the current full-portfolio
+  regression report are in `evidence/garage-collection/`; see `GARAGE-COLLECTION.md`.
+- Original ZIP entries, extracted source/preparation inputs and runtime
+  derivatives are checked in `source-integrity.json`. Both Jesko hashes are unchanged.
+- Exterior framing includes actual camera-projected bounds and pointer extremes
+  on desktop/touch, plus 1366×768 laptop captures. Audio tests hold model readiness
+  and verify zero music attempts before the intro is actually removed.
+- Actual laptop specifications/lag recordings remain unknown; these local tests
+  do not establish physical-device smoothness.
+
+### Earlier badge / dashboard / headlight correction
+
+- **42/42 local tests**, **37/37 production browser checks** and 20 targeted
+  desktop/touch captures pass. Source files remain unchanged.
+- Latest evidence: `evidence/cabin-rework/`; full geometry/visual scope and limits
+  are in `docs/CABIN-FIXTURES.md`.
+- Latest scroll profiles retain the 59 median draw calls and show no late shader
+  programs. These are local emulation samples, not a device-FPS guarantee.
+
+### Earlier cabin / Garage / scroll refinement
+
+- **39/39 local tests** and **37/37 production browser checks** pass.
+- Latest 20 cabin and 24 Garage/project captures are in
+  `evidence/cabin-refinement/visual-final/` and `evidence/cabin-refinement/garage/`.
+  No console/page/HTTP errors were captured in these reviews.
+- Real wheel-input tests observe motion-glass activation/restoration, one actual
+  WebGL context and one GLB request on both desktop and landscape touch.
+- Before/latest profiles show fewer median draw calls (86 → 59) and no new shader
+  programs during latest scrolling. They **do not establish general FPS gains**;
+  see `docs/CABIN-REFINEMENT.md` for full RAF measurements and limits.
+- Original `.blend`/GLB hashes are unchanged; the active ASCII intro is retained.
+  More car files, actual laptop specs and project-role details remain follow-ups.
+
+### Earlier luxury-cabin update
 
 - **30/30 local tests** pass, including source geometry/material immutability,
   source-fitted upholstery, windshield eye clearance, opaque wheel sightlines,
@@ -185,7 +236,8 @@ Latest verification is in `evidence/scythe-swing/`:
   dedicated review config, not by the normal portfolio build.
 
 The separate silver Jesko / black Nocturne studies remain in the vehicle lab.
-Only the subsequently supplied Blender model has been integrated into the main site.
+The procedural studies are still isolated; the five user-supplied cars are the
+ones integrated into the main site.
 
 ### Earlier main-site baseline
 
@@ -212,5 +264,6 @@ requested by the application. Earlier `evidence/nova-cinema/`, `evidence/nova/`
 and `evidence/optimus/` results are historical and do not validate this revision.
 See `docs/NOVA-OPTIMUS-HISTORY.md` for the superseded robot implementation.
 
-No deployment, commit or push is performed. Do not run `scripts/recover-source.mjs`:
+Publication uses the existing repository's `main` / GitHub Pages workflow; a local
+build does not publish automatically. Do not run `scripts/recover-source.mjs`:
 it would restore the original reference application over the customization.

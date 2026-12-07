@@ -83,7 +83,8 @@ export function initMusicIsland({ audioController } = {}) {
       if(audioController?.play) audioController.play();
       else audio.play().catch(() => {});
     } else {
-      audio.pause();
+      if(audioController?.pause)audioController.pause();
+      else audio.pause();
     }
     syncAudio();
   });

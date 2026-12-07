@@ -1,4 +1,5 @@
 /** Nova's portfolio UI; supplied identity is centralized in profile.js. */
+import { garageVehicles } from './vehicle-catalog.js';
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const escapeUrl = (value, fallback = '#') => {
   const url = String(value ?? '').trim();
@@ -59,16 +60,20 @@ function renderSections(root, profile) {
       </div>
     </div></div>
   </section>
-  <section class="sector sector-gaming" id="sector-02" data-nav-index="1">
-    <div class="shell"><div class="panel-left gaming-wrap nova-studio-wrap">
-      <div class="section-eyebrow mono reveal-up"><span>03 · THE STUDIO</span></div>
-      <div class="stealth-card gaming-bento nova-studio reveal-up" data-spotlight>
-        <div class="setup-viewport"><canvas id="setup-canvas" aria-label="Góc bàn máy tính 3D minh họa cho Nova Inovation"></canvas><span class="setup-concept mono">INTERACTIVE CONCEPT / DRAG TO ROTATE</span></div>
-        <div class="setup-controls mono" role="group" aria-label="Góc xem setup minh họa"><button type="button" class="pose-btn active" data-setup-view="desk">Desk</button><button type="button" class="pose-btn" data-setup-view="screen">Screen</button><button type="button" class="pose-btn" data-setup-view="orbit">360°</button></div>
-        <div class="nova-studio-copy"><h2 class="bento-title">${escapeHtml(profile.setup.title)}</h2><p>${escapeHtml(profile.setup.note)}</p>
-          <div class="nova-fact-list mono">${profile.setup.hardware.length?profile.setup.hardware.map(x=>`<span>${escapeHtml(x)}</span>`).join(''):'<span>Ảnh setup & cấu hình thật · Chờ bổ sung</span>'}<span>${escapeHtml(profile.music?.note || 'Nhạc nền cá nhân · Mình sẽ chọn sau.')}</span></div>
-          <a class="stealth-mini-link mono" href="${escapeUrl(social('github').url)}" target="_blank" rel="noopener noreferrer">Khám phá GitHub ${socialIcons.arrow}</a>
-        </div>
+  <section class="sector sector-gaming sector-garage" id="sector-02" data-nav-index="1" aria-labelledby="garage-title">
+    <div class="shell"><div class="panel-left gaming-wrap nova-garage-wrap">
+      <div class="section-eyebrow mono reveal-up"><span>03 · THE GARAGE</span></div>
+      <div class="stealth-card nova-garage reveal-up" data-garage data-spotlight>
+       <div class="garage-heading"><span class="garage-monogram mono" aria-hidden="true">N</span><span class="mono">NOVA / PRIVATE COLLECTION</span><span class="garage-live mono">${String(garageVehicles.length).padStart(2,'0')} / MODELS</span></div>
+        <h2 id="garage-title">The midnight collection.</h2>
+         <p class="nova-body-copy">Jesko, LaFerrari, Aventador, Project Evo & M4. Chọn từng chiếc để khám phá trong Garage.</p>
+        <label class="garage-label mono" for="garage-model">CHỌN MODEL</label>
+         <select id="garage-model" class="garage-select" data-garage-model>${garageVehicles.filter(vehicle=>vehicle.available).map((vehicle,index)=>`<option value="${escapeHtml(vehicle.id)}">${String(index+1).padStart(2,'0')} — ${escapeHtml(vehicle.name)}</option>`).join('')}</select>
+         <div class="garage-views mono" role="group" aria-label="Góc xem xe trong garage"><button type="button" data-garage-view="quarter" aria-pressed="true">3/4 Front</button><button type="button" data-garage-view="side" aria-pressed="false">Side</button><button type="button" data-garage-view="rear" aria-pressed="false">Rear</button></div>
+         <div class="garage-views garage-cabin-views mono" role="group" aria-label="Nội thất Aventador được dựng thêm" data-garage-cabin hidden><button type="button" data-garage-view="driver" aria-pressed="false">Cabin / Driver</button><button type="button" data-garage-view="passenger" aria-pressed="false">Lounge</button><button type="button" data-garage-view="seats" aria-pressed="false">Seats</button></div>
+         <div class="garage-specs mono"><span><strong>05</strong> MODELS AVAILABLE</span><span><strong>ON DEMAND</strong> LAZY LOAD</span></div>
+         <div class="garage-pending"><strong data-garage-name>Koenigsegg Jesko</strong><span data-garage-detail>Jesko · model của Nova · cabin đen/đỏ</span><p data-garage-status role="status" aria-live="polite">Sẵn sàng.</p><div class="garage-progress" data-garage-progress hidden aria-hidden="true"><i></i></div><button type="button" class="garage-retry mono" data-garage-retry hidden>THỬ LẠI ↗</button></div>
+        <p class="garage-footnote mono">ONE SHARED SCENE · NO EXTRA 3D CANVAS</p>
       </div>
     </div></div>
   </section>
@@ -86,12 +91,12 @@ function renderSections(root, profile) {
   <section class="sector sector-stack" id="sector-03" data-nav-index="2">
     <div class="shell"><div class="panel-left stack-wrap nova-project-wrap">
       <div class="section-eyebrow mono reveal-up"><span>05 · PROJECT SPACE</span></div>
-      <div class="stealth-card nova-project-intro reveal-up"><h2 class="nova-card-heading">A few things on my mind.</h2><p class="nova-body-copy">Ba dự án mình muốn giới thiệu. Chi tiết sẽ được bổ sung khi sẵn sàng.</p></div>
+      <div class="stealth-card nova-project-intro reveal-up"><h2 class="nova-card-heading">Built with Leno.</h2><p class="nova-body-copy">Một số dự án trong hệ sinh thái Leno — dự án chung của Nova và Chanh. Nội dung đối chiếu từ website công khai.</p></div>
       <div class="nova-project-list">${projects}</div>
     </div></div>
   </section>
   <section class="sector sector-cinema" id="sector-transform" data-nav-index="2" aria-label="Koenigsegg sẵn sàng bứt tốc trên cao tốc đêm">
-    <div class="cinema-caption"><span class="mono cinema-kicker">06 / KOENIGSEGG · NIGHT DRIVE</span><h2>Built to<br>keep moving.</h2><p>Thân xe tối màu, ánh đèn lướt qua từng đường nét.<br>Koenigsegg tiếp tục hành trình, sẵn sàng bứt tốc.</p><div class="cinema-meter"><i id="transform-meter"></i></div><span class="mono" id="transform-readout">SPRINT READY · 000%</span></div>
+    <div class="cinema-caption"><span class="mono cinema-kicker">06 / KOENIGSEGG JESKO · NIGHT DRIVE</span><h2>Built to<br>keep moving.</h2><p>Thân xe tối màu, ánh đèn lướt qua từng đường nét.<br>Jesko tiếp tục hành trình, sẵn sàng bứt tốc.</p><div class="cinema-meter"><i id="transform-meter"></i></div><span class="mono" id="transform-readout">SPRINT READY · 000%</span></div>
   </section>
   <section class="sector sector-cinema sector-walk sector-run" id="sector-walk" data-nav-index="2" aria-label="VMAX SPRINT — Koenigsegg bứt tốc trên cao tốc đêm">
     <div class="cinema-caption cinema-caption-right"><span class="mono cinema-kicker">07 / RUN TOWARD WHAT'S NEXT</span><h2>A little faster.<br>A little further.</h2><p>Từng vòng bánh lăn qua những vệt sáng trên đường.<br>Góc nhìn xoay từ phía trước ra phía sau, hành trình vẫn tiếp tục.</p><span class="mono">SCROLL-DRIVEN TRACK MODE ↕</span></div>

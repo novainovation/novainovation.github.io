@@ -8,6 +8,7 @@ import {validateVehicleGlb} from './vehicle-glb-validation.mjs';
 import {Raycaster} from 'three';
 import {CABIN_EYE,CABIN_TARGET} from '../src/luxury-cabin.js';
 import {samplePrimeCamera} from '../src/prime-camera.js';
+import {inspectInteriorComponents} from '../src/cabin-fit.js';
 
 const bytes=await readFile(new URL('../public/assets/3d/koenigsegg-supplied/koenigsegg.glb',import.meta.url));
 const parse=()=>new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
@@ -160,5 +161,81 @@ test('Cabin optics use a disposable clone and the exit crosses glass rather than
     const from=samplePrimeCamera(.08).pos.clone(),to=samplePrimeCamera(.11).pos.clone();
     const ray=new Raycaster(from,to.clone().sub(from).normalize(),0,from.distanceTo(to));
     const hits=ray.intersectObject(vehicle.group,true);assert.equal(hits.length,1);assert.equal(hits[0].object.material.name,'Window Glass');
+  }finally{vehicle.dispose();}
+});
+
+test('Motion-only optics keep the source glass unchanged and restore it when scrolling settles',async()=>{
+  const vehicle=prepareSuppliedKoenigsegg(await parse());
+  try{
+    const mesh=vehicle.group.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Window Glass');
+    const original=mesh.material,signature=JSON.stringify(original.toJSON());
+    vehicle.setPerformanceOptics(true);assert.equal(vehicle.getOpticsMode(),'motion-lod');assert.notEqual(mesh.material,original);assert.equal(mesh.material.transmission,0);
+    vehicle.setCabinMode(true);assert.equal(vehicle.getOpticsMode(),'cabin');assert.equal(mesh.material.opacity,.035);
+    vehicle.setCabinMode(false);vehicle.setPerformanceOptics(false);assert.equal(mesh.material,original);assert.equal(JSON.stringify(original.toJSON()),signature);
+  }finally{vehicle.dispose();}
+});
+
+test('New upholstery detail is bounded and its micro-detail can be culled without losing the seats',async()=>{
+  const vehicle=prepareSuppliedKoenigsegg(await parse());
+  try{
+    const c=vehicle.cabin;assert.match(c.stats.surfaceDetail,/perforation/);assert.equal(c.stats.logoSource,'/assets/brands/koenigsegg-shield.png');
+    assert.ok(c.stats.meshCount<=22&&c.stats.triangles<50000);
+    c.setMode(false);c.setDetail(false);
+    assert.equal(c.group.getObjectByName('Cabin_distance_upholstery').visible,true);assert.equal(c.group.getObjectByName('Source_fitted_luxury_trim').visible,false);
+    c.setMode(true);c.setDetail(false);assert.equal(c.group.getObjectByName('Source_fitted_luxury_trim').visible,true);
+  }finally{vehicle.dispose();}
+});
+
+test('Steering and headrest shields follow the actual badge surfaces within 0.3 mm, not floating planes',async()=>{
+  const vehicle=prepareSuppliedKoenigsegg(await parse());
+  try{
+    const metallic=vehicle.group.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Carbon.001'&&!['FL','FR','RL','RR'].includes(m.name));
+    const scan=inspectInteriorComponents(metallic),p=scan.geometry.attributes.position;
+    const marks=vehicle.cabin.group.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Luxury_Koenigsegg_official_shield');
+    const ranges=marks.userData.partRanges;assert.equal(ranges.length,3);assert.equal(marks.material.depthWrite,true);
+    for(const range of ranges){
+      const steering=range.name.startsWith('Steering'),front=steering?-1:1;
+      const part=scan.parts.find(part=>steering?part.min[2]>.40&&part.max[2]<.43:
+        part.min[2]>-.25&&part.max[2]<-.23&&Math.sign(part.min[0])===Math.sign(marks.geometry.attributes.position.getX(range.start)));
+      assert.ok(part);const vertices=[...new Set(part.indices)].map(id=>new Vector3(p.getX(id),p.getY(id),p.getZ(id)));
+      const overlay=marks.geometry.attributes.position,zs=[];
+      for(let i=range.start;i<range.start+range.count;i++){
+        const point=new Vector3(overlay.getX(i),overlay.getY(i),overlay.getZ(i));
+        const distance=Math.min(...vertices.map(v=>v.distanceTo(point)));
+        assert.ok(distance>.00026&&distance<.00030,`${range.name} not seated: ${distance}`);zs.push(point.z);
+      }
+      assert.ok(Math.max(...zs)-Math.min(...zs)>.002,`${range.name} must follow curvature`);
+      assert.equal(vehicle.cabin.stats.badgeFits.filter(f=>f.front===front&&f.surfaceFitted).length,steering?1:2);
+    }
+    const before=marks.geometry.attributes.position.array.slice();
+    vehicle.group.position.set(2,.5,-3);vehicle.group.rotation.y=.6;vehicle.group.updateMatrixWorld(true);
+    assert.deepEqual(marks.geometry.attributes.position.array,before);assert.ok(vehicle.group.getObjectsByProperty('isMesh',true).includes(marks));
+    scan.geometry.dispose();
+  }finally{vehicle.dispose();}
+});
+
+test('Headlight emission and anchors originate on the two real source projector lenses',async()=>{
+  const vehicle=prepareSuppliedKoenigsegg(await parse());
+  try{
+    const {fixtures,stats,group}=vehicle.headlights;
+    assert.equal(fixtures.length,2);assert.equal(stats.flareBillboards,false);assert.ok(stats.triangles>0&&stats.triangles<500);
+    assert.equal(group.children.length,1);assert.equal(group.children[0].isMesh,true);
+    for(const [i,fixture] of fixtures.entries()){
+      const [x,y,z]=vehicle.attachments.headlights[i],{min,max}=fixture.sourceBounds;
+      near(x,(min[0]+max[0])/2,1e-7);near(y,(min[1]+max[1])/2,1e-7);
+      assert.ok(z-max[2]>.0003&&z-max[2]<.0004);assert.ok(z<1.91);
+      assert.ok(fixture.emitterTriangles>100);assert.ok(fixture.target[2]>z+20&&fixture.target[1]<y);
+    }
+    assert.ok(Math.abs(fixtures[0].position[0]+fixtures[1].position[0])<1e-5);
+  }finally{vehicle.dispose();}
+});
+
+test('Dashboard uses source-fitted instruments, four framed vents and the original three rotary controls',async()=>{
+  const vehicle=prepareSuppliedKoenigsegg(await parse());
+  try{
+    assert.deepEqual(vehicle.cabin.stats.dashboard,{integrated:true,sourceCluster:true,ventCount:4,sourceRotaries:3});
+    const names=vehicle.cabin.group.getObjectsByProperty('isMesh',true).flatMap(m=>m.userData.parts||[m.name]);
+    assert.ok(names.includes('Fitted_driver_cluster_screen'));assert.ok(names.includes('Sculpted_integrated_center_stack'));
+    assert.ok(!names.some(n=>/Digital_driver_cluster_bezel|Climate_satin_rotary|Integrated_center_screen_cradle/.test(n)));
   }finally{vehicle.dispose();}
 });

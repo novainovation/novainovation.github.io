@@ -1,7 +1,7 @@
 import {mkdir,writeFile} from 'node:fs/promises';
 import {launchBrowser,ready,scrollToScene,settleCamera} from './nova-browser-utils.mjs';
 
-const base=process.env.LOCAL_URL||'http://127.0.0.1:5192/',output='evidence/koenigsegg-cabin';
+const base=process.env.LOCAL_URL||'http://127.0.0.1:5192/',output=process.env.REVIEW_DIR||'evidence/koenigsegg-cabin';
 await mkdir(output,{recursive:true});
 const browser=await launchBrowser(),records=[],errors=[];let complete=false;
 const save=()=>writeFile(`${output}/review.json`,JSON.stringify({base,complete,errors,records},null,2));

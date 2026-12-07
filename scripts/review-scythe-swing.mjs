@@ -2,106 +2,92 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {launchBrowser} from './browser-utils.mjs';
 
-const base=process.env.SCYTHE_URL||'http://127.0.0.1:5191';
-const output='evidence/scythe-swing',quick=process.env.SCYTHE_QUICK==='1';
+const base=process.env.SCYTHE_URL||'http://127.0.0.1:5191',output='evidence/scythe-slash';
 await mkdir(output,{recursive:true});
-const browser=await launchBrowser(),records=[],checks=[],errors=[];let complete=false;
-async function check(name,fn){
-  try{const detail=await fn();checks.push({name,passed:true,detail});console.log(`PASS ${name}`);}
-  catch(e){checks.push({name,passed:false,error:e.stack});console.error(`FAIL ${name}: ${e.message}`);}
-}
+const browser=await launchBrowser(),checks=[],records=[],errors=[];let complete=false;
+async function check(name,fn){try{const detail=await fn();checks.push({name,passed:true,detail});console.log(`PASS ${name}`);}catch(e){checks.push({name,passed:false,error:e.stack});console.error(`FAIL ${name}: ${e.message}`);}}
 async function pageFor(context){
-  const page=await context.newPage();page.setDefaultTimeout(90000);
+  const page=await context.newPage();page.setDefaultTimeout(30000);
   page.on('pageerror',e=>errors.push(e.stack));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-  page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
-  return page;
+  page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});return page;
 }
-async function open(page,live=false){
-  await page.goto(`${base}/scythe-review.html${live?'?live=1':''}`,{waitUntil:'load',timeout:120000});
-  await page.waitForFunction(()=>window.__scytheReview&&window.__novaIntro?.().phase==='awaiting-slash');
+async function open(page,query=''){
+  await page.goto(`${base}/scythe-review.html${query}`,{waitUntil:'load',timeout:90000});
+  await page.waitForFunction(()=>window.__scytheReview&&window.__novaIntro?.());
 }
+const state=page=>page.evaluate(()=>window.__novaIntro());
+async function frames(page,n=45){await page.evaluate(n=>new Promise(resolve=>{let i=0;function tick(){if(++i>=n)resolve();else requestAnimationFrame(tick);}requestAnimationFrame(tick);}),n);}
 async function capture(page,size,label,p){
   assert.equal(await page.evaluate(p=>window.__scytheReview.inspectAt(p),p),true);
-  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
   const file=`${size}-${label}.png`;await page.screenshot({path:`${output}/${file}`});
-  const state=await page.evaluate(()=>window.__novaIntro());records.push({size,label,progress:p,file,state});console.log(`CAPTURE ${file}`);
+  records.push({size,label,progress:p,file,state:await state(page)});console.log(`CAPTURE ${file}`);
 }
 try{
-  const desktop=await browser.newContext({viewport:{width:1280,height:800},deviceScaleFactor:1,hasTouch:false});
-  const page=await pageFor(desktop);await open(page);
-  for(const [label,p]of [['held',0],['draw-back',.16],['loaded',.30],['release',.40],['snap',.46],['impact',.47],['fracture',.52],['follow-through',.58]])await capture(page,'desktop',label,p);
-  if(!quick){
-    await check('Staged samples advance forward without flipping, and the impact edge meets the fracture',async()=>{
-      const samples=[];
-      for(const p of [.331,.35,.38,.41,.44,.46,.47]){
-        await page.evaluate(p=>window.__scytheReview.inspectAt(p),p);samples.push(await page.evaluate(()=>window.__novaIntro()));
-      }
-      assert.ok(samples.every(s=>s.poseErrorPx<1.5&&s.cut===0&&s.shaftHead.x>s.shaftTail.x));
-      for(let i=1;i<samples.length;i++)assert.ok(samples[i].grip[2]>samples[i-1].grip[2]);
-      assert.ok(samples.at(-1).alignmentErrorPx!==null&&samples.at(-1).alignmentErrorPx<1.5);
-      return {samples:samples.length,maxPoseErrorPx:Math.max(...samples.map(s=>s.poseErrorPx)),impactErrorPx:samples.at(-1).alignmentErrorPx};
-    });
-    await open(page,true);
-    await check('The reference cross-body stance waits for a click, with pommel upper-left and blade below the staff',async()=>{
-      await page.evaluate(()=>new Promise(resolve=>{let n=0;function tick(){if(++n>40)resolve();else requestAnimationFrame(tick);}tick();}));
-      const s=await page.evaluate(()=>window.__novaIntro());assert.equal(s.phase,'awaiting-slash');assert.equal(s.progress,0);assert.equal(s.meshCount,6);
-      assert.ok(s.shaftTail.x<s.shaftHead.x-.4&&s.shaftTail.y<s.shaftHead.y-.25);
-      assert.ok(s.bladeTip.x<s.shaftHead.x-.4&&s.bladeTip.y>s.shaftTail.y+.25);
-      return {phase:s.phase,shaftHead:s.shaftHead,shaftTail:s.shaftTail,bladeTip:s.bladeTip};
-    });
-    await check('Real-time motion retracts then strikes directly forward without a spin, fractures afterwards and disposes',async()=>{
-      const ready=await page.evaluate(()=>window.__novaIntro());
-      await page.locator('[data-intro-start]').click();
-      const frames=await page.evaluate(()=>new Promise(resolve=>{
-        const frames=[];function tick(){const s=window.__novaIntro();frames.push(s);if(s.phase==='complete')resolve(frames);else requestAnimationFrame(tick);}tick();
-      }));
-      const strike=frames.filter(s=>s.phase==='slash'),wound=frames.filter(s=>s.poseStep==='loaded');
-      assert.ok(strike.length>=5&&wound.length>=1);assert.ok(strike.every(s=>s.cut===0&&s.poseErrorPx<1.5&&s.shaftHead.x>s.shaftTail.x));
-      for(let axis=0;axis<3;axis++)assert.ok(Math.max(...frames.filter(s=>s.rotation).map(s=>s.rotation[axis]))-Math.min(...frames.filter(s=>s.rotation).map(s=>s.rotation[axis]))<.3);
-      const impact=frames.find(s=>s.progress>=.47&&s.phase!=='complete'),forwardTravel=impact.grip[2]-wound.at(-1).grip[2];
-      assert.ok(forwardTravel>3.4);
-      assert.ok(Math.min(...wound.map(s=>s.bladeWorld[2]))<ready.bladeWorld[2]-1);
-      assert.ok(frames.find(s=>s.cut>0).progress>.47);assert.equal(frames.at(-1).rendererDisposed,true);
-      assert.equal(await page.locator('#page-loader-screen').count(),0);assert.ok(await page.locator('body').evaluate(e=>e.classList.contains('entered')));
-      return {samples:frames.length,strikeSamples:strike.length,maxPoseErrorPx:Math.max(...strike.map(s=>s.poseErrorPx)),forwardGripTravel:forwardTravel,firstFractureProgress:frames.find(s=>s.cut>0).progress};
-    });
-    await open(page,true);
-    await check('Escape still skips safely and releases the temporary renderer',async()=>{
-      await page.keyboard.press('Escape');await page.waitForFunction(()=>window.__novaIntro().phase==='complete');
-      const s=await page.evaluate(()=>window.__novaIntro());assert.equal(s.skipped,true);assert.equal(s.rendererDisposed,true);
-    });
-  }
+  const desktop=await browser.newContext({viewport:{width:1280,height:800},deviceScaleFactor:1}),page=await pageFor(desktop);
+  await open(page);
+  for(const [label,p]of [['held',0],['wind-up',.12],['swing',.24],['cut',.38],['impact',.5],['open',.62],['dissolve',.78],['revealed',.94]])await capture(page,'desktop',label,p);
+  await check('The active intro is an ASCII canvas, with no 3D/shutter layers',async()=>{
+    await page.evaluate(()=>window.__scytheReview.inspectAt(0));const s=await state(page);
+    assert.equal(s.effect,'Scythe Slash');assert.equal(s.effectId,'crescent');assert.equal(s.renderer,'canvas2d');assert.equal(s.webglContexts,0);
+    assert.ok(s.glyphCount>100);assert.ok(s.bladeTip.x>s.grip.x&&s.bladeTip.y<s.grip.y);
+    assert.equal(await page.locator('.rift-shutter,.rift-seam').count(),0);return s;
+  });
+  await open(page,'?live=1');
+  await check('It waits for a click and does not auto-play the slash',async()=>{
+    await frames(page);const s=await state(page);assert.equal(s.phase,'awaiting-slash');assert.equal(s.progress,0);assert.ok(s.frames>1);return {frames:s.frames,phase:s.phase};
+  });
+  await check('Real-time 2.4s reveal winds up, swings, opens and disposes exactly once',async()=>{
+    await page.evaluate(()=>{window.__slashFrames=new Promise(resolve=>{const result=[];const t=performance.now();function tick(){const s=window.__novaIntro();result.push({...s,at:performance.now()-t});if(s.phase==='complete')resolve(result);else requestAnimationFrame(tick);}requestAnimationFrame(tick);});});
+    await page.locator('[data-intro-start]').click();const samples=await page.evaluate(()=>window.__slashFrames);
+    assert.ok(samples.some(s=>s.angle<-.7));assert.ok(samples.filter(s=>s.phase==='slash').length>4);
+    assert.ok(samples.some(s=>s.tearOpen>.9&&s.weaponAlpha===0));assert.equal(samples.at(-1).rendererDisposed,true);
+    assert.equal(await page.locator('#page-loader-screen').count(),0);assert.equal(await page.evaluate(()=>window.__scytheReviewEntered),1);
+    assert.ok(samples.at(-1).at>=2300&&samples.at(-1).at<6500);return {samples:samples.length,elapsedMs:samples.at(-1).at};
+  });
+  await open(page,'?live=1');
+  await check('Escape skips and releases the temporary canvas',async()=>{await page.keyboard.press('Escape');await page.waitForFunction(()=>window.__novaIntro().phase==='complete');const s=await state(page);assert.equal(s.skipped,true);assert.equal(s.rendererDisposed,true);});
+  await open(page,'?live=1&defer=1');
+  await check('An early skip waits for model readiness and still enters only once',async()=>{
+    await page.keyboard.press('Escape');assert.equal((await state(page)).phase,'loading');assert.equal(await page.evaluate(()=>window.__scytheReviewEntered),0);
+    await page.evaluate(()=>{window.__scytheReview.setModelReady();window.__scytheReview.setModelReady();});
+    assert.equal((await state(page)).phase,'complete');assert.equal(await page.evaluate(()=>window.__scytheReviewEntered),1);
+  });
+  await open(page,'?live=1');
+  await check('The landscape gate pauses the slash instead of consuming its timeline',async()=>{
+    await page.keyboard.press('Enter');await page.waitForFunction(()=>window.__novaIntro().progress>.08);
+    const before=await page.evaluate(()=>{document.body.classList.add('needs-landscape');return window.__novaIntro().progress;});
+    await frames(page,25);assert.equal((await state(page)).progress,before);
+    await page.evaluate(()=>document.body.classList.remove('needs-landscape'));
+    await page.waitForFunction(()=>window.__novaIntro().phase==='complete');
+  });
   await desktop.close();
-  if(!quick){
-    const mobile=await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:1});
-    const phone=await pageFor(mobile);await open(phone);
-    for(const [label,p]of [['held',0],['loaded',.30],['snap',.46],['impact',.47],['fracture',.52]])await capture(phone,'mobile',label,p);
-    await check('Landscape mobile keeps the same near-horizontal swing and blade/trace alignment',async()=>{
-      await phone.evaluate(()=>window.__scytheReview.inspectAt(.455));const s=await phone.evaluate(()=>window.__novaIntro());
-      assert.ok(s.poseErrorPx<1.5&&s.shaftHead.x>s.shaftTail.x);assert.equal(s.cut,0);assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-      await phone.setViewportSize({width:932,height:430});await phone.evaluate(()=>window.__scytheReview.inspectAt(.455));
-      const resized=await phone.evaluate(()=>window.__novaIntro());assert.ok(resized.poseErrorPx<1.5);return {maxPoseErrorPx:Math.max(s.poseErrorPx,resized.poseErrorPx)};
-    });
-    await open(phone,true);await phone.locator('[data-intro-start]').click();await phone.waitForFunction(()=>window.__novaIntro().phase==='complete');
-    await check('Landscape touch entry completes without leaving its renderer alive',async()=>{assert.equal(await phone.evaluate(()=>window.__novaIntro().rendererDisposed),true);});
-    await mobile.close();
-    const reduced=await browser.newContext({viewport:{width:1152,height:720},reducedMotion:'reduce'}),quiet=await pageFor(reduced);await open(quiet,true);
-    await check('Reduced motion and keyboard entry bypass the swing rather than forcing animation',async()=>{
-      assert.equal(await quiet.evaluate(()=>window.__novaIntro().reducedMotion),true);
-      assert.equal(await quiet.locator('.rift-fallback').isVisible(),true);
-      const b=await quiet.locator('.rift-fallback').boundingBox();assert.ok(b.width>b.height&&b.x>=0&&b.y>=0&&b.x+b.width<=1152);
-      await quiet.screenshot({path:`${output}/reduced-held.png`});
-      records.push({size:'reduced-motion',label:'static-reference-stance',progress:0,file:'reduced-held.png',state:await quiet.evaluate(()=>window.__novaIntro())});
-      await quiet.keyboard.press('Enter');
-      await quiet.waitForFunction(()=>window.__novaIntro().phase==='complete');assert.equal(await quiet.evaluate(()=>window.__novaIntro().frames),0);
-    });
-    await reduced.close();
-  }
-  complete=true;
-}catch(error){errors.push(error.stack);console.error(error);}
+  const mobile=await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:1}),phone=await pageFor(mobile);
+  await open(phone);
+  for(const [label,p]of [['held',0],['wind-up',.12],['cut',.38],['open',.62],['revealed',.94]])await capture(phone,'touch',label,p);
+  await check('Touch landscape keeps square glyphs and survives a resize',async()=>{
+    await phone.setViewportSize({width:932,height:430});await phone.evaluate(()=>window.__scytheReview.inspectAt(0));const s=await state(phone);
+    assert.equal(s.cellSize,4.4);assert.ok(s.glyphCount>100);assert.ok(s.bladeTip.x<=932&&s.bladeTip.y>=0);
+    assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));return {glyphs:s.glyphCount,cell:s.cellSize};
+  });
+  await open(phone,'?live=1');await phone.locator('[data-intro-start]').tap();await phone.waitForFunction(()=>window.__novaIntro().phase==='complete');
+  await check('Touch activation completes and disposes',async()=>{assert.equal((await state(phone)).rendererDisposed,true);});
+  await mobile.close();
+  const reduced=await browser.newContext({viewport:{width:1152,height:720},reducedMotion:'reduce'}),quiet=await pageFor(reduced);await open(quiet,'?live=1');
+  await check('Reduced motion draws a still; Space enters without animating the cut',async()=>{
+    const before=await state(quiet);await frames(quiet);assert.equal((await state(quiet)).frames,before.frames);
+    await quiet.screenshot({path:`${output}/reduced-still.png`});records.push({size:'reduced-motion',label:'static',file:'reduced-still.png',state:before});
+    await quiet.keyboard.press('Space');assert.equal((await state(quiet)).phase,'complete');assert.equal((await state(quiet)).progress,1);
+  });
+  await reduced.close();
+  const fallback=await browser.newContext({viewport:{width:1152,height:720}});await fallback.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='2d'?null:get.call(this,type,...args);};});
+  const noCanvas=await pageFor(fallback);await open(noCanvas,'?live=1');
+  await check('Canvas failure retains a visible fallback and usable entry button',async()=>{
+    assert.equal(await noCanvas.locator('.rift-fallback').isVisible(),true);await noCanvas.locator('[data-intro-start]').click();assert.equal((await state(noCanvas)).phase,'complete');
+  });
+  await fallback.close();complete=true;
+}catch(e){errors.push(e.stack);console.error(e);}
 finally{
-  await browser.close();
-  await writeFile(`${output}/${quick?'quick-':''}review.json`,JSON.stringify({base,isolatedIntro:true,complete,checks,errors,records},null,2));
-  await writeFile(`${output}/gallery.html`,`<!doctype html><html lang="vi"><meta charset="utf-8"><title>Nova — chém tới, không xoay vòng</title><style>body{margin:28px;background:#101018;color:#ded7ed;font:14px system-ui}p{color:#a49bad;line-height:1.7;max-width:900px}a{color:#d0b6ff}h1{font-size:23px}h2{font-size:13px;margin-top:28px}img{display:block;max-width:1280px;width:100%;border:1px solid #494055;border-radius:7px}</style><h1>Nova / Kéo lùi lấy đà → chém thẳng tới</h1><p>Giữ dáng lưỡi hái theo ảnh mẫu, không người hoặc bàn tay. Cả cán và lưỡi được kéo lùi rồi đẩy mạnh về phía camera; cán không đảo đầu, vũ khí không xoay vòng. Chỉ có một góc nghiêng cổ tay nhỏ. Vết nứt hiện sau nhát chém, theo mép lưỡi tại điểm va chạm. Các khung WebGL thật dùng chung mã intro với portfolio; ảnh tĩnh không thể hiện tốc độ chuyển động.</p><p><a href="${base}/scythe-review.html?live=1" target="_blank" rel="noopener">Xem cú chém tới trên bản build local ↗</a></p>${records.map(r=>`<h2>${r.size} / ${r.label} / ${r.progress}</h2><img loading="lazy" src="${r.file}" alt="${r.label}">`).join('')}</html>`);
+  await browser.close();await writeFile(`${output}/review.json`,JSON.stringify({base,complete,basis:'Local runtime; original fullscreen motion is statically inferred, not observed',checks,errors,records},null,2));
+  await writeFile(`${output}/gallery.html`,`<!doctype html><html lang="vi"><meta charset="utf-8"><title>Nova / Scythe Slash</title><style>body{margin:28px;background:#101014;color:#ddd;font:14px system-ui}p{max-width:900px;line-height:1.7;color:#aaa}a{color:#ddd}h2{font-size:14px;margin-top:28px}img{display:block;width:100%;max-width:1280px;border:1px solid #333}</style><h1>Scythe Slash / ASCII</h1><p>Đúng mã crescent đã được REA phân tích từ JavaScript công khai của fens.lol. Thumbnail gốc đã được quan sát; bản fullscreen gốc còn khóa Premium, nên chưa có phép so sánh pixel/timing trực tiếp với runtime gốc. Đây là các khung hình thật của bản triển khai local, không phải ảnh thiết kế.</p><p><a href="${base}/scythe-review.html?live=1">Chạy intro local ↗</a></p>${records.map(r=>`<h2>${r.size} / ${r.label}</h2><img loading="lazy" src="${r.file}" alt="${r.label}">`).join('')}</html>`);
 }
 if(!complete||errors.length||checks.some(c=>!c.passed))process.exitCode=1;

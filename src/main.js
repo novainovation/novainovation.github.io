@@ -18,8 +18,8 @@ import {
   updateActivePill,
 } from "./effects.js";
 import { createVehicleStage } from "./scene.js";
-import { createSetupViewer } from "./setup-viewer.js";
-import { mapSceneProgress } from "./scene-timeline.js";
+import { mapSceneProgress,sceneAnchors } from "./scene-timeline.js";
+import { initGarage } from './garage.js';
 import { createRiftIntro } from './rift-intro.js';
 import { initLiquidGlass } from './liquid-glass.js';
 import { initMusicIsland } from './music-island.js';
@@ -27,6 +27,7 @@ import "./styles/fonts.css";
 import "./styles/site.css";
 import "./styles/nova.css";
 import './styles/cinematic.css';
+import './styles/garage.css';
 gsap.registerPlugin(ScrollTrigger);
 document.title = `${profile.name} — Personal Portfolio`;
 renderSections(document.getElementById("app"), profile);
@@ -50,29 +51,15 @@ const lh = createAudio(profile.music);
 let ic = null;
 const rc = createRiftIntro({
     onEnter: () => {
-      (document.body.classList.add("entered"),
-        ic && ic.start(),
-        lh.play(),
-        _r[0] && updateActivePill(_r[0]),
-        setTimeout(() => {
-          ScrollTrigger.refresh();
-          const r = document.querySelector(".dock-link.active") || _r[0];
-          r && updateActivePill(r);
-        }, 220));
+       document.body.classList.add("entered");
+       ic && ic.start();
+       lh.enter();
+      // Refresh as soon as overflow unlocks, not during the first navigation.
+      ScrollTrigger.refresh();
+      const active = document.querySelector(".dock-link.active") || _r[0];
+      active && updateActivePill(active);
     },
-  }),
-  D4 = document.getElementById("audio"),
-  ch = () => {
-    D4 && D4.paused && lh.play();
-  };
-window.addEventListener("pointerdown", ch, {
-  once: !0,
-  passive: !0,
-});
-window.addEventListener("wheel", ch, {
-  once: !0,
-  passive: !0,
-});
+   });
 const Yr = createVehicleStage({
   canvas: document.getElementById("hypercar-canvas"),
   onTelemetry: updateTelemetry,
@@ -87,14 +74,7 @@ Yr ||
   ((G4 = document.getElementById("webgl-stage")) == null ||
     G4.classList.add("no-webgl"),
   rc.setModelReady());
-let setupViewer=null;
-const setupCanvas=document.getElementById('setup-canvas');
-if(setupCanvas){
-  const setupObserver=new IntersectionObserver(([entry])=>{
-    if(entry.isIntersecting&&!setupViewer){setupViewer=createSetupViewer({canvas:setupCanvas});setupObserver.disconnect();}
-  },{rootMargin:'100px'});
-  setupObserver.observe(setupCanvas);
-}
+initGarage({stage:Yr,showToast});
 const F1 = document.getElementById("toast");
 let N4 = null;
 function showToast(r) {
@@ -104,12 +84,6 @@ function showToast(r) {
     clearTimeout(N4),
     (N4 = setTimeout(() => F1.classList.remove("show"), 1800)));
 }
-document.querySelectorAll('[data-setup-view]').forEach(button => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('[data-setup-view]').forEach(other => other.classList.toggle('active', other === button));
-    setupViewer?.setView(button.dataset.setupView);
-  });
-});
 initCountUps();
 initClock();
 initCardEffects();
@@ -187,13 +161,18 @@ let B4 = window.scrollY,
   hh = -1,
   z4 = -1;
 const walkCaption=document.querySelector('#sector-walk .cinema-caption');
+let scrollMaximum=1,scrollAnchors=[],scrollSyncFrame=0,scrollEndTimer=0;
+function refreshScrollLayout(){
+  scrollMaximum=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  scrollAnchors=sceneAnchors(scrollMaximum);
+}
+refreshScrollLayout();
+new ResizeObserver(refreshScrollLayout).observe(document.getElementById('app'));
+document.fonts.ready.then(refreshScrollLayout);
+ScrollTrigger.addEventListener('refresh',refreshScrollLayout);
 function updateScrollProgress(r, e = 0) {
   hh = r;
-  const t = Math.max(
-      1,
-      document.documentElement.scrollHeight - window.innerHeight,
-    ),
-    n = mapSceneProgress(r, t);
+  const n = mapSceneProgress(r,scrollMaximum,scrollAnchors);
   if(walkCaption)walkCaption.style.opacity=String(Math.max(0,Math.min(1,(.84-n)/.025)));
   document.body.classList.toggle('cinema-active',n>.455&&n<.98);
   if ((Yr && Yr.setScroll(n, e), zl)) {
@@ -203,6 +182,8 @@ function updateScrollProgress(r, e = 0) {
       (zl.style.opacity = i.toFixed(3)),
       (zl.style.pointerEvents = i < 0.15 ? "none" : "auto"));
   }
+  document.body.classList.add('is-scrolling');clearTimeout(scrollEndTimer);
+  scrollEndTimer=setTimeout(()=>document.body.classList.remove('is-scrolling'),140);
 }
 Bi &&
   (Bi.on("scroll", ({ scroll: r, velocity: e }) => {
@@ -215,12 +196,11 @@ Bi &&
 window.addEventListener(
   "scroll",
   () => {
-    const r = window.scrollY,
-      e = r - B4;
-    ((B4 = r),
-      refreshReveals(),
-      !(Bi && Math.abs(r - hh) < 0.5) &&
-        (ScrollTrigger.update(), updateScrollProgress(r, e)));
+    if(scrollSyncFrame)return;
+    scrollSyncFrame=requestAnimationFrame(()=>{
+      scrollSyncFrame=0;const r=window.scrollY,e=r-B4;B4=r;
+      if(!(Bi&&Math.abs(r-hh)<.5)){ScrollTrigger.update();updateScrollProgress(r,e);}
+    });
   },
   {
     passive: !0,
@@ -240,7 +220,7 @@ function setActiveSection(r) {
     _r[r] && updateActivePill(_r[r]));
 }
 function handleResize() {
-  (updateOrientationGate(), refreshReveals());
+  (updateOrientationGate(), refreshReveals(),refreshScrollLayout());
   const r = document.querySelector(".dock-link.active") || _r[0];
   r && updateActivePill(r, !0);
 }

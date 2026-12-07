@@ -1,0 +1,201 @@
+{
+  "tools": {
+    "core": "4.5.1",
+    "sharp": {
+      "aom": "3.15.3",
+      "archive": "3.8.11",
+      "cairo": "1.18.6",
+      "cgif": "0.5.4",
+      "exif": "0.6.26",
+      "expat": "2.11.0",
+      "ffi": "3.8.2",
+      "fontconfig": "2.18.4",
+      "freetype": "2.15.0",
+      "fribidi": "1.0.18",
+      "glib": "2.91.0",
+      "harfbuzz": "15.2.0",
+      "heif": "1.23.7",
+      "highway": "1.4.0",
+      "imagequant": "2.4.1",
+      "lcms": "2.20",
+      "mozjpeg": "0826579",
+      "pango": "1.58.2",
+      "pixman": "0.46.4",
+      "png": "1.6.59",
+      "proxy-libintl": "0.5",
+      "rsvg": "2.63.4",
+      "tiff": "4.7.2",
+      "uhdr": "2.0.2",
+      "vips": "8.18.8",
+      "webp": "1.6.0",
+      "xml2": "2.15.4",
+      "zlib-ng": "2.3.3",
+      "sharp": "0.35.6"
+    }
+  },
+  "records": [
+    {
+      "id": "ferrari-laferrari",
+      "source": "ferrari/source/ferrari_laferrari.glb",
+      "sourceUnchanged": true,
+      "before": {
+        "bytes": 27014460,
+        "sha256": "ef5f91ca4dc540744d22b297cd91bd71981498a80df6e36a9fad5b1827092553",
+        "triangles": 587310,
+        "meshes": 85,
+        "materials": 85,
+        "images": 4,
+        "sourceMetadata": {
+          "author": "SC (https://sketchfab.com/srineshchethiya)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/ferrari-laferrari-f75b682bb0de4a14b3b6c1f52862ca48",
+          "title": "Ferrari laferrari"
+        },
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 9564012,
+        "sha256": "8f7933b1558d27661370a6070a92c9a423fd4f0d98cbb75733e5841110bc7ded",
+        "triangles": 302781,
+        "meshes": 68,
+        "materials": 32,
+        "images": 4,
+        "sourceMetadata": {
+          "author": "SC (https://sketchfab.com/srineshchethiya)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/ferrari-laferrari-f75b682bb0de4a14b3b6c1f52862ca48",
+          "title": "Ferrari laferrari"
+        },
+        "extensionsRequired": [
+          "EXT_texture_webp"
+        ]
+      },
+      "derivative": {
+        "simplifyRatio": 0.6,
+        "maxRelativeError": 0.0001,
+        "maxTextureSize": 1024,
+        "imageFormat": "webp",
+        "quality": 90
+      },
+      "asset": "/assets/3d/ferrari-laferrari/ferrari-laferrari.glb"
+    },
+    {
+      "id": "lamborghini-aventador",
+      "source": "lamborghini/converted/aventador.glb",
+      "sourceUnchanged": true,
+      "before": {
+        "bytes": 45560320,
+        "sha256": "03727c3cd2d4e9f3397aff169910e2d4ffcd787ed26afe301bb1cd4aaf311cfc",
+        "triangles": 735342,
+        "meshes": 25,
+        "materials": 23,
+        "images": 7,
+        "sourceMetadata": null,
+        "extensionsRequired": [
+          "KHR_texture_transform"
+        ]
+      },
+      "after": {
+        "bytes": 17771208,
+        "sha256": "860805a4074c62f6086689ac4bac46c048d23ecac5bc91033e9a1c0c7c982ce8",
+        "triangles": 441354,
+        "meshes": 25,
+        "materials": 23,
+        "images": 7,
+        "sourceMetadata": null,
+        "extensionsRequired": [
+          "EXT_texture_webp",
+          "KHR_texture_transform"
+        ]
+      },
+      "derivative": {
+        "simplifyRatio": 0.5,
+        "maxRelativeError": 0.0001,
+        "maxTextureSize": 1024,
+        "imageFormat": "webp",
+        "quality": 90
+      },
+      "asset": "/assets/3d/lamborghini-aventador/aventador.glb"
+    },
+    {
+      "id": "apollo-project-evo",
+      "source": "apollo/source/2022 Apollo Project Evo.glb",
+      "sourceUnchanged": true,
+      "before": {
+        "bytes": 77150208,
+        "sha256": "3c82f503b025c4583f04acdefeaea3bb6a3c07b26b318c575277b2593f3ec80a",
+        "triangles": 357927,
+        "meshes": 90,
+        "materials": 26,
+        "images": 30,
+        "sourceMetadata": null,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 18611484,
+        "sha256": "4257c6e853e0615776383b8c915e9ab5b8cc281c0fa3803846034aa053f9be0b",
+        "triangles": 317949,
+        "meshes": 90,
+        "materials": 26,
+        "images": 29,
+        "sourceMetadata": null,
+        "extensionsRequired": [
+          "EXT_texture_webp"
+        ]
+      },
+      "derivative": {
+        "simplifyRatio": 0.8,
+        "maxRelativeError": 0.0001,
+        "maxTextureSize": 1024,
+        "imageFormat": "webp",
+        "quality": 90
+      },
+      "asset": "/assets/3d/apollo-project-evo/apollo-project-evo.glb"
+    },
+    {
+      "id": "bmw-m4-widebody",
+      "source": "bmw/source/bmw_m4_modified_widebody_knitro_builds.glb",
+      "sourceUnchanged": true,
+      "before": {
+        "bytes": 21945796,
+        "sha256": "751c816b8ec140120a5a9a498db606a760cde8bdf3f2e98ff83781a6b6bd23ea",
+        "triangles": 534107,
+        "meshes": 61,
+        "materials": 29,
+        "images": 23,
+        "sourceMetadata": {
+          "author": "knitro_builds (https://sketchfab.com/knitro_builds)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8",
+          "title": "BMW M4 Modified Widebody @knitro_builds"
+        },
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 10748136,
+        "sha256": "ee780e9d415a380374c21079368d5104eaf956a6f20c6c6cb183aef23a1e6a6a",
+        "triangles": 336749,
+        "meshes": 60,
+        "materials": 29,
+        "images": 23,
+        "sourceMetadata": {
+          "author": "knitro_builds (https://sketchfab.com/knitro_builds)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8",
+          "title": "BMW M4 Modified Widebody @knitro_builds"
+        },
+        "extensionsRequired": [
+          "EXT_texture_webp"
+        ]
+      },
+      "derivative": {
+        "simplifyRatio": 0.6,
+        "maxRelativeError": 0.0001,
+        "maxTextureSize": 1024,
+        "imageFormat": "webp",
+        "quality": 90
+      },
+      "asset": "/assets/3d/bmw-m4-widebody/bmw-m4-widebody.glb"
+    }
+  ]
+}

@@ -55,13 +55,17 @@ import {
 } from "./vendor/three.js";
 import { createJeskoExhaust } from './jesko-exhaust.js';
 import { createSuppliedKoenigsegg } from './supplied-koenigsegg.js';
+import { loadGarageVehicle } from './garage-vehicle.js';
+import { createGarageModels } from './garage-models.js';
+import { DEFAULT_VEHICLE_ID,garageVehicleById } from './vehicle-catalog.js';
 import { CABIN_VIEWS } from './luxury-cabin.js';
 import { samplePrimeCamera } from './prime-camera.js';
+import { GARAGE_SHOTS,fitGarageShot } from './garage-camera.js';
 import { sampleAction } from './cinematic-math.js';
 import { createCinematicWorld } from './cinematic-world.js';
 const cameraLabels = [
-    "KOENIGSEGG · LUXURY CABIN",
-    "KOENIGSEGG · EXTERIOR",
+    'JESKO · LUXURY CABIN',
+    'KOENIGSEGG JESKO · EXTERIOR',
     "SPRINT · BUILDING PACE",
     "VMAX · FULL SPRINT",
     "REAR CHASE · NO LOOKING BACK",
@@ -648,7 +652,14 @@ function createVehicleStage({
   onModelReady: n,
 }) {
   if (!r) return null;
-  let lastActivity=performance.now(),lastDraw=0,framesRendered=0,idlePaused=false,wasEntered=false,lastDrawCost=0;
+  let lastActivity=performance.now(),lastDraw=0,framesRendered=0,idlePaused=false,wasEntered=false,lastDrawCost=0,shadersPrepared=false;
+  let garageView='quarter';
+  let garageFrame=null,garageFrameBounds=null,garageFrameView='',garageFrameAspect=0,garageFrameInset=-1,garagePanelInset=.32;
+  const garageShotPosition=new z(),garageShotTarget=new z();
+  const measureGarageInset=width=>{
+    const right=document.querySelector('.nova-garage-wrap')?.getBoundingClientRect().right;
+    if(right>0)garagePanelInset=Math.min(.60,(right+18)/width);
+  };
   const wake=()=>{lastActivity=performance.now();};
   const cabinControls=document.getElementById('cabin-view-controls');
   let cabinView='driver';
@@ -677,6 +688,10 @@ function createVehicleStage({
     return null;
   }
   i || yx.init();
+  // Refraction is a secondary, filtered image in the source glass. A smaller
+  // transmission buffer preserves its shape/tint and the unchanged material,
+  // without rendering the full highway at screen resolution twice.
+  a.transmissionResolutionScale=o ? .5 : .65;
   const l = () => {
       const x0 = window.visualViewport,
         Me = Math.max(
@@ -700,6 +715,7 @@ function createVehicleStage({
   const targetFps=i||o?24:30;
   let h = c();
   const d = l();
+  measureGarageInset(d.w);
   (a.setPixelRatio(h),
     a.setSize(d.w, d.h, !1),
     (a.toneMapping = fu),
@@ -716,6 +732,8 @@ function createVehicleStage({
   v.compileEquirectangularShader();
   const g = new xx();
   let _ = v.fromScene(g, 0.04).texture;
+  let resolveEnvironment;
+  const environmentReady=new Promise(resolve=>{resolveEnvironment=resolve;});
   ((f.environment = _),
     (f.environmentIntensity = i ? 0.72 : 0.68),
     g.dispose(),
@@ -729,11 +747,11 @@ function createVehicleStage({
           (f.environment = _),
           (f.environmentIntensity = i ? 0.76 : 0.72),
            v.dispose());
-        wake();
+         wake();resolveEnvironment();
       },
       void 0,
       () => {
-        v.dispose();
+        v.dispose();resolveEnvironment();
       },
     ));
   const S = new jt(56, d.w / d.h, 0.05, 360),
@@ -981,20 +999,8 @@ function createVehicleStage({
   (q0.position.set(-.68, .50, 1.94), (q0.rotation.x = 0.018));
   const _0 = new xe(g0, y0);
   (_0.position.set(.68, .50, 1.94), (_0.rotation.x = 0.018));
-  const T0 = createLightTexture(),
-    F0 = new Xu({
-      map: T0,
-      color: 15792639,
-      transparent: !0,
-      opacity: 0.92,
-      blending: In,
-      depthWrite: !1,
-      depthTest: !0,
-    }),
-    U0 = new j5(F0);
-  (U0.position.set(-.68, .50, 1.98), U0.scale.set(.42, .25, 1));
-  const P0 = new j5(F0);
-  (P0.position.set(.68, .50, 1.98), P0.scale.set(.42, .25, 1));
+  // No camera-facing headlamp flare cards. Visible emission is fitted directly
+  // to the projector surface by the supplied-vehicle adapter.
   const se = createGlowTexture(),
     z0 = new Dn({
       map: se,
@@ -1046,7 +1052,30 @@ function createVehicleStage({
   let truck = null, modelError = null;
   const ze = [];
   let je = !1;
-  // Load the reviewed asset with separately owned trim fitted to its real interior.
+  let garageCar=null,garageShowing=false,garagePreparing=0;
+  const garageListeners=new Set();
+  const garageModels=createGarageModels({
+    defaultId:DEFAULT_VEHICLE_ID,
+    load:(id,options)=>loadGarageVehicle(garageVehicleById(id),options),
+    async prepare(vehicle){
+      // Compile against this same scene's light/environment state before swapping.
+      // Keep the old car on screen and suspend only draws while compiling.
+      garagePreparing++;
+      try{
+        vehicle.group.updateMatrixWorld(true);await a.compileAsync(vehicle.group,S,f);
+        if(vehicle.cabin){vehicle.cabin.setMode(true);await a.compileAsync(vehicle.group,S,f);vehicle.cabin.setMode(false);}
+      }
+      finally{garagePreparing--;wake();}
+    },
+    commit(vehicle){
+      garageCar=vehicle;
+      if(!['quarter','side','rear'].includes(garageView))garageView='quarter';
+      if(vehicle){vehicle.group.visible=false;Y.add(vehicle.group);}
+      if(!i)a.shadowMap.needsUpdate=true;wake();
+    },
+    onState(state){garageListeners.forEach(listener=>listener(state));},
+  });
+  // Keep the original cabin, wheels and projector fit for the Jesko journey.
   queueMicrotask(async () => {
     if (j0) return;
     try {
@@ -1055,37 +1084,28 @@ function createVehicleStage({
         if (!j0 && event.total) t && t(10 + Math.round(event.loaded / event.total * 75));
       } });
       if (j0) { loaded.dispose(); return; }
-      truck = loaded;
-      le = truck.group;
-      Z0 = null;
-      ze.push(...truck.wheels);
-      [$.position, J.position, q0.position, _0.position, U0.position, P0.position].forEach((position, index) => {
-        position.set(...truck.attachments.headlights[index % 2]);
-      });
-      m0.position.set(0, .77, -2.02);
-      const exhaust = truck.attachments.exhaust;
-      o0.group.position.set(exhaust[0], exhaust[1] - .44, exhaust[2] + 2.65);
-      Y.add($, $.target, J, J.target, m0, q0, _0, U0, P0, k, i0, r0, o0.group, le);
-      Y.updateMatrixWorld(true);
-      je = true;
+      truck = loaded;le = truck.group;Z0 = null;ze.push(...truck.wheels);
+      [$.position, J.position, q0.position, _0.position].forEach((position, index) => position.set(...truck.attachments.headlights[index % 2]));
+      $.target.position.set(...truck.attachments.headlightTargets[0]);J.target.position.set(...truck.attachments.headlightTargets[1]);
+      q0.lookAt($.target.position);_0.lookAt(J.target.position);m0.position.set(0, .77, -2.02);
+      const exhaust = truck.attachments.exhaust;o0.group.position.set(exhaust[0], exhaust[1] - .44, exhaust[2] + 2.65);
+      Y.add($, $.target, J, J.target, m0, q0, _0, k, i0, r0, o0.group, le);Y.updateMatrixWorld(true);je = true;
       if (!i) a.shadowMap.needsUpdate = true;
+      await environmentReady;
       const firstCamera=samplePrimeCamera(0,{aspect:S.aspect});
-      truck.setCabinMode(true);
-      Le.copy(firstCamera.pos);be.copy(firstCamera.tgt);
-      S.position.copy(firstCamera.pos);S.lookAt(firstCamera.tgt);S.fov=firstCamera.baseFov;S.updateProjectionMatrix();
-      a.compile(f, S);
-      // One static frame under the opening rift; no second continuously running
-      // render loop during the entrance. Portrait still renders neither scene.
+      const firstPos=firstCamera.pos.clone(),firstTarget=firstCamera.tgt.clone(),firstFov=firstCamera.baseFov;
+      truck.setCabinMode(false);truck.setPerformanceOptics(true);await a.compileAsync(f,S);
+      truck.setPerformanceOptics(false);S.position.set(4,1.5,5);S.lookAt(0,.6,0);await a.compileAsync(f,S);
       if(!document.body.classList.contains('needs-landscape')){a.render(f,S);framesRendered++;}
-      t && t(100);
-      n && n(le);
+      Y.visible=false;await a.compileAsync(f,S);Y.visible=true;
+      truck.setCabinMode(true);Le.copy(firstPos);be.copy(firstTarget);
+      S.position.copy(firstPos);S.lookAt(firstTarget);S.fov=firstFov;S.updateProjectionMatrix();
+      await a.compileAsync(f,S);shadersPrepared=true;
+      if(!document.body.classList.contains('needs-landscape')){a.render(f,S);framesRendered++;}
+      t && t(100);n && n(le);
     } catch (error) {
       if (j0) return;
-      modelError = error.message;
-      console.error('Error loading supplied Koenigsegg:', error);
-      je = true;
-      t && t(100);
-      n && n(null);
+      modelError = error.message;console.error('Error loading supplied Koenigsegg:', error);je = true;t && t(100);n && n(null);
     }
   });
   const Ne = {
@@ -1292,7 +1312,7 @@ function createVehicleStage({
     };
   }
   function ye(x0, Me = 0) {
-    lastActivity=performance.now();
+    if(Math.abs(n0-x0)>1e-7||Math.abs(Me)>.01)lastActivity=performance.now();
     if (((n0 = Math.max(0, Math.min(1, x0))), Math.abs(Me) > 2e-4)) {
       const nt = Math.min(0.6, Math.abs(Me) * 0.02);
       ((s0 = Math.min(1, s0 + nt)),
@@ -1305,6 +1325,7 @@ function createVehicleStage({
     if (j0) return;
     lastActivity=performance.now();
     const { w: x0, h: Me } = l();
+    measureGarageInset(x0);
     ((h = c()),
       (S.aspect = x0 / Me),
       S.updateProjectionMatrix(),
@@ -1313,7 +1334,7 @@ function createVehicleStage({
       (Ao = 0),
       (Ba = 0),
       (I9 = h0 + 2.5),
-      je && document.body.classList.contains('entered') &&
+       je && !garagePreparing && document.body.classList.contains('entered') &&
         !document.body.classList.contains("needs-landscape") &&
         a.render(f, S));
   }
@@ -1338,11 +1359,13 @@ function createVehicleStage({
     Ao = 0,
     Ba = 0,
     I9 = 2;
+  const meter=document.getElementById('transform-meter'),readout=document.getElementById('transform-readout'),percent=document.getElementById('hud-scene-percent');
+  let lastSprint=-1,lastPercent=-1;
   function r3(now=performance.now()) {
     if (j0) return;
     if (
       (requestAnimationFrame(r3),
-      document.hidden || document.body.classList.contains("needs-landscape") || !document.body.classList.contains('entered'))
+       garagePreparing || document.hidden || document.body.classList.contains("needs-landscape") || !document.body.classList.contains('entered'))
     ) {
       vt.getDelta();
       return;
@@ -1376,9 +1399,16 @@ function createVehicleStage({
     const Me = Z;
     Z += (n0 - Z) * Math.min(1, x0 * 10.5);
     const nt = Math.abs(Z - Me) / Math.max(x0, 0.001);
-    const action=sampleAction(Z);
-    if(cabinControls)cabinControls.hidden=Z>.065;
-    if(Z>.065&&cabinView!=='driver')chooseCabinView('driver');
+     const action=sampleAction(Z);
+     const showGarage=!!garageCar&&Z>=.23&&Z<.34;
+     if(showGarage!==garageShowing){garageShowing=showGarage;if(!i)a.shadowMap.needsUpdate=true;}
+     if(le)le.visible=!garageShowing;
+     if(garageCar)garageCar.group.visible=garageShowing;
+     const garageInterior=garageShowing&&!!garageCar?.cabin?.views[garageView];
+     garageCar?.cabin?.setMode(garageInterior);
+     const cabinAvailable=!!truck?.cabin;
+     if(cabinControls&&cabinControls.hidden!==(Z>.065||!cabinAvailable))cabinControls.hidden=Z>.065||!cabinAvailable;
+     if((Z>.065||!cabinAvailable)&&cabinView!=='driver')chooseCabinView('driver');
     const transformBlend=te(action.transform);
     const Pe = action.departure, xt = action.distance;
     Pe > 0.035 && !S0
@@ -1408,7 +1438,8 @@ function createVehicleStage({
         (at ? 2 : action.roadSpeed + Math.min(18,nt*2.5)),
       Ha = za * x0;
     _e += Ha;
-    const D9 = Ha * 0.19;
+     const D9 = Ha * 0.19;
+     if(garageShowing){garageCar.wheelRig?.update(Ha,D.x);garageCar.cabin?.updateSteering(D.x);}
     if (
       ((F.offset.y -= D9),
       (V.offset.y -= D9),
@@ -1443,31 +1474,31 @@ function createVehicleStage({
     truck?.updateSteering(D.x*(1-action.runGain*.6));
     truck?.updateTransform(Z);
     truck?.setCabinMode(Z<.12&&S.position.x<.67&&S.position.x>-.67&&S.position.y<1.08);
-    i0.intensity=Z<.12 ? .12 : 1.35;
+    // Distant moving glass needs reflection/tint, not a second full-scene
+    // refraction pass. Restore the exact source glass as soon as scroll settles.
+    truck?.setPerformanceOptics(Math.abs(n0-Z)>.001&&S.position.length()>3.8);
+    truck?.cabin?.setDetail(S.position.length()<3);
+     i0.intensity=garageInterior?.20:garageShowing?.00001:Z<.12 ? .12 : 1.35;
+     if(garageInterior){r0.position.set(0,.91,.11);r0.intensity=.18;}
+     else{r0.position.set(2,1.7,2);r0.intensity=1.25;}
     if(Z<.12)truck?.updateCabin(Fe,Er,Ue);
     cinematicWorld.update(action);
     transformPlatform.update(Z);
     if(!i&&Z>.45&&wr%7===0&&Math.abs(n0-Me)>.00005)a.shadowMap.needsUpdate=true;
-    const meter=document.getElementById('transform-meter');
-    if(meter)meter.style.width=`${(truck?.state.driveBlend||0)*100}%`;
-    const readout=document.getElementById('transform-readout');
-    if(readout)readout.textContent=`SPRINT READY · ${String(Math.round((truck?.state.driveBlend||0)*100)).padStart(3,'0')}%`;
-    const percent=document.getElementById('hud-scene-percent');
-    if(percent)percent.textContent=String(Math.round(Z*100)).padStart(3,'0');
+    const sprint=Math.round((truck?.state.driveBlend||0)*100),scenePercent=Math.round(Z*100);
+    if(sprint!==lastSprint){lastSprint=sprint;if(meter)meter.style.width=`${sprint}%`;if(readout)readout.textContent=`SPRINT READY · ${String(sprint).padStart(3,'0')}%`;}
+    if(scenePercent!==lastPercent){lastPercent=scenePercent;if(percent)percent.textContent=String(scenePercent).padStart(3,'0');}
     ((T.position.z = 18 - ((h0 * za) % 30)),
       C && (C.position.z = 3 - ((h0 * za) % 30)),
       y && (y.position.z = Math.sin(h0 * 2.2) * 1.8));
-    const fh = Math.max(0, Math.min(1, (Le.z - (xt + 1.2)) / 3.8));
     ((y0.uniforms.uIntensity.value = (0.24 - $n * 0.12) * ut),
       (z0.opacity = (0.52 - $n * 0.1) * ut),
-      (k.visible = z0.opacity > 0.015),
-      ($.intensity = c0 * ut),
-      (J.intensity = c0 * ut),
-      (m0.intensity = (3.8+action.runGain*2)*ut),
-      (F0.opacity = 0.94 * fh * Kn * ut),
-      (U0.visible = F0.opacity > 0.02),
-      (P0.visible = F0.opacity > 0.02));
-    const o3 = $n < 0.85 && ut > 0.02;
+       (k.visible = !garageShowing&&z0.opacity > 0.015),
+       ($.intensity = Math.max(.00001,garageShowing?0:c0 * ut)),
+       (J.intensity = Math.max(.00001,garageShowing?0:c0 * ut)),
+       (m0.intensity = Math.max(.00001,garageShowing?0:(3.8+action.runGain*2)*ut)));
+     q0.visible=_0.visible=!garageShowing;
+     const o3 = !garageShowing&&$n < 0.85 && ut > 0.02;
     ((o0.group.visible = o3),
       o3 &&
         o0.update(x0, {
@@ -1508,8 +1539,25 @@ function createVehicleStage({
         R0.scale.set(1, 1, Zn),
         (w0.opacity = Math.min(0.95, (0.28 + Pe * 0.68) * O9 * br)));
     } else ((Be.visible = !1), (R0.visible = !1), (w0.opacity = 0));
-    const cs = samplePrimeCamera(Z,{hudHidden:document.body.classList.contains('hud-hidden'),aspect:S.aspect});
-    if(Z<=.065&&cabinView!=='driver'){
+     const hudHidden=document.body.classList.contains('hud-hidden');
+     const cs = samplePrimeCamera(Z,{hudHidden,aspect:S.aspect});
+     const garageBlend=Z>.23&&Z<.35?te((Z-.23)/.015)*(1-te((Z-.33)/.02)):0;
+     if(garageBlend>0){
+       let fov;
+       if(garageInterior){
+         const shot=garageCar.cabin.views[garageView];Y.updateMatrixWorld(true);
+         garageShotPosition.set(...shot.p).applyMatrix4(Y.matrixWorld);garageShotTarget.set(...shot.t).applyMatrix4(Y.matrixWorld);fov=shot.fov;
+       }else{
+         const bounds=garageCar?.stats.bounds||truck?.stats.bounds,inset=hudHidden?.04:garagePanelInset;
+         if(bounds&&(garageFrameBounds!==bounds||garageFrameView!==garageView||garageFrameAspect!==S.aspect||garageFrameInset!==inset)){
+           garageFrame=fitGarageShot(GARAGE_SHOTS[garageView]||GARAGE_SHOTS.quarter,bounds,{aspect:S.aspect,left:inset});
+           garageFrameBounds=bounds;garageFrameView=garageView;garageFrameAspect=S.aspect;garageFrameInset=inset;
+         }
+         if(garageFrame){garageShotPosition.copy(garageFrame.position);garageShotTarget.copy(garageFrame.target);fov=garageFrame.fov;}
+       }
+       if(fov){cs.pos.lerp(garageShotPosition,garageBlend);cs.tgt.lerp(garageShotTarget,garageBlend);cs.baseFov=ht.lerp(cs.baseFov,fov,garageBlend);cs.baseRoll*=1-garageBlend;}
+     }
+     if(Z<=.065&&cabinAvailable&&cabinView!=='driver'){
       const shot=CABIN_VIEWS[cabinView];cs.pos.set(...shot.p);cs.tgt.set(...shot.t);cs.baseFov=shot.fov;cs.baseRoll=0;
     }
     L.copy(Le);
@@ -1521,18 +1569,18 @@ function createVehicleStage({
       H.crossVectors(O, I).normalize());
     const gh = ((Le.x - L.x) * O.x + (Le.z - L.z) * O.z) / Math.max(x0, 0.008),
       _h = at ? 0 : ht.clamp(-gh * 0.014, -0.075, 0.075) * Kn * (1 - Pe * 0.8),
-      vh = at ? 0 : (cs.baseRoll + _h) * Kn;
+        vh = at||garageInterior ? 0 : (cs.baseRoll + _h) * Kn * (1-garageBlend);
     M0 += (vh - M0) * Math.min(1, x0 * 6);
-    const Va = at ? 0 : Kn * (1 - Pe * 0.68),
+      const Va = at||garageInterior ? 0 : Kn * (1 - Pe * 0.68) * (1-garageBlend*.82),
       N9 = D.x * 0.56 * Va,
       U9 = D.y * 0.24 * Va,
       xh = Math.max(0, (Fe - 80) / 240),
-      l3 = at
+       l3 = at||garageInterior
         ? 0
         : (xh * 0.005 + l0 * 0.004 + p0 * 0.008) * (1 - Pe * 0.55) * Kn,
       yh = layeredNoise(h0 * 1.8) * l3,
       Mh = layeredNoise(h0 * 2.1 + 19.7) * l3;
-    const cabinLookGain=Z<=.065&&cabinView!=='driver'?0:1;
+     const cabinLookGain=garageInterior||Z<=.065&&cabinView!=='driver'?0:1;
     (S.position.set(
       Le.x + O.x * N9 + H.x * U9 + yh,
       Math.max(0.32, Le.y + O.y * N9 + H.y * U9 + Mh),
@@ -1546,7 +1594,7 @@ function createVehicleStage({
       S.up.copy(Q),
       S.lookAt(K),
       Math.abs(M0) > 2e-4 && S.rotateZ(M0));
-    const c3 = cs.baseFov + (l0 * 1.5 + Math.min(1.8, nt))*(1-transformBlend);
+     const c3 = cs.baseFov + (garageInterior?0:(l0 * 1.5 + Math.min(1.8, nt))*(1-transformBlend));
     (Math.abs(S.fov - c3) > 0.04 &&
       ((S.fov += (c3 - S.fov) * Math.min(1, x0 * 6.5)),
       S.updateProjectionMatrix()),
@@ -1558,21 +1606,40 @@ function createVehicleStage({
           rpm: Er,
           throttle: l0,
           progress: Z,
-          camLabel: cameraLabels[cs.camIdx] || cameraLabels[0],
+           camLabel: garageShowing?`${garageInterior?'AVENTADOR · CABIN':garageVehicleById(garageModels.getState().selected).shortName+' · GARAGE'}`:cameraLabels[cs.camIdx] || cameraLabels[0],
            camIdx: cs.camIdx,
          }));
     framesRendered++;lastDrawCost=+(performance.now()-frameStart).toFixed(2);
   }
   r3();
+  function getGarageFraming(){
+    if(Z<=.245||Z>=.33||garageShowing&&garageCar?.cabin?.views[garageView])return null;
+    const bounds=garageCar?.stats.bounds||truck?.stats.bounds;if(!bounds)return null;
+    const result={left:1,right:0,top:1,bottom:0,controlsRight:document.body.classList.contains('hud-hidden')?.04:garagePanelInset};
+    const p=new z();Y.updateMatrixWorld(true);S.updateMatrixWorld(true);
+    for(const x of [bounds.min[0],bounds.max[0]])for(const y of [bounds.min[1],bounds.max[1]])for(const z0 of [bounds.min[2],bounds.max[2]]){
+      p.set(x,y,z0).applyMatrix4(Y.matrixWorld).project(S);
+      result.left=Math.min(result.left,(p.x+1)/2);result.right=Math.max(result.right,(p.x+1)/2);
+      result.top=Math.min(result.top,(1-p.y)/2);result.bottom=Math.max(result.bottom,(1-p.y)/2);
+    }
+    return result;
+  }
   const s3 = () => ({
     calls: a.info.render.calls,
     triangles: a.info.render.triangles,
     geometries: a.info.memory.geometries,
     textures: a.info.memory.textures,
+    programCount:a.info.programs.length,
     dpr: h,
-    targetFps,framesRendered,idlePaused,lastDrawCpuMs:lastDrawCost,
+    targetFps,framesRendered,idlePaused,lastDrawCpuMs:lastDrawCost,shadersPrepared,garageView,
     tier: i ? "mobile" : o ? "low-desktop" : "desktop",
-    modelError,
+     modelError,
+     garage:{...garageModels.getState(),visible:garageShowing,visibleVehicleId:garageShowing?garageModels.getState().selected:DEFAULT_VEHICLE_ID,
+       vehicle:garageCar?.stats||null,wheels:garageCar?.wheelRig?.getState()||[],cabinMode:!!garageCar?.cabin?.views[garageView]&&garageShowing,
+        jeskoVisible:!!le?.visible,extraHeadlampEffects:false,framing:getGarageFraming()},
+    headlightFit:truck?{sourceFitted:truck.headlights.stats.sourceFitted,anchors:truck.attachments.headlights,
+      spots:[$.position.toArray(),J.position.toArray()],beams:[q0.position.toArray(),_0.position.toArray()],
+      targets:[$.target.position.toArray(),J.target.position.toArray()],flareVisible:false}:null,
     cabinView,
     vehicle: truck?.stats || null,
     vehicleRig:truck?.getRigState()||[],
@@ -1593,7 +1660,8 @@ function createVehicleStage({
       leftHip:truck.state.leftHip,
       rightHip:truck.state.rightHip,
       steeringRotation:null,
-      cabinGlassOpacity:truck.getCabinGlassOpacity(),
+       cabinGlassOpacity:truck.getCabinGlassOpacity(),
+       optics:truck.getOpticsMode(),
       steeringTilt:null,
       aero:truck.state.aero,
       driveBlend:truck.state.driveBlend,
@@ -1609,10 +1677,18 @@ function createVehicleStage({
       wake,
       resize: ue,
       getPerfStats: s3,
+      setGarageView(name){if(!['quarter','side','rear'].includes(name)&&!garageCar?.cabin?.views[name])return;garageView=name;wake();},
+      async setGarageVehicle(id){
+        if(!garageVehicleById(id)?.available)return false;
+        return garageModels.select(id);
+      },
+      getGarageState(){return garageModels.getState();},
+      subscribeGarage(listener){garageListeners.add(listener);listener(garageModels.getState());return()=>garageListeners.delete(listener);},
       triggerBackfire: (x0 = 1, Me = null) => o0.triggerBackfire(x0, Me),
       exhaustVFX: o0,
       dispose() {
-        ((j0 = !0),
+         ((j0 = !0),
+           garageModels.dispose(),garageListeners.clear(),
           Oe.forEach((x0) => clearTimeout(x0)),
           window.removeEventListener("resize", ue),
           window.removeEventListener("orientationchange", pe),
@@ -1625,8 +1701,6 @@ function createVehicleStage({
           transformPlatform.dispose(),
           cinematicWorld.dispose(),
           o0.dispose(),
-          T0.dispose(),
-          F0.dispose(),
           se.dispose(),
           ee.dispose(),
           z0.dispose(),
