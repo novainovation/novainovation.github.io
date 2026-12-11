@@ -17,30 +17,150 @@
 .nova-scroll-hint{margin-top:18px;color:#a5b8d1;font-size:9px;letter-spacing:1.7px;display:flex;align-items:center;justify-content:space-between}
 .nova-scroll-hint span{font-size:20px}
 
-.now-card {
-  width: min(348px, 34vw);
-  padding: clamp(18px, 2.2vw, 30px);
-  border: 1px solid #82515a;
-  border-radius: 15px;
-  color: #f7edf0;
-  background: linear-gradient(128deg, #311922f5, #131117f5 55%);
-  box-shadow: inset 0 1px #ffdde418, 0 12px 38px #0005;
+@font-face {
+  font-family: 'DynaPuff';
+  src: url('/assets/fonts/DynaPuff-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
 }
-.now-card h2 {font-size: clamp(22px, 2vw, 30px); line-height: 1.16; letter-spacing: -.045em; font-weight: 550;}
-.now-card p {margin: 13px 0 20px; font-size: 14px; line-height: 1.6; color: #d8cbd0;}
-.now-discord {display: flex; align-items: center; gap: 11px; padding: 10px 12px; border: 1px solid #7f5059; border-radius: 9px; background: #2a1920; color: inherit; text-decoration: none;}
-.now-discord:hover, .now-discord:focus-visible {background: #41212c; border-color: #dc8f9f;}
-.now-discord:focus-visible {outline: 2px solid #ffd4df; outline-offset: 3px;}
-.now-discord img {border-radius: 50%; background: #101016; padding: 4px;}
-.now-account {display: grid; gap: 2px; font-size: 12px; line-height: 1.4;}
-.now-account strong {font-size: 14px;}
-.now-account span, .now-open {color: #e3b1bd;}
-.now-open {margin-left: auto; display: flex;}
-@media (max-height: 520px) {
-  .now-card {width: min(282px, 37vw); padding: 14px;}
-  .now-card h2 {font-size: 21px;}
-  .now-card p {font-size: 12px; margin: 8px 0 12px;}
-  .now-discord {padding: 6px 9px;}
+.discord-profile.glass {
+  --portrait-size: 82px;
+  --card-inset: 24px;
+  position: relative;
+  width: min(412px, 100%);
+  overflow: hidden;
+  border-radius: 22px;
+  color: #fffdf8;
+  background: linear-gradient(153deg, #3c36466e, #0b101add 63%) !important;
+}
+.discord-profile-banner {
+  display: block;
+  aspect-ratio: 800 / 282;
+  background: #29262d;
+}
+.discord-profile-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.discord-profile-body {padding: 0 var(--card-inset) 22px;}
+.discord-profile-portrait-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: calc(var(--portrait-size) * -.43);
+}
+.discord-profile-portrait {
+  position: relative;
+  width: var(--portrait-size);
+  height: var(--portrait-size);
+  flex: none;
+}
+.discord-profile-portrait > img:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #fffcf3;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 7px 21px #08060977;
+}
+.discord-profile-decoration {
+  position: absolute;
+  inset: -17%;
+  width: 134%;
+  height: 134%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.discord-profile-link {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #fffcf046;
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: #fffdf8;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  background: #14101abd;
+}
+.discord-profile-link:hover {background: #302834;}
+.discord-profile-link:focus-visible, .discord-profile-bio a:focus-visible {
+  outline: 2px solid #ffebda;
+  outline-offset: 3px;
+}
+.discord-profile-link svg {width: 14px; height: 14px;}
+.discord-profile-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 13px;
+}
+.discord-profile-name h2 {
+  font: 700 46px / 1.07 'DynaPuff', 'Arial Rounded MT Bold', sans-serif;
+  letter-spacing: .01em;
+  color: #fffdf8;
+}
+@supports (background-clip: text) {
+  .discord-profile-name h2 {
+    background-image: linear-gradient(105deg,#fffdfa 38%,#fff0cc 49%,#fff 53%,#fffdfa 63%);
+    background-size: 250% 100%;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 1px 8px #fff8de36);
+    animation: discord-profile-sheen 6.5s ease-in-out infinite;
+  }
+}
+@keyframes discord-profile-sheen {0%, 16% {background-position: 100% 0;} 78%, 100% {background-position: 0 0;}}
+.discord-profile-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #fffcf033;
+  border-radius: 7px;
+  padding: 3px 7px;
+  background: #ead7ff13;
+  font: 11px / 1.35 'JetBrains Mono', monospace;
+}
+.discord-profile-tag img {display:block;flex:none;}
+.discord-profile-handle {
+  margin: 5px 0 14px;
+  color: #fff4e9;
+  font: 600 13px / 1.4 'DynaPuff', Inter, sans-serif;
+}
+.discord-profile-bio {
+  border-top: 1px solid #fff4e42b;
+  padding-top: 12px;
+  color: #f7f0e9;
+  font: 14px / 1.57 Inter, sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.discord-profile-bio a {color: #ffe0ba; text-underline-offset: 3px;}
+html[data-glass-theme="fusion"] .discord-profile.glass {
+  background: linear-gradient(145deg,#3f334e99,#14101cdd 78%) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .discord-profile-name h2 {animation: none;}
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .sector.sector-discord-profile:not(.sector-cinema) {align-items: flex-start; padding-top: 51px;}
+  .discord-profile.glass {--portrait-size: 55px; --card-inset: 16px; width: min(364px, 47vw);}
+  .discord-profile-banner {height: 72px; aspect-ratio: auto;}
+  .discord-profile-banner img {object-position: 50% 39%;}
+  .discord-profile-body {padding-bottom: 8px;}
+  .discord-profile-name {margin-top: 6px; gap: 9px;}
+  .discord-profile-name h2 {font-size: 30px;}
+  .discord-profile-handle {margin: 2px 0 7px; font-size: 11px;}
+  .discord-profile-bio {padding-top: 6px; font-size: 11px; line-height: 1.30;}
+  .discord-profile-link {min-height: 31px; font-size: 11px;}
 }
 
 /* Quiet biography and future-goal cards alternate with the studio and project chapters. */

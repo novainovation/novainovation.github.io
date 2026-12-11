@@ -1373,7 +1373,7 @@ function createVehicleStage({
     Ba = 0,
     I9 = 2;
   const meter=document.getElementById('transform-meter'),readout=document.getElementById('transform-readout'),percent=document.getElementById('hud-scene-percent');
-  let lastSprint=-1,lastPercent=-1;
+  let lastSprint=-1,lastPercent=-1,lastNitro=null,nitroIdleDraws=0;
   function r3(now=performance.now()) {
     if (j0) return;
     if (
@@ -1386,7 +1386,19 @@ function createVehicleStage({
     if(!wasEntered){wasEntered=true;lastActivity=now;}
     const moving=!!routeFlight||Math.abs(n0-Z)>.000003||Math.abs(D.x-k0.x)>.0001||Math.abs(D.y-k0.y)>.0001;
     idlePaused=now-lastActivity>1400&&!moving;
-    if(idlePaused){vt.getDelta();return;}
+    if(idlePaused){
+      vt.getDelta();
+      // Keep the plume alive in a rear view while freezing the road, wheels
+      // and camera. Reuse the existing renderer at a lower idle draw rate.
+      const outletVisible=Y.visible&&o0.group.visible&&S.position.z<Y.position.z-1.1;
+      const idleGap=now-lastDraw;
+      if(lastNitro&&outletVisible&&!at&&idleGap>=1000/(i?12:18)){
+        lastDraw=now;o0.update(Math.min(.12,idleGap/1000),lastNitro);
+        const frameStart=performance.now();a.render(f,S);
+        framesRendered++;nitroIdleDraws++;lastDrawCost=+(performance.now()-frameStart).toFixed(2);
+      }
+      return;
+    }
     if(now-lastDraw<1000/targetFps-1)return;
     const drawGap=(now-lastDraw)/1000;
     lastDraw=now;
@@ -1531,18 +1543,15 @@ function createVehicleStage({
        (J.intensity = Math.max(.00001,garageShowing?0:c0 * ut)),
        (m0.intensity = Math.max(.00001,garageShowing||actualCabin?0:(3.8+action.runGain*2)*ut)));
      q0.visible=_0.visible=!garageShowing;
-     const o3 = !garageShowing&&$n < 0.85 && ut > 0.02;
-    ((o0.group.visible = o3),
-      o3 &&
-        o0.update(x0, {
-          throttle: l0 * ut,boost:action.runGain*(1-action.departure),
-          rpm: Er,
-          speedKmh: Fe,
-          outroT: Pe * ut,
-          visibilityGain: ut,
-          alwaysActive: !0,
-          reduceMotion: at,
-        }));
+    const o3=!garageShowing&&!actualCabin&&!at&&action.visible&&ut>.02;
+    o0.group.visible=o3;
+    if(o3){
+      lastNitro={
+        throttle:l0*ut,boost:action.runGain*(1-action.departure),outroT:Pe*ut,
+        visibilityGain:ut,alwaysActive:true,
+      };
+      o0.update(x0,lastNitro);
+    }else lastNitro=null;
     const ph = at
         ? 0
         : layeredNoise(h0 * 1.4) * (0.0012 + l0 * 0.003 + p0 * 0.0025) * Kn,
@@ -1690,7 +1699,7 @@ function createVehicleStage({
     programCount:a.info.programs.length,
     dpr: h,
     targetFps,framesRendered,idlePaused,lastDrawCpuMs:lastDrawCost,shadersPrepared,garageView,
-    tier: i ? "mobile" : o ? "low-desktop" : "desktop",quality,world:cinematicWorld.stats,exhaust:o0.stats,shadow:{enabled:a.shadowMap.enabled,size:P.shadow.mapSize.x,light:P.position.toArray(),target:P.target.position.toArray(),normalBias:P.shadow.normalBias},
+    tier: i ? "mobile" : o ? "low-desktop" : "desktop",quality,world:cinematicWorld.stats,exhaust:{...o0.stats,visible:o0.group.visible,idleDraws:nitroIdleDraws},shadow:{enabled:a.shadowMap.enabled,size:P.shadow.mapSize.x,light:P.position.toArray(),target:P.target.position.toArray(),normalBias:P.shadow.normalBias},
      modelError,
      garage:{...garageModels.getState(),visible:garageShowing,visibleVehicleId:truck?.stats.id||DEFAULT_VEHICLE_ID,
         vehicle:truck?.stats||null,wheels:truck?.getRigState()||[],cabinMode:truck?.getOpticsMode()==='cabin',

@@ -14,6 +14,21 @@ const profile = {
   discord: {
     userId: '1484045893488349254',
     profileUrl: 'https://discord.com/users/1484045893488349254',
+    // Public profile snapshot from the Nova member card on Leno.
+    displayName: 'NOVA',
+    username: 'nova_.inovation',
+    serverTag: 'NOVA',
+    caption: [
+      '୨୧ ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ ୨୧',
+      ' ✨ 𝒲𝑒𝓁𝒸𝑜𝓂𝑒 𝓉𝑜 𝓂𝓎 𝒷𝒾𝑜 ✨',
+      ' 🏷️ 𝒩𝒶𝓂𝑒: 𝓝𝓞𝓥𝓐 (ノヴァ)⭐',
+      '',
+      { text: ' 👤 𝑷𝒓𝒐𝒇𝒊𝒍𝒆: ', href: 'https://novainovation.github.io/' },
+      { text: ' ✨ 𝑴𝒚 𝑷𝒓𝒐𝒋𝒆𝒄𝒕: ', href: 'https://leno-cloud.vercel.app' },
+      ' 🎧 𝑯𝒐𝒃𝒃𝒚: Gaming, Anime, Music',
+      ' 🧸 𝑀𝑜𝑜𝒹: Khá là lười~',
+      '୨୧ ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ ୨୧',
+    ],
   },
   socials: [
     { id: 'github', label: 'GitHub', url: 'https://github.com/myzznhyy', value: 'myzznhyy' },

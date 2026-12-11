@@ -18,6 +18,7 @@ test('Nitro stays bounded, responds to boost/backfire, respects reduced motion a
   const vfx=createJeskoExhaust();assert.equal(vfx.group.children.length,2);assert.ok(vfx.stats.triangles<2000);
   const geometry=vfx.group.children[0].geometry;assert.equal(geometry,vfx.group.children[1].geometry);
   assert.ok([...geometry.attributes.position.array].every(Number.isFinite));
+  vfx.update(.016,{alwaysActive:true});assert.ok(vfx.stats.power>=.4);
   vfx.update(.016,{boost:1});assert.ok(vfx.stats.power>.7);
   vfx.triggerBackfire(1);vfx.update(.016,{});assert.ok(vfx.stats.power>.8);
   vfx.update(.016,{reduceMotion:true,boost:1});assert.equal(vfx.stats.power,0);

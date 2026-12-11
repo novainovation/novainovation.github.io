@@ -3,6 +3,7 @@ import { Sv as GLTFLoader, ai as Box3, z as Vector3, zt as Group } from './vendo
 import { sampleAction } from './cinematic-math.js';
 import { createLuxuryCabin } from './luxury-cabin.js';
 import { createFittedHeadlights } from './fitted-headlights.js';
+import { createJeskoLicensePlate, JESKO_PLATE_LINES } from './jesko-license-plate.js';
 
 export const SUPPLIED_VEHICLE_URL = '/assets/3d/koenigsegg-supplied/koenigsegg.glb';
 export const SUPPLIED_VEHICLE_ID = 'koenigsegg-supplied';
@@ -104,6 +105,12 @@ export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
     };
     headlights=createFittedHeadlights(root);
     if(decorate){cabin=createLuxuryCabin({source:root});root.add(cabin.group,headlights.group);stats.cabin=cabin.stats;stats.lighting=headlights.stats;stats.totalTriangles=triangles+cabin.stats.triangles+headlights.stats.triangles;}
+    if(decorate){
+      const {mesh,texture}=createJeskoLicensePlate();
+      geometries.add(mesh.geometry);materials.add(mesh.material);
+      if(texture)textures.add(texture);
+      root.add(mesh);stats.licensePlate=JESKO_PLATE_LINES;stats.totalTriangles+=2;
+    }
     glassMesh=root.getObjectsByProperty('isMesh',true).find(mesh=>mesh.material.name==='Window Glass');
     sourceGlass=glassMesh?.material;
     if(glassMesh&&cabin){

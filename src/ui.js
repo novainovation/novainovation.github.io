@@ -17,6 +17,11 @@ const socialIcons = {
 };
 function renderSections(root, profile) {
   const name=escapeHtml(profile.name), discord=escapeUrl(profile.discord.profileUrl);
+  const { displayName, username, serverTag, caption }=profile.discord;
+  const discordBio=caption.map(line=>{
+    if(typeof line==='string')return escapeHtml(line);
+    return `${escapeHtml(line.text)}<a href="${escapeUrl(line.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(line.href)}</a>`;
+  }).join('\n');
   const avatar=escapeUrl(profile.avatar, '/assets/icons/nova-mark.svg');
   const social=id=>profile.socials.find(s=>s.id===id);
   const skills=(profile.skills || []).map(skill => {
@@ -59,15 +64,31 @@ function renderSections(root, profile) {
       </div>
     </div></div>
   </section>
-  <section class="sector sector-gaming sector-now" id="sector-02" data-nav-index="1" aria-labelledby="now-heading">
-    <div class="shell"><article class="now-card">
-      <h2 id="now-heading">Nova đang làm gì</h2>
-      <p>Mình đang học Three.js qua chính chiếc Jesko này. Phần mình đang chăm chút là cảm giác ngồi sau vô-lăng khi phố lên đèn.</p>
-      <a class="now-discord" href="${discord}" target="_blank" rel="noopener noreferrer" aria-label="Mở hồ sơ Discord của ${name}">
-        <img src="${avatar}" alt="" width="36" height="36">
-        <span class="now-account"><strong>${name}</strong><span>Hồ sơ Discord</span></span>
-        <span class="now-open" aria-hidden="true">${socialIcons.arrow}</span>
-      </a>
+  <section class="sector sector-gaming sector-discord-profile" id="sector-02" data-nav-index="1" aria-labelledby="discord-profile-heading">
+    <div class="shell"><article class="discord-profile glass">
+      <picture class="discord-profile-banner">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/assets/nova-profile/banner.webp">
+        <img src="/assets/nova-profile/banner.gif" alt="" width="800" height="282" loading="lazy" decoding="async">
+      </picture>
+      <div class="discord-profile-body">
+        <div class="discord-profile-portrait-row">
+          <div class="discord-profile-portrait">
+            <img src="/assets/nova-profile/avatar.webp" alt="" width="84" height="84" loading="lazy" decoding="async">
+            <img class="discord-profile-decoration" src="/assets/nova-profile/decoration.webp" alt="" width="110" height="110" loading="lazy" decoding="async">
+          </div>
+          <a class="discord-profile-link" href="${discord}" target="_blank" rel="noopener noreferrer" aria-label="Mở hồ sơ Discord của ${name}">
+            ${socialIcons.discord} Discord ${socialIcons.arrow}
+          </a>
+        </div>
+        <div class="discord-profile-name">
+          <h2 id="discord-profile-heading">${escapeHtml(displayName)}</h2>
+          <span class="discord-profile-tag" aria-label="Tag server ${escapeHtml(serverTag)}">
+            <img src="/assets/nova-profile/server-tag.png" alt="" width="16" height="16" loading="lazy"> ${escapeHtml(serverTag)}
+          </span>
+        </div>
+        <p class="discord-profile-handle">@${escapeHtml(username)}</p>
+        <div class="discord-profile-bio" aria-label="Giới thiệu về tôi">${discordBio}</div>
+      </div>
     </article></div>
   </section>
   <section class="sector sector-skills" id="sector-skills" data-nav-index="2" aria-labelledby="nova-learning-title">

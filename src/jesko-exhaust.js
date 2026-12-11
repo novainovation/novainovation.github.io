@@ -36,7 +36,8 @@ export function createJeskoExhaust(){
     update(dt,state={}){
       time+=dt;pulse*=Math.exp(-dt*5.5);
       const boost=Math.max(0,Math.min(1,Math.max(state.outroT||0,state.boost||0)));
-      power=state.reduceMotion?0:Math.min(1,pulse+(state.throttle||0)*.23+boost*.78);
+      const base=state.alwaysActive?.44:0;
+      power=state.reduceMotion?0:Math.min(1,pulse+base+(state.throttle||0)*.23+boost*.78);
       for(const m of materials){m.uniforms.uTime.value=time;m.uniforms.uPower.value=power;m.uniforms.uVisibility.value=state.visibilityGain??1;}
     },triggerBackfire(strength=1){pulse=Math.min(1,strength);},
     dispose(){geometry.dispose();materials.forEach(m=>m.dispose());},

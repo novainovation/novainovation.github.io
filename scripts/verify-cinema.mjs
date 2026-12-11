@@ -91,10 +91,10 @@ try{
   await check('Adaptive rendering budgets match the selected GPU tier',async()=>{
     const p=await page.evaluate(()=>window.__novaPerf());assert.equal(p.targetFps,p.quality.targetFps);assert.ok(p.dpr<=p.quality.maxDpr);assert.ok(p.quality.shadowSize<=2048);return p.quality;
   });
-  await check('One Jesko renderer and an activity card replace the fleet selector',async()=>{
+  await check('One Jesko renderer and a Discord profile replace the fleet selector',async()=>{
     assert.equal(await page.locator('#setup-canvas,.journey-selector,[data-garage-model]').count(),0);
-    assert.equal(await page.locator('#sector-02 h2').innerText(),'Nova đang làm gì');
-    assert.equal(await page.locator('#sector-02 a').getAttribute('href'),await page.locator('.identity-card .stealth-cta-primary').getAttribute('href'));assert.equal(await page.evaluate(()=>window.__novaGarage().availableModels),1);
+    assert.equal(await page.locator('#sector-02 h2').innerText(),'NOVA');
+    assert.equal(await page.locator('#sector-02 .discord-profile-link').getAttribute('href'),await page.locator('.identity-card .stealth-cta-primary').getAttribute('href'));assert.equal(await page.evaluate(()=>window.__novaGarage().availableModels),1);
   });
   await check('The steering wheel and front wheels follow pointer input',async()=>{
     await page.mouse.move(1220,400);
@@ -126,13 +126,18 @@ try{
      await page.waitForFunction(before=>document.getElementById('audio').paused!==before,before);
      await page.locator('.island-compact').click();
    });
-  await check('Garage navigation keeps the activity chapter and the same Jesko assembly',async()=>{
+  await check('Garage navigation keeps the Discord profile chapter and the same Jesko assembly',async()=>{
     const uuid=await page.evaluate(()=>window.__novaPerf().vehicle.assemblyUUID);
     await page.locator('[data-scroll-target="#sector-02"]').click();await waitForNav(page,'#sector-02');
     assert.equal(await page.locator('.dock-link.active').getAttribute('data-idx'),'1');
     const discord=page.getByRole('link',{name:'Mở hồ sơ Discord của Nova Inovation'});
     await discord.click({trial:true});
     assert.equal(await discord.getAttribute('target'),'_blank');
+    const bio=page.locator('.discord-profile-bio');
+    assert.deepEqual(await bio.locator('a').evaluateAll(links=>links.map(link=>link.getAttribute('href'))),[
+      'https://novainovation.github.io/','https://leno-cloud.vercel.app',
+    ]);
+    assert.match(await bio.textContent(),/𝑴𝒚 𝑷𝒓𝒐𝒋𝒆𝒄𝒕/);
     assert.equal(await page.evaluate(()=>window.__novaPerf().vehicle.assemblyUUID),uuid);
   });
   await check('Only the Jesko model is requested and browser scrollbars are hidden',async()=>{
@@ -169,9 +174,21 @@ try{
     await scrollToScene(page,.751);const a=await page.evaluate(()=>window.__novaPerf().vehicleMotion);await scrollToScene(page,.762);const b=await page.evaluate(()=>window.__novaPerf().vehicleMotion);
      assert.equal(a.flight,0);assert.equal(b.flight,0);assert.equal(await page.evaluate(()=>window.__novaPerf().vehicle.assemblyUUID),originalAssembly);
   });
-  await check('Idle main scene stops drawing and freezes the scroll-authored run pose',async()=>{
+  await check('A parked front view can still suspend drawing',async()=>{
     await page.waitForFunction(()=>window.__novaPerf().idlePaused,{},{timeout:15000});const a=await page.evaluate(()=>window.__novaPerf());await page.waitForTimeout(650);const b=await page.evaluate(()=>window.__novaPerf());
     assert.equal(b.framesRendered,a.framesRendered);assert.equal(b.vehicleMotion.runPhase,a.vehicleMotion.runPhase);assert.equal(await page.evaluate(()=>typeof window.__novaSetup),'undefined');return {framesBefore:a.framesRendered,framesAfter:b.framesRendered};
+  });
+  await check('Rear registration and a continuous nitro plume are present at idle',async()=>{
+    await scrollToScene(page,.42);
+    await page.waitForFunction(()=>window.__novaPerf().idlePaused);
+    const before=await page.evaluate(()=>window.__novaPerf());
+    assert.deepEqual(before.vehicle.licensePlate,['30-T4','1975']);
+    assert.equal(before.exhaust.visible,true);
+    assert.ok(before.exhaust.power>=.4);
+    await page.waitForFunction(n=>window.__novaPerf().exhaust.idleDraws>=n+3,before.exhaust.idleDraws);
+    const after=await page.evaluate(()=>window.__novaPerf());
+    assert.equal(after.vehicleMotion.roadTravel,before.vehicleMotion.roadTravel);
+    assert.equal(after.vehicleMotion.wheelRotation,before.vehicleMotion.wheelRotation);
   });
    await check('Camera circles from the front of the supplied Koenigsegg to its rear',async()=>{
      await scrollToScene(page,.735);const a=await page.evaluate(()=>window.__novaPerf().vehicleMotion.cameraPosition);await scrollToScene(page,.89);const b=await page.evaluate(()=>window.__novaPerf().vehicleMotion.cameraPosition);assert.ok(a.z>5&&b.z<-5);return {front:a,rear:b};

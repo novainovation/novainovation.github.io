@@ -31,8 +31,8 @@ try{
     assert.equal(initial.vehicle.cabin.materialMapsReady,true,'the four upholstery/trim normal maps have loaded');
     assert.equal(initial.quality.name,spec.quality);assert.equal(initial.garage.residentCars,1);assert.equal(initial.garage.visibleRoads,1);
     assert.equal(await page.evaluate(()=>window.__contextCount()),1);
-    assert.equal(await page.locator('[data-garage-model],.journey-selector').count(),0);assert.equal(await page.locator('#sector-02 h2').innerText(),'Nova đang làm gì');
-    assert.equal(await page.locator('#sector-02 a').getAttribute('href'),await page.locator('.identity-card .stealth-cta-primary').getAttribute('href'));
+    assert.equal(await page.locator('[data-garage-model],.journey-selector').count(),0);assert.equal(await page.locator('#sector-02 h2').innerText(),'NOVA');
+    assert.equal(await page.locator('#sector-02 .discord-profile-link').getAttribute('href'),await page.locator('.identity-card .stealth-cta-primary').getAttribute('href'));
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollbarWidth),'none');
     async function capture(name){
       const file=`${spec.name}-${name}.png`;await page.screenshot({path:`${output}/${file}`});
@@ -75,5 +75,5 @@ try{
 }catch(e){errors.push(e.stack);console.error(e.stack);process.exitCode=1;}
 finally{
   await browser.close();await writeFile(`${output}/review.json`,JSON.stringify({complete,errors,profiles,captures},null,2));
-  await writeFile(`${output}/gallery.html`,`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Nova / Jesko only</title><style>body{margin:24px;background:#0b0e14;color:#e9eaf0;font:15px system-ui}img{width:100%;max-width:1440px;display:block;margin-bottom:32px}h2{font-size:16px}p{max-width:900px;line-height:1.7}</style><h1>Koenigsegg / cabin, street, nitro</h1><p>Complete: ${complete}. Errors: ${errors.length}. Mobile, iGPU và GPU mạnh là các nhánh cấu hình được mô phỏng trong Chromium; không phải benchmark phần cứng vật lý. Một GLB, một WebGL context; mục Nova đang làm gì; cuộn xuôi/ngược được kiểm tra.</p>${captures.map(c=>`<h2>${c.profile} / ${c.name}</h2><img loading="lazy" src="${c.file}" alt="${c.name}">`).join('')}`);
+  await writeFile(`${output}/gallery.html`,`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Nova / Jesko only</title><style>body{margin:24px;background:#0b0e14;color:#e9eaf0;font:15px system-ui}img{width:100%;max-width:1440px;display:block;margin-bottom:32px}h2{font-size:16px}p{max-width:900px;line-height:1.7}</style><h1>Koenigsegg / cabin, street, nitro</h1><p>Complete: ${complete}. Errors: ${errors.length}. Mobile, iGPU và GPU mạnh là các nhánh cấu hình được mô phỏng trong Chromium; không phải benchmark phần cứng vật lý. Một GLB, một WebGL context; thẻ hồ sơ Discord; cuộn xuôi/ngược được kiểm tra.</p>${captures.map(c=>`<h2>${c.profile} / ${c.name}</h2><img loading="lazy" src="${c.file}" alt="${c.name}">`).join('')}`);
 }
