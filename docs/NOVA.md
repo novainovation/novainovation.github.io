@@ -65,7 +65,7 @@ Progress comes from responsive section anchors, not raw page percentages.
 | 0–.065 | Luxury cabin; Driver / Lounge / Seats inspection controls |
 | .065–.17 | Camera exits through the side window and moves to the front |
 | .17–.48 | Front, side and rear exterior tour |
-| Near .26 | Five-car Garage; exterior views and an authored Aventador cabin |
+| Near .26 | Five-car Garage; exterior shots and five inspectable cabins |
 | .48–.68 | Sprint readiness advances; source body geometry remains unchanged |
 | .68–.89 | VMAX sprint; wheels continue turning, car stays grounded |
 | .735–.89 | Continuous front-to-rear camera arc |
@@ -91,11 +91,13 @@ eye hides all HUD elements including the island; **H / Escape** restores them.
 Four navigation links, clock, copy-UID, signature and touch landscape gate remain.
 Garage replaces the active Computer/desk renderer and reuses the existing scene.
 Jesko, Ferrari LaFerrari, Aventador, Apollo Project Evo and BMW M4 Widebody are
-all supplied assets, not invented substitutes. Only the selected extra is loaded;
-old extras are disposed after successful replacement and stale loads cannot win.
-Jesko stays resident and returns outside Garage. Four measured source-wheel rigs,
-Ferrari heading correction, viewport/card-aware framing, the additive Aventador
-cabin, optimized derivatives and rights are detailed in `GARAGE-COLLECTION.md`.
+all supplied assets, not invented substitutes. Four extras prepare sequentially
+after intro entry and stay resident. The selected car persists through all ten
+chapters; stale requests cannot win. Five separate shared-buffer roads expose
+only the active route, or two during a smooth camera transfer. A custom styled
+listbox and persistent previous/next/cabin dock replace the native select.
+Wheel rigs, Ferrari heading correction, viewport framing, four artistic cabin
+upgrades, derivatives and rights are detailed in `GARAGE-COLLECTION.md`.
 
 ## Personal content
 
@@ -120,8 +122,10 @@ still falls back to neutral DISCORD when unavailable.
   portrait-gated or idle after damping. Garage adds no renderer or render loop.
 - Four extra runtime derivatives total 56.69 MB (9.56–18.61 MB each) instead of
   loading 171.67 MB of input GLBs. WebP maps are capped at 1024 px. Extra model
-  requests are lazy; steady state retains Jesko and at most one extra. The
-  Aventador addition is 20 meshes / 34,516 triangles. Counts are not FPS guarantees.
+  preparation runs after entry; all five cars remain resident. Inactive cars/decks
+  do not render, but still occupy CPU/GPU memory. Extra optics/textures/geometry
+  warm on the existing renderer during input inactivity; no preparation runs
+  during a route flight. Initial parsing/construction is still main-thread work.
 - The imported body's seven material primitives remain intact. Four centred
   wheel/steering rigs are animated independently, without constructing the old car.
 - Additive cabin detail: 19 meshes / 48,673 triangles, on top of the untouched
@@ -152,16 +156,17 @@ Run `npm test`, `npm run assets:verify`, `npm run build`, then against the previ
 Browser suites use one modest-size
 context at a time and close it before moving to another device tier.
 
-### Current five-car / wheel / Aventador / audio correction
+### Current prepared fleet / five routes / four cabin upgrades
 
-- **55/55 local tests**, **37/37 production browser checks**, 52 Garage captures
-  and 20 renewed Jesko fixture captures pass. Garage reports and the current full-portfolio
+- **60/60 local tests** and **37/37 production browser checks** pass. Garage
+  capture/resource/transition reports and the current full-portfolio
   regression report are in `evidence/garage-collection/`; see `GARAGE-COLLECTION.md`.
 - Original ZIP entries, extracted source/preparation inputs and runtime
   derivatives are checked in `source-integrity.json`. Both Jesko hashes are unchanged.
 - Exterior framing includes actual camera-projected bounds and pointer extremes
-  on desktop/touch, plus 1366×768 laptop captures. Audio tests hold model readiness
-  and verify zero music attempts before the intro is actually removed.
+  on desktop/touch, plus 1366×768 laptop captures. Audio tests verify zero music
+  attempts before the intro is actually removed. Fleet tests exercise all cabins,
+  full forward/reverse journeys, rapid races, failure/retry and reduced motion.
 - Actual laptop specifications/lag recordings remain unknown; these local tests
   do not establish physical-device smoothness.
 

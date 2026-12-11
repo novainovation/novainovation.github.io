@@ -9,7 +9,7 @@
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "preview:main": "vite preview --host 127.0.0.1 --port 5192 --strictPort",
-    "test": "node --test scripts/test-cinema-math.mjs scripts/test-scythe-slash.mjs scripts/test-supplied-koenigsegg.mjs scripts/test-garage-models.mjs scripts/test-audio-entry.mjs",
+    "test": "node --test scripts/test-cinema-math.mjs scripts/test-scythe-slash.mjs scripts/test-supplied-koenigsegg.mjs scripts/test-garage-models.mjs scripts/test-audio-entry.mjs scripts/test-render-quality.mjs",
     "test:browser": "node scripts/verify-cinema.mjs",
     "test:visual": "node scripts/compare.mjs",
     "test:geometry": "node scripts/measure.mjs",
@@ -32,7 +32,7 @@
     "cabin:review": "node scripts/review-luxury-cabin.mjs",
     "test:refinement": "node scripts/review-cabin-refinement.mjs",
     "test:fixtures": "node scripts/review-fixture-rework.mjs",
-    "test:garage": "node scripts/review-garage-collection.mjs",
+    "test:garage": "node scripts/review-jesko-journey.mjs",
     "test:glass": "node scripts/review-jesko-glass.mjs",
     "profile:scroll": "node scripts/profile-scroll.mjs"
   },

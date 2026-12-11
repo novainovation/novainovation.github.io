@@ -2,13 +2,14 @@
  * exterior. Artistic trim, not a claim of factory-CAD or factory software. */
 import {zt as Group,xe as Mesh,Rn as Box,To as Cylinder,di as Plane,Pt as Standard,Dn as Basic,
   Ut as Geometry,St as Attribute,d4 as Curve,z as Vector3,lt as DoubleSide} from './vendor/three.js';
+import {upholsteryLoft} from './cabin-tailoring.js';
 import {roundedBox} from './luxury-cabin.js';
 import {batchStatic,canvasTexture,extrudePolygon} from './geometry-utils.js';
 import {createCabinSurfaceTextures,finishUpholstery} from './cabin-surfaces.js';
 import {clipInteriorSurface} from './cabin-fit.js';
 
 export const AVENTADOR_CABIN_VIEWS={
-  driver:{p:[.345,.957,-.11],t:[.335,.72,1.45],fov:76},
+  driver:{p:[.345,.942,-.11],t:[.335,.74,1.55],fov:76},
   passenger:{p:[-.35,.918,-.12],t:[.30,.67,.50],fov:77},
   seats:{p:[.015,.925,.32],t:[0,.64,-.39],fov:82},
 };
@@ -23,8 +24,8 @@ export function createAventadorCabin({source}){
   const material=(name,color,roughness=.8,metalness=0,extra={})=>{
     const m=new Standard({name:`Aventador_${name}`,color,roughness,metalness,envMapIntensity:.34,side:DoubleSide,...extra});materials.add(m);return m;
   };
-  const black=material('obsidian_leather','#15171b',.90,0,{bumpMap:surface.grain,bumpScale:.00012});
-  const red=material('crimson_bolsters','#751c2c',.84,0,{bumpMap:surface.grain,bumpScale:.00015});
+  const black=material('obsidian_leather','#181a1e',.72,0,{bumpMap:surface.grain,bumpScale:.00012});
+  const red=material('crimson_bolsters','#601827',.68,0,{bumpMap:surface.grain,bumpScale:.00015});
   const carbon=material('satin_carbon','#20242b',.58,.3,{map:surface.weave});
   const suede=material('Alcantara_liner','#151820',.97,0,{bumpMap:surface.grain,bumpScale:.0001});
   const insert=material('perforated_seat_centres','#17191d',.88,0,{map:surface.perforation});
@@ -119,6 +120,7 @@ export function createAventadorCabin({source}){
   });
   const consolePixels=new Basic({name:'Aventador_integrated_console_pixels',map:consoleMap,color:consoleMap?'#ffffff':'#0b1722',toneMapped:false});materials.add(consolePixels);
   add('Integrated_centre_touch_display',new Plane(.166,.137),consolePixels,[0,.592,.493],[Math.atan(.45),Math.PI,0]);
+  for(const side of [-1,1])line('Padded_console_edge',[[side*.096,.45,.439],[side*.120,.57,.502],[side*.104,.68,.550]],.009,black);
   for(let i=0;i<5;i++)box('Machined_console_toggle',[.020,.017,.027],metal,[-.062+i*.031,.458,.165],.003,trim,[-.25,0,0]);
   box('Red_protected_start_cover',[.048,.018,.055],red,[0,.471,.041],.005);
   for(const x of [-.06,.06]){cylinder('Climate_rotary_control',.017,.017,metal,[x,.491,.354]);cylinder('Climate_rotary_black_cap',.013,.018,black,[x,.491,.351]);}
@@ -129,7 +131,7 @@ export function createAventadorCabin({source}){
     const sx=side*.345;
     const back=(u,v)=>{
       const across=v*2-1,half=.151+.021*Math.sin(u*Math.PI)-.030*Math.max(0,(u-.70)/.30);
-      const x=across*half,y=.365+u*.548,z=-.285-.215*u-.020*Math.sin(u*Math.PI)+.032*Math.abs(across)**3;
+      const x=across*half,y=.365+u*.548,z=-.285-.215*u-.020*Math.sin(u*Math.PI)+.060*Math.abs(across)**3+.012*Math.sin(u*Math.PI*2);
       return[sx+x,y,z];
     };
     add('Seat_continuous_carbon_back_shell',patch(back,20,28),carbon);
@@ -138,12 +140,13 @@ export function createAventadorCabin({source}){
       const corner=.085,edge=Math.min(u,1-u),half=.31-(edge<corner?(1-Math.sqrt(Math.max(0,1-(1-edge/corner)**2)))*.095:0);
       return back(.10+u*.79,.5+(v*2-1)*half);
     };
-    add('Continuous_perforated_back_insert',patch((u,v)=>{const p=inset(u,v);return[p[0],p[1],p[2]+.016];},20,28),insert);
+    add('Continuous_perforated_back_insert',finishUpholstery(patch((u,v)=>{const p=inset(u,v);return[p[0],p[1],p[2]+.016];},20,28),{smooth:false,tile:.07}),insert);
+    for(let row=0;row<8;row++)line('Tailored_hex_bucket_quilting',Array.from({length:9},(_,i)=>{const p=inset(.15+row*.085+.012*Math.abs(i-4),i/8);return[p[0],p[1],p[2]+.018];}),.00045,stitch);
     box('Carbon_seat_pan',[.379,.040,.535],carbon,[sx,.265,-.202],.019);
-    add('Sculpted_bucket_seat_cushion',patch((u,v)=>[sx+(v*2-1)*.154,.300+.020*Math.sin(v*Math.PI)+.014*Math.sin(u*Math.PI),-.458+u*.510],24,16,true),insert);
+    add('Sculpted_bucket_seat_cushion',finishUpholstery(patch((u,v)=>[sx+(v*2-1)*.154,.300+.028*Math.abs(v*2-1)**2+.014*Math.sin(u*Math.PI),-.458+u*.510],24,16,true),{smooth:false,tile:.07}),insert);
     for(const edge of [-1,1]){
       box('Crimson_thigh_bolster',[.047,.071,.496],red,[sx+edge*.168,.329,-.20],.021);
-      line('Integrated_torso_bolster',Array.from({length:16},(_,i)=>{const p=back(.10+i/15*.72,edge>0?.96:.04);return[p[0],p[1],p[2]+.029];}),.019,red);
+      add('Integrated_torso_bolster',finishUpholstery(upholsteryLoft(t=>{const p=back(.08+t*.80,edge>0?.96:.04),taper=Math.sin(t*Math.PI)**.6;return {center:[p[0],p[1],p[2]+.026],radius:[.012+.021*taper,.013+.028*taper]};}),{smooth:false,tile:.06}),red);
       line('Seat_precision_edge_seam',Array.from({length:22},(_,i)=>{const p=inset(i/21,edge>0?1:0);return[p[0],p[1],p[2]+.017];}),.00055,stitch);
       line('Seat_cushion_seam',[[sx+edge*.125,.324,-.43],[sx+edge*.125,.326,-.21],[sx+edge*.125,.319,.025]],.00055,stitch);
     }
@@ -179,6 +182,11 @@ export function createAventadorCabin({source}){
   box('Rear_view_mirror',[.179,.046,.019],black,[0,.947,.398],.012);
   box('Mirror_satin_glass',[.156,.031,.002],metal,[0,.947,.387],.007);
   box('Overhead_map_console',[.103,.014,.100],suede,[0,1.008,-.020],.008);
+  for(const side of [-1,1]){
+    box('Recessed_door_speaker',[.012,.075,.13],dark,[side*.674,.426,.39],.01);
+    for(let row=0;row<6;row++)box('Satin_speaker_grille',[.003,.002,.105],carbon,[side*.665,.401+row*.009,.39],.0005);
+    line('Door_double_crimson_stitch',[[side*.669,.578,-.19],[side*.669,.579,.05],[side*.669,.573,.27]],.0005,stitch);
+  }
 
   // Source glass objects keep their original materials for restoration. The
   // optical copies reveal the new cabin without repainting any exterior buffer.

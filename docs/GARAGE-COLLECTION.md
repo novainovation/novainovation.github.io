@@ -1,9 +1,17 @@
+> **Current runtime — 8 December 2026:** the user requested a Jesko-only site.
+> The fleet picker, extra model loader and background fleet preparation are no
+> longer imported by the entry point. Only one road deck is created. `sector-02`
+> remains intentionally empty, preserving navigation and scroll timing.
+> The collection implementation/assets below are retained as local archive;
+> their previous five-car browser evidence is historical, not current runtime.
+> See `docs/JESKO-EXPERIENCE.md` for current quality budgets and validation.
+
 # Garage / five supplied vehicles
 
 ## Scope and controls
 
-The original user-confirmed **Koenigsegg Jesko** remains the opening cabin,
-exterior-tour and highway-sprint vehicle. Near progress `.26`, Garage offers:
+The user-confirmed **Koenigsegg Jesko** is the initial vehicle. The persistent
+journey selector and Garage (near progress `.26`) offer:
 
 1. Koenigsegg Jesko — the existing supplied assembly, never reloaded for selection.
 2. Ferrari LaFerrari.
@@ -11,19 +19,31 @@ exterior-tour and highway-sprint vehicle. Near progress `.26`, Garage offers:
 4. Apollo Project Evo (2022 supplied model).
 5. BMW M4 Widebody.
 
-All use the same Three.js instance, scene, canvas and render loop. **3/4 Front /
-Side / Rear** inspect the selected vehicle. Aventador also exposes **Cabin /
-Driver, Lounge and Seats**. **H** hides the interface; **H / Escape** restores it.
-Leaving Garage restores Jesko; returning reveals the same selected extra assembly
-without another request. The earlier Computer renderer remains inactive.
+All use one Three.js instance, scene, canvas and render loop. The selected car
+stays active throughout the entire website: cabin opening, window exit, exterior
+tour, sprint, departure and reverse scroll. **3/4 Front / Side / Rear** and
+**Cabin / Driver / Lounge / Seats** work for every car, including Jesko.
+**H** hides the interface; **H / Escape** restores it. The earlier Computer
+renderer remains inactive.
+
+The native OS select is replaced by a matching black/crimson listbox. Arrow keys,
+Home/End, typeahead, Enter/Space and Escape are supported. The fixed journey dock
+also offers previous/next and a return-to-cabin action. The listbox is portaled
+outside the clipped Garage card and fits above/below its opener on short screens.
+
+Five road decks share geometry/materials at X origins `0,30,60,90,120`. Normally
+one road and one car are visible; at most two are exposed during an eased camera
+flight. Inactive cars/decks have `visible=false`, excluding both color and shadow
+draws. They remain resident in memory. A quintic transfer and canopy-clearing arc
+avoid abrupt camera swaps; reduced motion uses a short transfer with no arc.
 
 Jesko glass now retains its clear exterior clone while scrolling **and at rest**.
 The former scroll-only material switch, which made stationary windows cloudy,
 is removed. The original glass/GLB is untouched; cabin retains separate optics.
 `npm run test:glass` and `clear-glass/` cover real wheel input, idle, reverse,
 Garage views and cabin re-entry, including stable material/opacity and shader count.
-The correction passes **55/55 unit tests**, **37/37 production browser checks**
-and a **12-capture** desktop/touch glass review with no captured errors.
+The earlier glass-only release passed 55 unit tests, 37 browser checks and a
+12-capture desktop/touch review. Current fleet validation is recorded below.
 
 Local production preview: **http://127.0.0.1:5192/** after `npm run build` and
 `npm run preview:main`. Do not interfere with the separate project on port 5173.
@@ -116,9 +136,9 @@ is drawing and pause when the scene idles.
 beside the controls, including motion margin. It caches the fit by model, view,
 aspect and HUD/card inset. Card layout is measured on initial setup/resize, not
 every frame. Exterior pointer translation is reduced only in the Garage chapter;
-the Jesko cinematic outside that chapter is preserved.
+the selected vehicle's cinematic outside that chapter follows the Jesko journey.
 
-## Aventador cabin
+## Four upgraded cabins
 
 `src/aventador-cabin.js` builds a locally authored **black/crimson artistic
 interior**, not factory-accurate CAD or official Lamborghini software:
@@ -133,23 +153,79 @@ interior**, not factory-accurate CAD or official Lamborghini software:
   lining clipped from source surface copies, preventing wheel/road sightlines.
 - Four disposable optical-glass pairs, restoring original materials on disposal.
 
-The addition is **126 authored parts / 20 batched meshes / 34,516 triangles**.
+The Aventador now adds quilt seams, recessed speakers and additional door trim
+to its previously reviewed cabin. The part/mesh/triangle counts of the actual
+build are included in `current/review.json` (each capture records `vehicle.cabin`).
 Surface/display textures are generated locally once. Display readouts are
 decorative cinematic artwork, not live navigation or a newly connected vehicle API.
 Driver/Lounge/Seats cameras stay in the cabin, with pointer translation/shake
 disabled there. Driver eye clears the steering rim over the instrument digits;
 Seats eye is behind the mirror so it does not obscure the headrests.
 
+`src/garage-cabin.js` supplies individually fitted Ferrari, Apollo and BMW
+interiors: shaped oxblood/charcoal buckets, perforation and quilting, steering
+paddles/controls, padded dash and instrument binnacle, centre display, physical
+vents/toggles, titanium pedals, door speakers and subtle red ambient channels.
+The BMW uses a higher driver eye/dash/seat position; all cameras are local to
+their active route. Static trim is batched by material; cabin shadow receiving is
+disabled so the outer roof does not turn the interior into a black block.
+
+`src/garage-cabin-source.js` replaces only reviewed interior triangles with new
+runtime surfaces. Mixed-mesh canopy/exterior portions retain a derived index;
+Apollo's posed skin offsets are baked before clipping. Source attributes and
+files are unchanged, and source visibility/materials are restored on disposal.
+BMW's mixed paint mesh has narrowly measured exclusions for its old centre vent
+surround and mirror; the remaining exterior keeps its original material.
+Closed floors, door tubs and rear/firewalls block direct wheel sightlines. These
+are locally authored artistic cabins, not manufacturer-accurate reconstructions.
+
+## Cabin tailoring review — 8 December 2026
+
+The four garage cabins now use closed, tapered shoulder bolsters rather than
+constant-radius piping, with a deeper cupped seat back and raised cushion edges.
+`src/cabin-tailoring.js` owns only that lightweight upholstery loft; Jesko does
+not import it. Material roughness now separates soft leather from satin carbon
+and brushed metal. Aventador seat inserts use physical-size UV mapping to avoid
+stretched perforation marks. No extra lights, textures, renderers or loops were
+introduced by this pass.
+
+Ferrari has circular vent bezels. The three shared cabin layouts have slimmer
+centre stacks with padded knee rails, demister slots and a glovebox shutline.
+The outer dashboard vents were moved clear of the dash belt. BMW door trim and
+belt hardware now follow its higher seating position. The reversible source
+replacement includes measured inner BMW door trim and Apollo's four original
+belt guides, which otherwise crossed the new shoulder bolsters. The mixed
+exterior meshes retain their source materials, and original buffers remain
+untouched. Unit ray checks cover the Apollo guide sightline as well as the
+existing BMW vent/mirror checks.
+
+Before-edit source copies and images are in `evidence/cabin-tailoring/before/`.
+That four-car pass was stopped when the user requested a Jesko-only runtime.
+`evidence/cabin-tailoring/` therefore contains partial/interrupted visual evidence,
+not a completed final fleet validation. The changes remain archived locally. Source GLBs, Blender files and ZIPs were not rewritten.
+
 ## Loading, lifecycle and audio
 
-`src/garage-models.js` is renderer-independent: initial selection makes no extra
-request; only the selected extra loads. Preparation compiles its exterior and,
-for Aventador, interior optics before commit. The previous extra remains usable
-until a replacement succeeds; only then is it detached/disposed. Cancellation
-and monotonically ordered selections prevent an obsolete request/preparation
-from becoming visible. Failure leaves the current car and exposes Retry.
-At steady state, memory contains the original Jesko and at most one extra;
-replacement preparation can temporarily hold old/new extras together.
+`src/garage-models.js` retains the four extra assemblies after preparation. Only
+Jesko is needed before intro entry; `main.js` starts sequential background
+preparation after entry. Parsing/construction and GPU uploads yield until input
+settles, no route flight is running and the page is visible/landscape-ready.
+Shader compilation, lazy first-use uniform/attribute finalization, texture
+initialization and an 8×8 offscreen color/depth warm render all use the existing
+renderer. Frustum culling is temporarily disabled only for that warm render so
+off-angle meshes also upload before selection. The Jesko cabin lights stay in shared slots
+when parked, avoiding a light-count shader variant on selection.
+
+Cached selections never fetch/parse/rebuild their car. Concurrent requests for a
+member are deduplicated; an obsolete selection may finish into cache but cannot
+steal the active car/camera. Failure keeps the previous car and exposes Retry.
+Resources are released only on stage disposal, not on every switch.
+
+**Memory tradeoff:** all five models/textures stay resident for fast switching.
+The four additional GLBs total 56.69 MB compressed on disk; CPU/GPU decoded memory
+is larger. Hiding a car eliminates its draws, not its memory cost. Initial GLB
+parsing/construction remains main-thread work; idle scheduling is not a guarantee
+of zero hitches on every device. Measure real hardware before promising FPS.
 
 `src/audio.js` authorizes playback only after intro removal and `body.entered`.
 Loading clicks/wheels/keys and the slash-start gesture cannot call `play()`.
@@ -167,6 +243,7 @@ npm run assets:verify
 npm run build
 # Keep npm run preview:main running in another terminal.
 npm run test:garage
+npm run test:glass
 npm run test:fixtures
 ```
 
@@ -178,23 +255,31 @@ npm run test:browser
 Remove-Item Env:VERIFICATION_FILE
 ```
 
-- Unit suite: **55/55 passed**, including source buffers/transforms, heading,
+- Unit suite: **60/60 passed**, including source buffers/transforms, heading,
   four centred wheel rigs, disposal, cabin enclosure/cluster sightlines,
   viewport fitting, selection races and the audio gate.
 - `current/review.json` records the Garage production result, actual render/GPU
   state, model requests and captures. It checks desktop/touch exterior and cabin
-  views, 1366×768 laptop framing, pointer extremes, one actual WebGL context,
-  cancellation, failure/retry, bounded resource counts and delayed/reduced-motion
-  intro silence. **52 captures / five high-level checks** passed with no captured
-  unexpected console/page errors. `gallery.html` presents the images;
+  views, 1366×768 laptop framing, centred wheel motion, one actual WebGL context,
+  last-selection-wins, failure/retry, stable resident resource counts, camera-flight
+  frame/program samples and reduced motion. It walks every car through the full
+  forward/reverse journey. `gallery.html` presents the images;
   `node scripts/render-garage-gallery.mjs` rebuilds the gallery without recapturing.
 - `portfolio-verification.json` records the retained content/navigation/HUD,
-  intro, music, cabin, sprint/reverse and orientation-gate regression: **37/37
-  checks passed**.
+  intro, music, cabin, sprint/reverse and orientation-gate regression.
 - `jesko-regression/` contains 20 renewed fixture/cabin/headlight captures of the
   preserved Jesko, with no captured console/page/HTTP errors.
 - `source-integrity.json`, `asset-preparation.json` and `source-inspection.json`
   retain provenance, original-input comparisons and measured-source evidence.
+- `route-performance.json` records isolated before/after route profiling at
+  1366×768, with CPU sampling and no screenshots/concurrent WebGL suites. After
+  first-use shader finalization and unculled warm uploads, Apollo's first-flight
+  maximum draw gap was **216.7 ms** (baseline **616.4 ms**); its second-flight
+  maximum was **133.6 ms**. Median draw gaps across the final ten flights were
+  **33.3–33.5 ms**, with **134 shader programs** throughout. Occasional long
+  frames remain; these separate runs are not a controlled hardware benchmark or
+  proof of hitch-free switching. Raw local traces remain in `route-performance/`;
+  rerun with `node scripts/profile-route-flights.mjs`.
 - `first-pass/` and `cabin-first-pass/` are superseded inspection captures.
 
 Chromium viewport/touch emulation is not a physical-laptop or phone benchmark.

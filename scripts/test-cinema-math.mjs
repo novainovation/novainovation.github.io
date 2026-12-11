@@ -55,7 +55,9 @@ test('Supplied-model opener is inside the real cabin, then exits through the sid
     const c=samplePrimeCamera(p);assert.ok(c.pos.z<.02&&c.pos.y>.94&&c.pos.y<.98);assert.ok(c.baseFov>=65);
   }
   assert.ok(samplePrimeCamera(.11).pos.x>1.2);assert.ok(samplePrimeCamera(.17).pos.z>6);
-  assert.equal(samplePrimeCamera(0,{hudHidden:true}).tgt.x,.385);
+  assert.equal(samplePrimeCamera(0).baseFov,74);
+  assert.deepEqual(samplePrimeCamera(0).pos.toArray(),[.405,.942,-.14]);
+  assert.deepEqual(samplePrimeCamera(0,{hudHidden:true}).tgt.toArray(),[.385,.87,3.0]);
 });
 test('The fracture appears after the fast strike, before either shutter opens',()=>{
   for(let i=0;i<=1000;i++){

@@ -1,32 +1,44 @@
-/** One inexpensive rear-facing heat/flame ribbon at the central Jesko outlet. */
-import {zt as Group,xe as Mesh,Ut as BufferGeometry,St as Attribute,tn as ShaderMaterial,
+/** Two bounded additive jet shells at the measured central outlet. */
+import {zt as Group,xe as Mesh,Ut as Geometry,St as Attribute,tn as Shader,
   In as Additive,lt as DoubleSide} from './vendor/three.js';
 
-export function createJeskoExhaust() {
+export function createJeskoExhaust(){
   const group=new Group();group.name='Jesko_central_exhaust_heat';
-  const positions=[],uv=[],indices=[];
-  for(let i=0;i<=20;i++)for(let j=0;j<=12;j++) {
-    const t=i/20,a=j/12*Math.PI*2,r=Math.pow(1-t,1.3);
-    positions.push(Math.cos(a)*.17*r,.44+Math.sin(a)*.05*r,-2.65-t);uv.push(j/12,t);
+  const p=[],uv=[],index=[],rows=24,sides=16;
+  for(let i=0;i<=rows;i++)for(let j=0;j<=sides;j++){
+    const t=i/rows,a=j/sides*Math.PI*2,r=Math.pow(1-t,.72)*(.86+.14*Math.sin(t*24));
+    p.push(Math.cos(a)*.155*r,.44+Math.sin(a)*.053*r,-2.65-t*1.65);uv.push(j/sides,t);
   }
-  for(let i=0;i<20;i++)for(let j=0;j<12;j++){const a=i*13+j,b=a+13;indices.push(a,b,a+1,b,b+1,a+1);}
-  const geometry=new BufferGeometry();geometry.setAttribute('position',new Attribute(positions,3));
-  geometry.setAttribute('uv',new Attribute(uv,2));geometry.setIndex(indices);
-  const material=new ShaderMaterial({transparent:true,depthWrite:false,blending:Additive,side:DoubleSide,
-    uniforms:{uTime:{value:0},uPulse:{value:0},uVisibility:{value:0}},
-    vertexShader:`varying vec2 vUv;uniform float uPulse;void main(){vUv=uv;vec3 p=position;
-      p.z=-2.65+(p.z+2.65)*(.18+uPulse*.8);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
-    fragmentShader:`varying vec2 vUv;uniform float uTime,uPulse,uVisibility;
-      void main(){float t=vUv.y,n=.6+.4*sin(vUv.x*38.+t*43.-uTime*41.);
-        float a=pow(1.-t,2.)*n*uPulse*uVisibility*.7;
-        vec3 color=mix(vec3(.16,.26,1.),vec3(1.,.3,.045),smoothstep(.12,.6,t));
-        gl_FragColor=vec4(color*1.6,a);}`});
-  const mesh=new Mesh(geometry,material);mesh.frustumCulled=false;group.add(mesh);
-  let time=0,pulse=0;
-  return {group,update(dt,state={}){
-    time+=dt;pulse*=Math.exp(-dt*7);
-    material.uniforms.uTime.value=time;
-    material.uniforms.uPulse.value=state.reduceMotion?0:Math.min(1,pulse+(state.throttle||0)*.12);
-    material.uniforms.uVisibility.value=state.visibilityGain??1;
-  },triggerBackfire(strength=1){pulse=Math.min(1,strength*.7);},dispose(){geometry.dispose();material.dispose();}};
+  for(let i=0;i<rows;i++)for(let j=0;j<sides;j++){const a=i*(sides+1)+j,b=a+sides+1;index.push(a,b,a+1,b,b+1,a+1);}
+  const geometry=new Geometry();geometry.setAttribute('position',new Attribute(p,3));geometry.setAttribute('uv',new Attribute(uv,2));geometry.setIndex(index);
+  const materials=[];
+  for(const core of [0,1]){
+    const material=new Shader({name:core?'Nitro_white_hot_core':'Nitro_cobalt_envelope',transparent:true,depthWrite:false,blending:Additive,side:DoubleSide,toneMapped:false,
+      uniforms:{uTime:{value:0},uPower:{value:0},uVisibility:{value:0},uCore:{value:core}},
+      vertexShader:`varying vec2 vUv;uniform float uTime,uPower,uCore;
+        void main(){vUv=uv;vec3 p=position;float t=uv.y;
+          float flicker=1.+sin(t*34.-uTime*37.)*.035*t;
+          p.xy=vec2(p.x,p.y-.44)*(1.-uCore*.55)*flicker+vec2(0.,.44);
+          p.z=-2.65+(p.z+2.65)*(.12+uPower*(1.-uCore*.40));
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+      fragmentShader:`varying vec2 vUv;uniform float uTime,uPower,uVisibility,uCore;
+        void main(){float t=vUv.y;
+          float turbulence=.72+.28*sin(vUv.x*44.+t*71.-uTime*39.);
+          float diamonds=pow(.5+.5*cos(t*49.-uTime*3.),9.)*.32;
+          float alpha=pow(1.-t,1.4)*smoothstep(0.,.028,t)*turbulence*uPower*uVisibility*(.46+uCore*.25);
+          vec3 blue=mix(vec3(.07,.24,1.),vec3(.28,.03,.70),smoothstep(.25,1.,t));
+          vec3 color=mix(blue,vec3(.68,.89,1.),uCore*.85+diamonds);
+          gl_FragColor=vec4(color*(1.25+diamonds),alpha);}`});
+    materials.push(material);const mesh=new Mesh(geometry,material);mesh.frustumCulled=false;group.add(mesh);
+  }
+  let time=0,pulse=0,power=0;
+  return {group,stats:{meshCount:2,triangles:index.length/3*2,get power(){return power;}},
+    update(dt,state={}){
+      time+=dt;pulse*=Math.exp(-dt*5.5);
+      const boost=Math.max(0,Math.min(1,Math.max(state.outroT||0,state.boost||0)));
+      power=state.reduceMotion?0:Math.min(1,pulse+(state.throttle||0)*.23+boost*.78);
+      for(const m of materials){m.uniforms.uTime.value=time;m.uniforms.uPower.value=power;m.uniforms.uVisibility.value=state.visibilityGain??1;}
+    },triggerBackfire(strength=1){pulse=Math.min(1,strength);},
+    dispose(){geometry.dispose();materials.forEach(m=>m.dispose());},
+  };
 }

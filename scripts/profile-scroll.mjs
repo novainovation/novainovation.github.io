@@ -9,7 +9,12 @@ try{
   const context=await browser.newContext({viewport:{width:1366,height:768},deviceScaleFactor:1,hasTouch:false});
   await context.addInitScript(()=>{Object.defineProperty(navigator,'maxTouchPoints',{get:()=>0});Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>8});});
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await ready(page,base);await page.keyboard.press('h');
+  await ready(page,base);await page.waitForFunction(()=>window.__novaGarage().preload.complete,{},{timeout:180000});
+  if(process.env.PROFILE_VEHICLE){
+    const id=process.env.PROFILE_VEHICLE;await page.locator('.journey-picker').click();await page.locator(`[data-vehicle-option="${id}"]`).click();
+    await page.waitForFunction(id=>window.__novaGarage().selected===id&&!window.__novaGarage().transitioning,id);
+  }
+  await page.keyboard.press('h');
   await page.screenshot({path:`${output}/${label}-driver.png`});
   const cdp=await context.newCDPSession(page);
   await cdp.send('Profiler.enable');

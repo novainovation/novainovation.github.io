@@ -98,11 +98,15 @@ runtime placement. Ferrari's runtime wrapper reverses its source −Z heading.
 Four-wheel motion rigs use copied, normalized source surfaces. These changes
 do not establish new rights over the underlying models, logos or designs.
 
-`src/aventador-cabin.js` adds locally authored black/crimson seats, trim,
+`src/aventador-cabin.js` and `src/garage-cabin.js` add locally authored black/crimson seats, trim,
 dashboard, controls, enclosure and decorative screen artwork, with a roof lining
 fitted from source surface copies. It is an artistic build, not factory CAD,
-official Lamborghini software or a certified interior reconstruction. Source
+official manufacturer software or a certified interior reconstruction. Source
 glass materials are retained and restored; optical clones are disposable.
+`src/garage-cabin-source.js` also creates runtime index/posed copies to replace
+reviewed interior triangles while retaining mixed-mesh canopy/exterior portions.
+Original files/attributes remain unchanged, with original visibility restored on
+disposal. These fitted copies do not confer new rights over the source assets.
 Ferrari, Lamborghini, Apollo, BMW and their marks/designs remain the property of
 their rights holders; no endorsement or additional trademark license is implied.
 Resolve unverified redistribution rights before public distribution.

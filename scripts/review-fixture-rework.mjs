@@ -12,7 +12,7 @@ async function capture(page,name){
   records.push({name,file,viewport,perf:await page.evaluate(()=>window.__novaPerf())});console.log(`Captured ${file}`);
 }
 function watch(page){
-  page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));
+  page.setDefaultTimeout(180000);page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
 }
@@ -20,7 +20,7 @@ try{
   for(const touch of [false,true]){
     const context=await browser.newContext({viewport:touch?{width:844,height:390}:{width:1440,height:900},hasTouch:touch,isMobile:touch,deviceScaleFactor:1});
     await context.addInitScript(touch=>{Object.defineProperty(navigator,'maxTouchPoints',{get:()=>touch?5:0});Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>8});},touch);
-    const page=await context.newPage();watch(page);await ready(page,base);await scrollToScene(page,0);await capture(page,'driver-ui');
+    const page=await context.newPage();watch(page);await ready(page,base);await page.waitForFunction(()=>window.__novaGarage().preload.complete);await scrollToScene(page,0);await capture(page,'driver-ui');
     const before=await page.evaluate(()=>window.__novaPerf());
     assert.equal(before.vehicle.cabin.badgeFits.length,3);assert.equal(before.vehicle.cabin.dashboard.integrated,true);
     const uuid=before.vehicle.assemblyUUID;

@@ -1,5 +1,5 @@
-/** Vehicles supplied for the shared Garage. Files are loaded on demand so the
- * initial Koenigsegg entry does not pay for every collection asset. */
+/** Supplied cars share one renderer. Jesko is entry-ready; the four extra
+ * assemblies are prepared sequentially after intro entry and retained. */
 export const garageVehicles = [
   {
     id: 'koenigsegg-supplied',

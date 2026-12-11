@@ -3,7 +3,7 @@ import {mkdir,writeFile,access} from 'node:fs/promises';
 import {launchBrowser,ready,scrollToScene,settleCamera} from './nova-browser-utils.mjs';
 
 const base=process.env.LOCAL_URL||'http://127.0.0.1:5192/';
-const output='evidence/garage-collection/clear-glass';await mkdir(output,{recursive:true});
+const output=process.env.GLASS_REVIEW_DIR||'evidence/jesko-only/glass';await mkdir(output,{recursive:true});
 const browser=await launchBrowser(),errors=[],checks=[],records=[],motion=[];let complete=false;
 const clear=(state,reference)=>{
   assert.equal(state.mode,'clear-exterior');assert.equal(state.opacity,.30);assert.equal(state.transmission,0);
@@ -21,13 +21,13 @@ try{
     const page=await context.newPage();page.setDefaultTimeout(90000);
     page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
     page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
-    await ready(page,base);await scrollToScene(page,0);
+    await ready(page,base);await page.waitForFunction(()=>window.__novaGarage().preload.complete);await scrollToScene(page,0);
     const originalUUID=await page.evaluate(()=>window.__novaPerf().vehicle.assemblyUUID);
     assert.equal(await page.evaluate(()=>window.__novaPerf().vehicleMotion.glass.opacity),.035);
     await page.keyboard.press('h');await settleCamera(page);await capture(page,'cabin');await page.keyboard.press('Escape');
     await scrollToScene(page,.26);const exterior=await page.evaluate(()=>window.__novaPerf().vehicleMotion.glass);clear(exterior);
-    for(const view of ['quarter','side','rear']){
-      await page.locator(`[data-garage-view="${view}"]`).click();await settleCamera(page);
+    for(const [view,progress] of [['quarter',.26],['side',.42],['rear',.85]]){
+      await scrollToScene(page,progress);await settleCamera(page);
       await page.keyboard.press('h');await settleCamera(page);await idle(page);
       clear(await page.evaluate(()=>window.__novaPerf().vehicleMotion.glass),exterior);await capture(page,`${view}-idle`);
       await page.keyboard.press('Escape');
@@ -51,7 +51,7 @@ try{
     await scrollToScene(page,0);assert.equal(await page.evaluate(()=>window.__novaPerf().vehicleMotion.glass.mode),'cabin');
     await scrollToScene(page,.26);clear(await page.evaluate(()=>window.__novaPerf().vehicleMotion.glass),exterior);
     assert.equal(await page.evaluate(()=>window.__novaPerf().vehicle.assemblyUUID),originalUUID);
-    checks.push({touch,name:'Same clear exterior material at idle, real forward/reverse wheel scrolling, all three Garage views and after cabin re-entry; cabin optics retained; no extra glass shaders',samples:frames.length});
+    checks.push({touch,name:'Same clear exterior material at idle, real forward/reverse wheel scrolling, three exterior journey angles and after cabin re-entry; cabin optics retained; no extra glass shaders',samples:frames.length});
     await context.close();
   }
   assert.deepEqual(errors,[]);complete=true;

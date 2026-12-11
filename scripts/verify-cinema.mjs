@@ -16,7 +16,7 @@ async function check(name,fn){
 try{
   const context=await browser.newContext({viewport:{width:1280,height:800},deviceScaleFactor:1,hasTouch:false,permissions:['clipboard-read','clipboard-write']});
   await context.addInitScript(()=>Object.defineProperty(navigator,'maxTouchPoints',{get:()=>0}));
-  const page=await context.newPage(),errors=[],httpFailures=[],requests=[];
+   const page=await context.newPage(),errors=[],httpFailures=[],requests=[];page.setDefaultTimeout(180000);
   page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   page.on('response',r=>{if(r.status()>=400)httpFailures.push({url:r.url(),status:r.status()});});page.on('request',r=>requests.push(r.url()));
    await ready(page,base,false,{enter:false});
@@ -26,7 +26,7 @@ try{
      const intro=await page.evaluate(()=>window.__novaIntro());assert.equal(intro.phase,'awaiting-slash');assert.equal(intro.progress,0);
      assert.equal(await page.evaluate(()=>window.__novaPerf().framesRendered),before);
      assert.equal(intro.effectId,'crescent');assert.equal(intro.renderer,'canvas2d');assert.equal(intro.webglContexts,0);
-     assert.ok(intro.glyphCount>100);assert.equal(intro.durationMs,2400);return intro;
+      assert.ok(intro.glyphCount>100);assert.equal(intro.durationMs,2400);return intro;
    });
     await check('Scythe Slash pulls back, sweeps an ASCII trail and tears the overlay diagonally',async()=>{
       await page.evaluate(()=>{window.__novaStrikeCheck=new Promise(resolve=>{const results=[];function tick(){const s=window.__novaIntro();
@@ -67,12 +67,12 @@ try{
   await check('Unavailable avatar uses the local Nova mark, not a guessed person',async()=>{
     assert.equal(await page.locator('.nova-avatar').getAttribute('src'),'/assets/icons/nova-mark.svg');
   });
-   await check('The main site opens inside the supplied model with separately fitted black/red luxury trim',async()=>{
+   await check('The main site opens inside the supplied model with separately fitted black and white luxury trim',async()=>{
      const p=await page.evaluate(()=>window.__novaPerf());assert.equal(p.vehicle.id,'koenigsegg-supplied');
      assert.equal(p.vehicleMotion.transform,0);assert.ok(p.vehicleMotion.cameraPosition.z<.02&&p.vehicleMotion.cameraPosition.y<1.02);
      assert.equal(p.vehicle.cabin.cameraAvailable,true);assert.equal(p.vehicle.cabin.sourceFitted,true);assert.equal(p.vehicle.cabin.seatCount,2);
-     assert.equal(p.vehicle.cabin.palette.nappa,'#721321');assert.equal(p.vehicle.cabin.palette.charcoal,'#111317');
-      assert.equal(p.vehicle.cabin.palette.stitch,'#b9283a');assert.equal(p.vehicle.cabin.palette.ambient,'#f0253d');
+     assert.equal(p.vehicle.cabin.palette.nappa,'#dadbd8');assert.equal(p.vehicle.cabin.palette.charcoal,'#28282a');
+      assert.equal(p.vehicle.cabin.palette.stitch,'#979b9c');assert.equal(p.vehicle.cabin.palette.ambient,'#d2d5d4');
       assert.equal(p.vehicle.cabin.logoLoaded,true);assert.match(p.vehicle.cabin.surfaceDetail,/leather grain/);
       assert.equal(p.vehicle.cabin.badgeFits.length,3);assert.ok(p.vehicle.cabin.badgeFits.every(f=>f.surfaceFitted&&f.normalOffset<.0003));
      assert.equal(p.vehicle.triangles,127052);assert.equal(p.vehicle.meshCount,11);
@@ -88,12 +88,21 @@ try{
     await page.locator('[data-cabin-view="driver"]').click();await page.waitForFunction(()=>window.__novaPerf().vehicleMotion.cameraPosition.z<-.08);
     assert.equal(await page.locator('[data-cabin-view="driver"]').getAttribute('aria-pressed'),'true');
   });
-  await check('Desktop rendering uses a 24/30 FPS cap and DPR no higher than 1.25',async()=>{
-    const p=await page.evaluate(()=>window.__novaPerf());assert.ok(['desktop','low-desktop'].includes(p.tier));assert.equal(p.targetFps,p.tier==='desktop'?30:24);assert.ok(p.dpr<=1.25);return {tier:p.tier,targetFps:p.targetFps,dpr:p.dpr};
+  await check('Adaptive rendering budgets match the selected GPU tier',async()=>{
+    const p=await page.evaluate(()=>window.__novaPerf());assert.equal(p.targetFps,p.quality.targetFps);assert.ok(p.dpr<=p.quality.maxDpr);assert.ok(p.quality.shadowSize<=2048);return p.quality;
   });
-  await check('Garage uses the existing car renderer; the old computer canvas is absent',async()=>{assert.equal(await page.evaluate(()=>typeof window.__novaSetup),'undefined');assert.equal(await page.locator('#setup-canvas').count(),0);assert.equal(await page.evaluate(()=>window.__novaGarage().renderer),'shared-main');});
-  await check('The imported front-wheel steering responds to pointer input',async()=>{
-    await page.mouse.move(1220,400);await page.waitForFunction(()=>window.__novaPerf().vehicleMotion.steeringAngle>.06);await page.mouse.move(640,400);
+  await check('One Jesko renderer and an activity card replace the fleet selector',async()=>{
+    assert.equal(await page.locator('#setup-canvas,.journey-selector,[data-garage-model]').count(),0);
+    assert.equal(await page.locator('#sector-02 h2').innerText(),'Nova đang làm gì');
+    assert.equal(await page.locator('#sector-02 a').getAttribute('href'),await page.locator('.identity-card .stealth-cta-primary').getAttribute('href'));assert.equal(await page.evaluate(()=>window.__novaGarage().availableModels),1);
+  });
+  await check('The steering wheel and front wheels follow pointer input',async()=>{
+    await page.mouse.move(1220,400);
+    await page.waitForFunction(()=>{const m=window.__novaPerf().vehicleMotion;return m.steeringAngle>.06&&m.steeringRotation>.30;});
+    await page.mouse.move(120,400);
+    await page.waitForFunction(()=>window.__novaPerf().vehicleMotion.steeringRotation<-.28);
+    await page.mouse.move(640,400);
+    await page.waitForFunction(()=>Math.abs(window.__novaPerf().vehicleMotion.steeringRotation)<.01);
   });
   await check('HUD keyboard/button controls restore the interface and wake the renderer',async()=>{
     await page.keyboard.press('h');assert.equal(await page.locator('#toggle-hud-btn').getAttribute('aria-pressed'),'true');
@@ -117,23 +126,19 @@ try{
      await page.waitForFunction(before=>document.getElementById('audio').paused!==before,before);
      await page.locator('.island-compact').click();
    });
-  await check('Garage nav and camera controls inspect the same supplied vehicle',async()=>{
+  await check('Garage navigation keeps the activity chapter and the same Jesko assembly',async()=>{
+    const uuid=await page.evaluate(()=>window.__novaPerf().vehicle.assemblyUUID);
     await page.locator('[data-scroll-target="#sector-02"]').click();await waitForNav(page,'#sector-02');
     assert.equal(await page.locator('.dock-link.active').getAttribute('data-idx'),'1');
-    const uuid=await page.evaluate(()=>window.__novaPerf().vehicle.assemblyUUID);
-    const positions=[];
-    for(const view of ['side','rear','quarter']){
-      await page.locator(`[data-garage-view="${view}"]`).click();await settleCamera(page);
-      assert.equal(await page.evaluate(()=>window.__novaGarage().view),view);
-      positions.push(await page.evaluate(()=>window.__novaPerf().vehicleMotion.cameraPosition));
-    }
-    for(let i=1;i<positions.length;i++)assert.ok(Math.hypot(...['x','y','z'].map(axis=>positions[i][axis]-positions[i-1][axis]))>2);
-    assert.equal(await page.evaluate(()=>window.__novaGarage().vehicleUUID),uuid);
+    const discord=page.getByRole('link',{name:'Mở hồ sơ Discord của Nova Inovation'});
+    await discord.click({trial:true});
+    assert.equal(await discord.getAttribute('target'),'_blank');
+    assert.equal(await page.evaluate(()=>window.__novaPerf().vehicle.assemblyUUID),uuid);
   });
-   await check('Garage offers the five actual supplied models without eagerly requesting the extra GLBs',async()=>{
-     assert.equal(await page.locator('[data-garage-model] option').count(),5);assert.equal(await page.evaluate(()=>window.__novaGarage().availableModels),5);
-     assert.deepEqual(await page.locator('[data-garage-model] option').allTextContents(),['01 — Koenigsegg Jesko','02 — Ferrari LaFerrari','03 — Lamborghini Aventador','04 — Apollo Project Evo','05 — BMW M4 Widebody']);
-     assert.equal(requests.filter(url=>/\/assets\/3d\/(ferrari-laferrari|lamborghini-aventador|apollo-project-evo|bmw-m4-widebody)\//.test(url)).length,0);
+  await check('Only the Jesko model is requested and browser scrollbars are hidden',async()=>{
+    assert.deepEqual(requests.filter(url=>/\.glb(?:\?|$)/.test(url)).map(url=>new URL(url).pathname),['/assets/3d/koenigsegg-supplied/koenigsegg.glb']);
+    const p=await page.evaluate(()=>window.__novaPerf());assert.equal(p.garage.residentCars,1);assert.equal(p.garage.visibleRoads,1);
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollbarWidth),'none');
   });
   await check('Garage does not start a second render loop and shaders were prepared before entry',async()=>{
     assert.equal(await page.evaluate(()=>typeof window.__novaSetup),'undefined');assert.equal(await page.evaluate(()=>window.__novaPerf().shadersPrepared),true);

@@ -19,7 +19,6 @@ import {
 } from "./effects.js";
 import { createVehicleStage } from "./scene.js";
 import { mapSceneProgress,sceneAnchors } from "./scene-timeline.js";
-import { initGarage } from './garage.js';
 import { createRiftIntro } from './rift-intro.js';
 import { initLiquidGlass } from './liquid-glass.js';
 import { initMusicIsland } from './music-island.js';
@@ -27,7 +26,6 @@ import "./styles/fonts.css";
 import "./styles/site.css";
 import "./styles/nova.css";
 import './styles/cinematic.css';
-import './styles/garage.css';
 gsap.registerPlugin(ScrollTrigger);
 document.title = `${profile.name} — Personal Portfolio`;
 renderSections(document.getElementById("app"), profile);
@@ -74,7 +72,7 @@ Yr ||
   ((G4 = document.getElementById("webgl-stage")) == null ||
     G4.classList.add("no-webgl"),
   rc.setModelReady());
-initGarage({stage:Yr,showToast});
+window.__novaGarage=()=>({...Yr?.getGarageState(),renderer:'shared-main',availableModels:1,view:Yr?.getPerfStats().garageView,vehicleUUID:Yr?.getPerfStats().vehicle?.assemblyUUID});
 const F1 = document.getElementById("toast");
 let N4 = null;
 function showToast(r) {
@@ -274,6 +272,7 @@ x9 &&
   });
 V4 && V4.addEventListener("click", () => setHudHidden(!1));
 window.addEventListener("keydown", (r) => {
+  if(r.defaultPrevented||r.target?.closest?.('[role="listbox"],[contenteditable="true"]'))return;
   var t;
   const e = (t = r.target) == null ? void 0 : t.tagName;
   e === "INPUT" ||

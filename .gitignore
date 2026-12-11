@@ -19,6 +19,7 @@ evidence/garage-collection/*
 !evidence/garage-collection/jesko-regression/
 !evidence/garage-collection/gallery.html
 !evidence/garage-collection/portfolio-verification.json
+!evidence/garage-collection/route-performance.json
 !evidence/garage-collection/clear-glass/
 .vite/
 *.log

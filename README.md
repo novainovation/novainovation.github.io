@@ -1,6 +1,6 @@
 # Nova Inovation — interactive 3D portfolio
 
-## Jesko cinematic + five-car Garage
+## Five-car cinematic / prepared routes
 
 The main portfolio now loads the reviewed GLB converted from the user-supplied
 `Koenigsegg_alterado.blend`. Its dark paint, body and four separate wheels are
@@ -32,12 +32,20 @@ only on disposal or in an undecorated source preview. See `docs/CABIN-ATELIER.md
 
 **Garage replaces the active Computer viewer**, using the same scene/renderer:
 **Jesko, Ferrari LaFerrari, Lamborghini Aventador, Apollo Project Evo and BMW M4
-Widebody**. The four extra cars come from the supplied ZIPs and load only when
-selected. Ferrari's source heading is corrected; all four extras have measured
-four-wheel rigs. Aventador adds a locally authored **black/crimson cabin** with
-Driver / Lounge / Seats views. Exterior shots fit the whole car beside the controls.
-Jesko remains the opening/sprint vehicle and returns outside Garage without
-reloading. See `docs/GARAGE-COLLECTION.md` and `evidence/garage-collection/gallery.html`.
+Widebody**. Four extras prepare sequentially after intro entry and stay cached.
+The selected car follows the entire website, from its cabin through sprint and
+reverse scroll. Five shared-buffer road decks sit on separate routes; only the
+active car/road render, or at most two during the camera flight between them.
+The black/crimson custom dropdown, previous/next and cabin-return dock work
+throughout the journey. All four extras have measured wheel rigs and locally
+authored **black/crimson cabins** with Driver / Lounge / Seats views. Full-car
+exterior framing fits beside the controls. These are artistic upgrades, not
+factory CAD. See `docs/GARAGE-COLLECTION.md` and `evidence/garage-collection/gallery.html`.
+
+Prepared switching trades memory for latency: all five assemblies/textures stay
+resident. Inactive objects do not draw, but are not freed from VRAM. Initial
+main-thread parsing/construction is deferred to idle input periods, not claimed
+to be hitch-free on every laptop.
 
 Music cannot attempt playback during loading or the scythe slash. Entry removes
 the ready intro before authorizing audio; a browser autoplay rejection can retry
@@ -94,11 +102,11 @@ Remove-Item Env:LOCAL_URL, Env:VERIFICATION_FILE -ErrorAction SilentlyContinue
 
 `npm test` covers deterministic motion, camera continuity, current ASCII timing,
 legacy scythe geometry, cut trajectory, identity, UI escaping, cached-anchor
-mapping, all five wheel rigs, lazy/cancelled/disposed model selection, heading,
+mapping, all five wheel rigs, resident fleet/selection races/disposal, heading,
 source preservation, cabin fitting/optics, framing and the post-entry audio gate.
 `test:garage` loads all models/textures in a real WebGL browser, checks one actual
-context, rotating centred wheels, three Aventador cabin views, delayed/reduced-motion
-entry silence, request cancellation, failure/retry and bounded GPU resources.
+context, four upgraded cabins, persistent forward/reverse journeys, camera-flight
+frame/program samples, reduced motion, no refetch, failure/retry and stable GPU resources.
 `test:glass` records real forward/reverse wheel input and verifies unchanged
 exterior opacity/material at rest, all three Garage views and after cabin re-entry.
 Its latest desktop/touch review passed with **12 captures**, no captured errors,
@@ -107,11 +115,12 @@ and one unchanged exterior-glass material/opacity throughout both scroll traces:
 `test:refinement` retains the six-project-card and stable-clear-glass review.
 Chromium testing is emulation, not physical-phone FPS measurement.
 
-Current validation: **55/55 unit tests**, **37/37 production browser checks**,
-**52 Garage captures** and **20 preserved-Jesko fixture captures** pass. No
-unexpected console/page errors were captured. Garage production results are in
+Current unit validation: **60/60 passed**. Production-browser results, capture
+counts and measured resource/transition samples are recorded in
 `evidence/garage-collection/current/review.json`; the portfolio regression report
-is `evidence/garage-collection/portfolio-verification.json`. Original ZIP entries,
+is `evidence/garage-collection/portfolio-verification.json`. Isolated route-flight
+profiling and remaining long-frame limits are in
+`evidence/garage-collection/route-performance.json`. Original ZIP entries,
 Blender inputs, preparation sources and runtime hashes can be rechecked with
 `node scripts/verify-garage-sources.mjs`; see `evidence/garage-collection/source-integrity.json`.
 The prior **42/42** fixture correction and **37/37** browser checks remain historical.
@@ -142,9 +151,11 @@ in `evidence/koenigsegg-main/`; the superseded 3D-entry evidence is in `evidence
 | `src/luxury-cabin.js`, `cabin-fit.js`, `cabin-surfaces.js` | Additive upholstery, source fitting, local surface maps and displays |
 | `src/cabin-dashboard.js`, `fitted-headlights.js` | Integrated dashboard/controls, conformal instruments and source-measured projector emitters |
 | `src/vehicle-catalog.js`, `garage.js`, `styles/garage.css` | Five-car selection, progress/retry and shared-scene view controls |
-| `src/garage-models.js`, `garage-vehicle.js` | Lazy loading, normalization, cancellation, last-selection-wins and disposal |
+| `src/garage-models.js`, `garage-vehicle.js` | Resident fleet, background preparation, normalization, last-selection-wins and disposal |
 | `src/garage-wheel-rig.js`, `garage-camera.js` | Source-measured wheel copies and viewport/card-aware full-car framing |
 | `src/aventador-cabin.js` | Additive black/crimson cabin and reversible optical-glass clones |
+| `src/garage-cabin.js`, `garage-cabin-source.js` | Three fitted sport cabins and reversible source-interior replacement |
+| `src/route-camera.js` | Route spacing and eased game-style camera flights |
 | `src/audio.js` | Post-entry playback authorization, autoplay retry and user-intent preservation |
 | `src/scene-timeline.js` | Semantic progress mapping; anchors cached between layout changes |
 | `src/koenigsegg.js` | Previous procedural Jesko; retained but not loaded by the main site |

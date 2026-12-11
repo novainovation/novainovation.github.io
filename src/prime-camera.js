@@ -1,10 +1,10 @@
 import { z as Vector3 } from './vendor/three.js';
 import { sampleAction, smooth01 } from './cinematic-math.js';
-import { CABIN_EYE, CABIN_TARGET } from './luxury-cabin.js';
+import { CABIN_EYE, CABIN_TARGET, CABIN_VIEWS } from './luxury-cabin.js';
 
 // Source-fitted cabin -> side window -> the preserved exterior tour and rear chase.
 export const cameraKeyframes = [
-  { p: 0,     pos: CABIN_EYE,             target: CABIN_TARGET,      fov: 74 },
+  { p: 0,     pos: CABIN_EYE,             target: CABIN_TARGET,      fov: CABIN_VIEWS.driver.fov },
   { p: 0.06,  pos: [.405,.97,-.005],      target: [.385,.948,3.1],    fov: 72 },
   { p: 0.08,  pos: [.51,.985,.06],        target: [.405,.948,2.5],    fov: 68 },
   { p: 0.11,  pos: [1.25,1.24,.40],      target: [0,.66,1.0],       fov: 62 },

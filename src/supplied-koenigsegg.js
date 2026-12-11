@@ -139,6 +139,7 @@ export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
       updateSteering(angle = 0) {
         const steering = Math.max(-1, Math.min(1, angle)) * .10;
         for (const wheel of wheels) if (wheel.front) wheel.pivot.rotation.y = steering;
+        cabin?.updateSteering(steering);
       },
       updateTransform(progress) {
         const action = sampleAction(progress);

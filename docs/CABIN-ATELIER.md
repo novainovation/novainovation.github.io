@@ -61,20 +61,23 @@ departure sequence. Reverse scrolling restores the same decorated assembly.
 
 The regular personal content, navigation, HUD, music, mobile landscape gate and
 ASCII Scythe Slash remain. Garage replaces the active desk viewer and shares the
-renderer with all five supplied cars. Jesko stays the opening/sprint vehicle;
-extra models load only on selection. See `GARAGE-COLLECTION.md`.
+renderer with all five supplied cars. Jesko is the initial vehicle; the four extras
+prepare after entry and the selected car follows the whole scrolling journey.
+See `GARAGE-COLLECTION.md`.
 
 ## Additional Aventador cabin
 
 The separate `src/aventador-cabin.js` fills the supplied Aventador exterior with
 a locally authored black/crimson sport cabin: two bucket seats, steering/controls,
 instruments, centre stack, four vents, doors, pedals and closed floor/firewall/
-bulkhead/roof lining. It adds **126 parts / 20 meshes / 34,516 triangles**, with
+bulkhead/roof lining. It now adds quilt seams and door speakers to that build, with
 Driver / Lounge / Seats cameras and reversible optical-glass clones. Its Driver
 eye clears the instrument digits; the Seats eye is behind the rear-view mirror.
 This is artistic local modelling, not a factory-CAD reconstruction. The original
 Aventador ZIP/Blender/source buffers remain untouched. This cabin does not replace
-or alter the fitted Jesko cabin; details/evidence are in `GARAGE-COLLECTION.md`.
+or alter the fitted Jesko cabin. Ferrari, Apollo and BMW also have fitted artistic
+cabins in `src/garage-cabin.js`; all support Driver / Lounge / Seats and the same
+scrolling journey. Details/evidence are in `GARAGE-COLLECTION.md`.
 
 ## Isolated fitting workbench
 

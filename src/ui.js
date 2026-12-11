@@ -1,5 +1,4 @@
 /** Nova's portfolio UI; supplied identity is centralized in profile.js. */
-import { garageVehicles } from './vehicle-catalog.js';
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const escapeUrl = (value, fallback = '#') => {
   const url = String(value ?? '').trim();
@@ -60,22 +59,16 @@ function renderSections(root, profile) {
       </div>
     </div></div>
   </section>
-  <section class="sector sector-gaming sector-garage" id="sector-02" data-nav-index="1" aria-labelledby="garage-title">
-    <div class="shell"><div class="panel-left gaming-wrap nova-garage-wrap">
-      <div class="section-eyebrow mono reveal-up"><span>03 · THE GARAGE</span></div>
-      <div class="stealth-card nova-garage reveal-up" data-garage data-spotlight>
-       <div class="garage-heading"><span class="garage-monogram mono" aria-hidden="true">N</span><span class="mono">NOVA / PRIVATE COLLECTION</span><span class="garage-live mono">${String(garageVehicles.length).padStart(2,'0')} / MODELS</span></div>
-        <h2 id="garage-title">The midnight collection.</h2>
-         <p class="nova-body-copy">Jesko, LaFerrari, Aventador, Project Evo & M4. Chọn từng chiếc để khám phá trong Garage.</p>
-        <label class="garage-label mono" for="garage-model">CHỌN MODEL</label>
-         <select id="garage-model" class="garage-select" data-garage-model>${garageVehicles.filter(vehicle=>vehicle.available).map((vehicle,index)=>`<option value="${escapeHtml(vehicle.id)}">${String(index+1).padStart(2,'0')} — ${escapeHtml(vehicle.name)}</option>`).join('')}</select>
-         <div class="garage-views mono" role="group" aria-label="Góc xem xe trong garage"><button type="button" data-garage-view="quarter" aria-pressed="true">3/4 Front</button><button type="button" data-garage-view="side" aria-pressed="false">Side</button><button type="button" data-garage-view="rear" aria-pressed="false">Rear</button></div>
-         <div class="garage-views garage-cabin-views mono" role="group" aria-label="Nội thất Aventador được dựng thêm" data-garage-cabin hidden><button type="button" data-garage-view="driver" aria-pressed="false">Cabin / Driver</button><button type="button" data-garage-view="passenger" aria-pressed="false">Lounge</button><button type="button" data-garage-view="seats" aria-pressed="false">Seats</button></div>
-         <div class="garage-specs mono"><span><strong>05</strong> MODELS AVAILABLE</span><span><strong>ON DEMAND</strong> LAZY LOAD</span></div>
-         <div class="garage-pending"><strong data-garage-name>Koenigsegg Jesko</strong><span data-garage-detail>Jesko · model của Nova · cabin đen/đỏ</span><p data-garage-status role="status" aria-live="polite">Sẵn sàng.</p><div class="garage-progress" data-garage-progress hidden aria-hidden="true"><i></i></div><button type="button" class="garage-retry mono" data-garage-retry hidden>THỬ LẠI ↗</button></div>
-        <p class="garage-footnote mono">ONE SHARED SCENE · NO EXTRA 3D CANVAS</p>
-      </div>
-    </div></div>
+  <section class="sector sector-gaming sector-now" id="sector-02" data-nav-index="1" aria-labelledby="now-heading">
+    <div class="shell"><article class="now-card">
+      <h2 id="now-heading">Nova đang làm gì</h2>
+      <p>Mình đang học Three.js qua chính chiếc Jesko này. Phần mình đang chăm chút là cảm giác ngồi sau vô-lăng khi phố lên đèn.</p>
+      <a class="now-discord" href="${discord}" target="_blank" rel="noopener noreferrer" aria-label="Mở hồ sơ Discord của ${name}">
+        <img src="${avatar}" alt="" width="36" height="36">
+        <span class="now-account"><strong>${name}</strong><span>Hồ sơ Discord</span></span>
+        <span class="now-open" aria-hidden="true">${socialIcons.arrow}</span>
+      </a>
+    </article></div>
   </section>
   <section class="sector sector-skills" id="sector-skills" data-nav-index="2" aria-labelledby="nova-learning-title">
     <div class="shell"><div class="panel-right stack-wrap nova-learning-wrap">
@@ -95,13 +88,13 @@ function renderSections(root, profile) {
       <div class="nova-project-list">${projects}</div>
     </div></div>
   </section>
-  <section class="sector sector-cinema" id="sector-transform" data-nav-index="2" aria-label="Koenigsegg sẵn sàng bứt tốc trên cao tốc đêm">
-    <div class="cinema-caption"><span class="mono cinema-kicker">06 / KOENIGSEGG JESKO · NIGHT DRIVE</span><h2>Built to<br>keep moving.</h2><p>Thân xe tối màu, ánh đèn lướt qua từng đường nét.<br>Jesko tiếp tục hành trình, sẵn sàng bứt tốc.</p><div class="cinema-meter"><i id="transform-meter"></i></div><span class="mono" id="transform-readout">SPRINT READY · 000%</span></div>
+  <section class="sector sector-cinema" id="sector-transform" data-nav-index="2" aria-label="Koenigsegg Jesko sẵn sàng bứt tốc trên cao tốc đêm">
+    <div class="cinema-caption"><span class="mono cinema-kicker">06 / KOENIGSEGG JESKO · NIGHT DRIVE</span><h2>Built to<br>keep moving.</h2><p>Ánh đèn lướt qua từng đường nét.<br>Koenigsegg Jesko tiếp tục hành trình, sẵn sàng bứt tốc.</p><div class="cinema-meter"><i id="transform-meter"></i></div><span class="mono" id="transform-readout">SPRINT READY · 000%</span></div>
   </section>
-  <section class="sector sector-cinema sector-walk sector-run" id="sector-walk" data-nav-index="2" aria-label="VMAX SPRINT — Koenigsegg bứt tốc trên cao tốc đêm">
+  <section class="sector sector-cinema sector-walk sector-run" id="sector-walk" data-nav-index="2" aria-label="VMAX SPRINT — xe đang chọn bứt tốc trên cao tốc đêm">
     <div class="cinema-caption cinema-caption-right"><span class="mono cinema-kicker">07 / RUN TOWARD WHAT'S NEXT</span><h2>A little faster.<br>A little further.</h2><p>Từng vòng bánh lăn qua những vệt sáng trên đường.<br>Góc nhìn xoay từ phía trước ra phía sau, hành trình vẫn tiếp tục.</p><span class="mono">SCROLL-DRIVEN TRACK MODE ↕</span></div>
   </section>
-  <section class="sector sector-cinema sector-depart" id="sector-depart" data-nav-index="2" aria-label="Góc nhìn phía sau — Koenigsegg lao vào màn đêm">
+  <section class="sector sector-cinema sector-depart" id="sector-depart" data-nav-index="2" aria-label="Góc nhìn phía sau — xe đang chọn lao vào màn đêm">
     <div class="cinema-caption"><span class="mono cinema-kicker">08 / THE ROAD AHEAD</span><h2>No looking<br>back.</h2><p>Góc nhìn phía sau. Con đường phía trước.<br>Một bóng hình xa dần, một hành trình chưa khép lại.</p><span class="mono">REAR VIEW / INTO THE DISTANCE</span></div>
   </section>
   <section class="sector sector-goals" id="sector-goals" data-nav-index="2" aria-labelledby="nova-goals-title">

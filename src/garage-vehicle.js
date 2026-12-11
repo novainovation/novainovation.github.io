@@ -1,9 +1,10 @@
-/** Source-preserving Garage adapter with reviewed wheel rigs and an additive
- * Aventador cabin. Source buffers/transforms stay intact under a normalized wrapper.
- * The Jesko remains the cinematic vehicle outside the Garage chapter. */
+/** Source-preserving cinematic adapter: fitted cabin and four measured wheel
+ * axles for each supplied extra. Original buffers remain under a wrapper. */
 import {Sv as GLTFLoader, ai as Box3, z as Vector3, zt as Group} from './vendor/three.js';
 import {createGarageWheelRig} from './garage-wheel-rig.js';
 import {createAventadorCabin} from './aventador-cabin.js';
+import {createGarageCabin} from './garage-cabin.js';
+import {sampleAction} from './cinematic-math.js';
 
 const isGround = name => /^(GroundShadow|Ground|Shadow_Plane)$/i.test(name);
 
@@ -16,7 +17,7 @@ export function visibleVehicleBounds(root) {
   return bounds;
 }
 
-export async function loadGarageVehicle(descriptor,{signal,onProgress=()=>{}}={}) {
+export async function loadGarageVehicle(descriptor,{signal,onProgress=()=>{},beforeWork=async()=>{}}={}) {
   const response=await fetch(descriptor.asset,{signal});
   if(!response.ok)throw new Error(`HTTP ${response.status}`);
   const total=Number(response.headers.get('content-length'))||0;
@@ -29,7 +30,14 @@ export async function loadGarageVehicle(descriptor,{signal,onProgress=()=>{}}={}
     buffer=bytes.buffer;
   }else buffer=await response.arrayBuffer();
   signal?.throwIfAborted();onProgress(1);
+  await beforeWork();signal?.throwIfAborted();
+  // Yield before main-thread GLB parsing; prepared selections skip this path.
+  if(typeof window!=='undefined')await new Promise(resolve=>{
+    if('requestIdleCallback'in window)requestIdleCallback(resolve,{timeout:1500});else requestAnimationFrame(resolve);
+  });
+  signal?.throwIfAborted();
   const gltf=await new GLTFLoader().parseAsync(buffer,descriptor.asset.slice(0,descriptor.asset.lastIndexOf('/')+1));
+  await beforeWork();
   const vehicle=prepareGarageVehicle(gltf,descriptor);
   if(signal?.aborted){vehicle.dispose();signal.throwIfAborted();}
   return vehicle;
@@ -66,8 +74,15 @@ export function prepareGarageVehicle(gltf,descriptor) {
     let meshCount=0,triangles=0;
     group.traverseVisible(object=>{if(object.isMesh){meshCount++;triangles+=(object.geometry.index?.count??object.geometry.attributes.position.count)/3;}});
     wheelRig=createGarageWheelRig(group,descriptor.id);
-    if(descriptor.id==='lamborghini-aventador'){cabin=createAventadorCabin({source:group});group.add(cabin.group);}
-    return {group,dispose,wheelRig,cabin,stats:{id:descriptor.id,name:descriptor.name,asset:descriptor.asset,assemblyUUID:group.uuid,imported:true,
+    cabin=descriptor.id==='lamborghini-aventador'?createAventadorCabin({source:group}):createGarageCabin({source:group,id:descriptor.id});group.add(cabin.group);
+    const state={transform:0,aero:0,driveBlend:0,run:0,phase:0,leftHip:0,rightHip:0,supportHeight:0,flight:0};
+    let inside=false;
+    const getGlassState=()=>({mode:inside?'cabin':'clear-exterior',opacity:inside?.022:descriptor.id==='lamborghini-aventador'?.28:.27,transmission:0});
+    return {group,dispose,wheelRig,cabin,state,wheels:wheelRig.wheels,
+      setCabinMode(value){inside=value;cabin.setMode(value);},getOpticsMode(){return inside?'cabin':'clear-exterior';},getGlassState,getCabinGlassOpacity(){return getGlassState().opacity;},
+      updateSteering(value){cabin.updateSteering(value);},updateCabin(){},getRigState(){return wheelRig.getState();},
+      updateTransform(progress){const action=sampleAction(progress);state.driveBlend=action.transform;state.run=action.run;state.phase=action.phase;},
+      stats:{id:descriptor.id,name:descriptor.name,asset:descriptor.asset,assemblyUUID:group.uuid,imported:true,
       meshCount,triangles,materialCount:materials.size,textureCount:textures.size,staticDisplay:false,wheelCount:wheelRig.wheels.length,
       wheelRig:wheelRig.stats,cabin:cabin?.stats||null,hiddenGroundObjects:hidden,
       bounds:{min:bounds.min.toArray(),max:bounds.max.toArray(),size:size.toArray()}}};

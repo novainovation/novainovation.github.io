@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {Sv as GLTFLoader, ai as Box3, z as Vector3} from '../src/vendor/three.js';
 import {prepareSuppliedKoenigsegg, SUPPLIED_VEHICLE_ID} from '../src/supplied-koenigsegg.js';
 import {validateVehicleGlb} from './vehicle-glb-validation.mjs';
-import {Raycaster} from 'three';
+import {PerspectiveCamera,Raycaster,Vector2} from 'three';
 import {CABIN_EYE,CABIN_TARGET} from '../src/luxury-cabin.js';
 import {samplePrimeCamera} from '../src/prime-camera.js';
 import {inspectInteriorComponents} from '../src/cabin-fit.js';
@@ -116,12 +116,17 @@ test('Luxury trim adds to the original seats and keeps source geometry/materials
     const clean=items=>items.map(({material,...rest})=>{const {uuid,...values}=material;return{...rest,material:values};});
     assert.deepEqual(clean(after),clean(before));
     assert.equal(vehicle.cabin.stats.seatCount,2);assert.ok(vehicle.cabin.stats.authoredParts>100);
-    assert.ok(vehicle.cabin.stats.meshCount<22&&vehicle.cabin.stats.triangles<50000);
+    assert.ok(vehicle.cabin.stats.meshCount<=28&&vehicle.cabin.stats.triangles<50000);
     const trimMaterials=new Map(vehicle.cabin.group.getObjectsByProperty('isMesh',true).map(mesh=>[mesh.material.name,mesh.material]));
-    assert.equal(trimMaterials.get('Luxury_Crimson_nappa').color.getHexString(),'721321');
-    assert.equal(trimMaterials.get('Luxury_Obsidian_nappa').color.getHexString(),'111317');
-    assert.equal(trimMaterials.get('Luxury_Crimson_tailoring').color.getHexString(),'b9283a');
-    assert.equal(trimMaterials.get('Luxury_Red_ambient_channel').emissive.getHexString(),'f0253d');
+    assert.equal(trimMaterials.get('Luxury_Chalk_nappa').color.getHexString(),'dadbd8');
+    for(const [part,color] of [['Original_seat_nappa_upholstery','28282a'],['Perforated_seat_back_center','dadbd8'],['Perforated_source_fitted_seat_cushion','dadbd8']]){
+      const surfaces=vehicle.cabin.group.getObjectsByProperty('isMesh',true).flatMap(mesh=>
+        (mesh.userData.partRanges||[]).filter(range=>range.name===part).map(()=>mesh.material.color.getHexString()));
+      assert.deepEqual(surfaces,[color,color],part);
+    }
+    assert.equal(trimMaterials.get('Luxury_Obsidian_nappa').color.getHexString(),'28282a');
+    assert.equal(trimMaterials.get('Luxury_Pearl_tailoring').color.getHexString(),'979b9c');
+    assert.equal(trimMaterials.get('Luxury_Neutral_ambient_channel').emissive.getHexString(),'d2d5d4');
     assert.ok([...trimMaterials.keys()].every(name=>!/cognac|champagne|ivory/i.test(name)));
   }finally{baseline.dispose();vehicle.dispose();}
 });
@@ -145,6 +150,15 @@ test('Opaque additive lining blocks direct wheel sightlines without hiding any w
       const target=new Vector3(...wheel.pivot.position.toArray());ray.set(eye,target.clone().sub(eye).normalize());
       const hits=ray.intersectObject(vehicle.cabin.enclosure,true);assert.ok(hits.length&&hits[0].distance<eye.distanceTo(target));
       assert.equal(wheel.mesh.visible,true);
+    }
+    const camera=new PerspectiveCamera(74,1440/900,.05,360);
+    camera.position.copy(eye);camera.lookAt(new Vector3(...CABIN_TARGET));camera.updateMatrixWorld(true);
+    // The original center ray missed the gaps along the roof and door.
+    for(const [x,y,part] of [[620,284,'Continuous_molded_headliner'],[260,581,'Closed_door_upper_shoulder'],[480,676,'Closed_sill_and_wheelhouse']]){
+      ray.setFromCamera(new Vector2(x/720-1,1-y/450),camera);
+      const first=ray.intersectObject(vehicle.group,true)[0];
+      assert.ok(first?.object.userData.enclosure,part);
+      assert.ok(first.object.userData.parts.includes(part),part);
     }
     assert.equal(vehicle.group.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Luxury_clear_exterior_glass').visible,true);
     const sourceBounds=vehicle.stats.bounds,actual=new Box3().setFromObject(vehicle.cabin.group,true);
@@ -195,39 +209,57 @@ test('New upholstery detail is bounded and its micro-detail can be culled withou
   const vehicle=prepareSuppliedKoenigsegg(await parse());
   try{
     const c=vehicle.cabin;assert.match(c.stats.surfaceDetail,/perforation/);assert.equal(c.stats.logoSource,'/assets/brands/koenigsegg-shield.png');
-    assert.ok(c.stats.meshCount<=22&&c.stats.triangles<50000);
-    c.setMode(false);c.setDetail(false);
+    assert.ok(c.stats.meshCount<=28&&c.stats.triangles<50000);
+    c.setMode(false);c.setDetail(true);
+    assert.equal(c.enclosure.visible,false);
+    c.setDetail(false);
     assert.equal(c.group.getObjectByName('Cabin_distance_upholstery').visible,true);assert.equal(c.group.getObjectByName('Source_fitted_luxury_trim').visible,false);
     c.setMode(true);c.setDetail(false);assert.equal(c.group.getObjectByName('Source_fitted_luxury_trim').visible,true);
+    assert.equal(c.enclosure.visible,true);
   }finally{vehicle.dispose();}
 });
 
-test('Steering and headrest shields follow the actual badge surfaces within 0.3 mm, not floating planes',async()=>{
+test('Steering badge follows the source surface and rotates with the wheel only',async()=>{
   const vehicle=prepareSuppliedKoenigsegg(await parse());
+  const original=prepareSuppliedKoenigsegg(await parse(),{decorate:false});
   try{
-    const metallic=vehicle.group.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Carbon.001'&&!['FL','FR','RL','RR'].includes(m.name));
-    const scan=inspectInteriorComponents(metallic),p=scan.geometry.attributes.position;
-    const marks=vehicle.cabin.group.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Luxury_Koenigsegg_official_shield');
-    const ranges=marks.userData.partRanges;assert.equal(ranges.length,3);assert.equal(marks.material.depthWrite,true);
-    for(const range of ranges){
+    const metallic=original.group.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Carbon.001'&&!['FL','FR','RL','RR'].includes(m.name));
+    const scan=inspectInteriorComponents(metallic), p=scan.geometry.attributes.position;
+    const badges=vehicle.cabin.group.getObjectsByProperty('isMesh',true).filter(m=>m.material.name==='Luxury_Koenigsegg_official_shield');
+    vehicle.group.updateMatrixWorld(true);
+    assert.equal(badges.reduce((total,mesh)=>total+mesh.userData.partRanges.length,0),3);
+    for(const marks of badges)for(const range of marks.userData.partRanges){
+      assert.equal(marks.material.depthWrite,true);
       const steering=range.name.startsWith('Steering'),front=steering?-1:1;
+      const overlay=marks.geometry.attributes.position;
+      const start=new Vector3().fromBufferAttribute(overlay,range.start).applyMatrix4(marks.matrixWorld);
       const part=scan.parts.find(part=>steering?part.min[2]>.40&&part.max[2]<.43:
-        part.min[2]>-.25&&part.max[2]<-.23&&Math.sign(part.min[0])===Math.sign(marks.geometry.attributes.position.getX(range.start)));
-      assert.ok(part);const vertices=[...new Set(part.indices)].map(id=>new Vector3(p.getX(id),p.getY(id),p.getZ(id)));
-      const overlay=marks.geometry.attributes.position,zs=[];
+        part.min[2]>-.25&&part.max[2]<-.23&&Math.sign(part.min[0])===Math.sign(start.x));
+      assert.ok(part);
+      const vertices=[...new Set(part.indices)].map(id=>new Vector3().fromBufferAttribute(p,id));
+      const depths=[];
       for(let i=range.start;i<range.start+range.count;i++){
-        const point=new Vector3(overlay.getX(i),overlay.getY(i),overlay.getZ(i));
+        const point=new Vector3().fromBufferAttribute(overlay,i).applyMatrix4(marks.matrixWorld);
         const distance=Math.min(...vertices.map(v=>v.distanceTo(point)));
-        assert.ok(distance>.00026&&distance<.00030,`${range.name} not seated: ${distance}`);zs.push(point.z);
+        assert.ok(distance>.00026&&distance<.00030,range.name+' has moved away from the fitted surface');
+        depths.push(point.z);
       }
-      assert.ok(Math.max(...zs)-Math.min(...zs)>.002,`${range.name} must follow curvature`);
+      assert.ok(Math.max(...depths)-Math.min(...depths)>.002);
       assert.equal(vehicle.cabin.stats.badgeFits.filter(f=>f.front===front&&f.surfaceFitted).length,steering?1:2);
     }
-    const before=marks.geometry.attributes.position.array.slice();
-    vehicle.group.position.set(2,.5,-3);vehicle.group.rotation.y=.6;vehicle.group.updateMatrixWorld(true);
-    assert.deepEqual(marks.geometry.attributes.position.array,before);assert.ok(vehicle.group.getObjectsByProperty('isMesh',true).includes(marks));
+    const moving=badges.find(mesh=>mesh.userData.parts.includes('Steering_surface_bound_official_shield'));
+    const fixed=badges.find(mesh=>mesh!==moving);
+    const centered=moving.matrixWorld.clone(),seat=fixed.matrixWorld.clone();
+    vehicle.updateSteering(.8);
+    vehicle.group.updateMatrixWorld(true);
+    assert.ok(vehicle.cabin.steeringRotation>.4);
+    assert.ok(!moving.matrixWorld.equals(centered),'badge turns with the wheel');
+    assert.ok(fixed.matrixWorld.equals(seat),'seat badges stay fixed');
+    vehicle.updateSteering(0);
+    vehicle.group.updateMatrixWorld(true);
+    assert.ok(moving.matrixWorld.equals(centered),'releasing input centres the wheel');
     scan.geometry.dispose();
-  }finally{vehicle.dispose();}
+  }finally{vehicle.dispose();original.dispose();}
 });
 
 test('Headlight emission and anchors originate on the two real source projector lenses',async()=>{
