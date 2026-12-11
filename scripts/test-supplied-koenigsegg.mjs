@@ -205,16 +205,25 @@ test('Jesko exterior glass stays clear across scroll, idle and cabin exit withou
   finally{undecorated.dispose();}
 });
 
-test('New upholstery detail is bounded and its micro-detail can be culled without losing the seats',async()=>{
+test('Seats, dashboard and footwells retain their surfaces when exterior detail is reduced',async()=>{
   const vehicle=prepareSuppliedKoenigsegg(await parse());
   try{
     const c=vehicle.cabin;assert.match(c.stats.surfaceDetail,/perforation/);assert.equal(c.stats.logoSource,'/assets/brands/koenigsegg-shield.png');
     assert.ok(c.stats.meshCount<=28&&c.stats.triangles<50000);
     c.setMode(false);c.setDetail(true);
     assert.equal(c.enclosure.visible,false);
+    const trim=c.group.getObjectByName('Source_fitted_luxury_trim');
+    const display=c.group.getObjectByName('Integrated_center_display');
+    assert.equal(display.visible,true);
     c.setDetail(false);
-    assert.equal(c.group.getObjectByName('Cabin_distance_upholstery').visible,true);assert.equal(c.group.getObjectByName('Source_fitted_luxury_trim').visible,false);
-    c.setMode(true);c.setDetail(false);assert.equal(c.group.getObjectByName('Source_fitted_luxury_trim').visible,true);
+    assert.equal(c.group.getObjectByName('Cabin_distance_upholstery').visible,true);
+    assert.equal(trim.visible,true);assert.equal(display.visible,false);
+    const surfaces=trim.children.flatMap(mesh=>mesh.userData.parts||[]);
+    for(const name of ['Fitted_upper_padded_dashboard','Fitted_driver_cluster_housing','Windshield_cowl_suede','Fitted_footwell_carpet_pan',
+      'Fitted_footwell_mat_top','Flush_console_tunnel_gasket'])assert.ok(surfaces.includes(name),name);
+    for(const name of ['Floor_mat_piping','Console_double_sewn_edge','Console_indirect_light'])assert.ok(!surfaces.includes(name),name);
+    c.setMode(true);c.setDetail(false);
+    assert.equal(display.visible,true);
     assert.equal(c.enclosure.visible,true);
   }finally{vehicle.dispose();}
 });

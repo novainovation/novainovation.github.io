@@ -17,8 +17,8 @@ export function createCabinDashboard({scan,add,line,texture,materials,mats}){
     const s=sampleCabinFront(scan.geometry,shell,x,y);
     return s&&[s.point[0],s.point[1],s.point[2]-.0008];
   };
-  function dashboardBand(name,y0,y1,material,x0=-.718,x1=.718){
-    const g=clipInteriorSurface(scan.geometry,shell,{min:[x0,y0,.42],max:[x1,y1,1.1],offset:.0012});
+  function dashboardBand(name,y0,y1,material,x0=-.718,x1=.718,source= shell,z0=.42,z1=1.1){
+    const g=clipInteriorSurface(scan.geometry,source,{min:[x0,y0,z0],max:[x1,y1,z1],offset:.0012});
     finishUpholstery(g,{tile:.04});
     // Unwrap the fascia continuously around its nose. Dominant-axis UVs
     // otherwise change grain direction halfway across the gently curved pad.
@@ -36,6 +36,9 @@ export function createCabinDashboard({scan,add,line,texture,materials,mats}){
   dashboardBand('Carbon_vent_saddle',.812,.915,carbon,-.248,.248);
   dashboardBand('Passenger_suede_top',.812,.915,alcantara,-.718,-.248);
   dashboardBand('Driver_suede_top',.812,.915,alcantara,.248,.718);
+  // The visible rear edge of the cowl belongs to the same source part but
+  // sits past the old fascia crop. Wrap it in the same finish under the glass.
+  dashboardBand('Windshield_cowl_suede',.733,.91,alcantara,-.66,.66,sourceShell,1.1,1.353);
   dashboardBand('Fitted_carbon_dashboard_sweep',.687,.737,carbon);
   dashboardBand('Fitted_graphite_lower_dashboard',.642,.686,black);
   for(const side of [-1,1]){
@@ -181,7 +184,13 @@ export function createCabinDashboard({scan,add,line,texture,materials,mats}){
   }
   add('Sculpted_console_tunnel',geometry(bridge,bridgeIndices),carbon);
   for(const side of [-1,1]){
-    line('Console_tunnel_edge_seam',profiles.map(([z,y,w])=>[side*(w-.013),y+.0006,z]),.00085,dark);
+    const points=[],indices=[];
+    for(const [i,[z,y,w]] of profiles.entries()){
+      const x=side*(w-.018);
+      points.push(x-.0008,y+.00045,z,x+.0008,y+.00045,z);
+      if(i){const a=i*2;indices.push(a,a+1,a-2,a-2,a+1,a-1);}
+    }
+    add('Flush_console_tunnel_gasket',geometry(points,indices),dark);
   }
 
   const infotainment=texture(640,768,c=>{

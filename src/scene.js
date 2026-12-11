@@ -1523,7 +1523,7 @@ function createVehicleStage({
     });
     // Exterior windows retain the same clear clone while scrolling and at rest.
     // Only the cabin view uses its separate, nearly invisible optical material.
-    truck?.cabin?.setDetail?.(Math.hypot(S.position.x-routeX,S.position.y,S.position.z)<3);
+    truck?.cabin?.setDetail?.(S.position.distanceToSquared(Y.position)<144);
      i0.intensity=garageInterior?.20:garageShowing&&Z>.12?.00001:Z<.12 ? .12 : 1.35;
      if(garageInterior){r0.position.set(0,.91,.11);r0.intensity=.18;}
      else{r0.position.set(2,1.7,2);r0.intensity=1.25;}

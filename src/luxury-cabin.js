@@ -7,7 +7,7 @@ import {inspectInteriorComponents,extractInteriorSurface,fitComponentGraphic,sam
 import {finishUpholstery} from './cabin-surfaces.js';
 import {createCabinDashboard} from './cabin-dashboard.js';
 import {fitSeatPanels,fitSeatHardware} from './jesko-seat-panels.js';
-import {fitJeskoEnclosure} from './jesko-cabin-enclosure.js';
+import {fitJeskoEnclosure,fitJeskoFootwell} from './jesko-cabin-enclosure.js';
 import {applyCabinOcclusion} from './cabin-occlusion.js';
 import {fitJeskoSwitchgear,fitConsoleTray,doorRail} from './jesko-switchgear.js';
 
@@ -266,34 +266,27 @@ export function createLuxuryCabin({source}) {
     add('Padded_door_armrest',finishUpholstery(doorRail(side,[[-.16,.677,.555,.008,.008],[-.10,.656,.565,.028,.022],[.06,.652,.566,.034,.022],[.21,.655,.573,.031,.019],[.34,.666,.596,.022,.016],[.395,.685,.619,.007,.007]]),{smooth:false,tile:.065}),leather);
     line('Door_gunmetal_inlay',[[side*.664,.686,-.20],[side*.675,.686,.13],[side*.685,.710,.49]],.003,satin);
     line('Door_indirect_light',[[side*.661,.677,-.20],[side*.672,.677,.13],[side*.681,.701,.49]],.0014,ambient);
-    line('Door_sewn_edge',[[side*.666,.647,-.19],[side*.666,.647,.10],[side*.679,.669,.40]],.0009,stitch);
     line('Door_satin_grab',[[side*.650,.61,-.08],[side*.625,.61,-.01],[side*.625,.61,.14],[side*.650,.61,.18]],.005,satin);
     for(let i=0;i<3;i++)box('Door_window_switch',[.020,.006,.023],dark,[side*.638,.593,.10+i*.029],.002);
     cylinder('Speaker_satin_grille',.052,.007,satin,[side*.680,.413,.47],'x');
     cylinder('Speaker_dark_insert',.047,.009,dark,[side*.674,.413,.47],'x');
     for(let row=-3;row<=3;row++)for(let col=-3;col<=3;col++)if(row*row+col*col<=5)cylinder('Speaker_perforation',.0013,.001,satin,[side*.667,.413+row*.012,.47+col*.012],'x',trim,6);
-    box('Bound_footwell_mat',[.45,.009,.33],alcantara,[side*.39,.291,.47],.008);
-    line('Floor_mat_piping',[[side*.39-.19,.298,.33],[side*.39+.19,.298,.33],[side*.39+.19,.298,.61],[side*.39-.19,.298,.61],[side*.39-.19,.298,.33]],.0012,stitch);
-    line('Door_armrest_precision_seam',[[side*.626,.588,-.075],[side*.626,.588,.10],[side*.626,.588,.29]],.0005,stitch);
+    fitJeskoFootwell({side,add,alcantara,dark,carpet:black});
     line('Door_release_reveal',[[side*.659,.625,-.10],[side*.654,.632,.03],[side*.660,.646,.24]],.0022,dark);
     cylinder('Door_lock_machined_ring',.009,.004,satin,[side*.645,.64,-.19],'x',trim,16);
-    line('Door_double_seam',[[side*.663,.642,-.19],[side*.663,.642,.10],[side*.676,.664,.40]],.00055,stitch);
   }
   alcantara.side=DoubleSide;
   fitJeskoEnclosure({add,line,alcantara,dark,enclosure});
   fitConsoleTray({add,box,cylinder,carbon,dark,satin,leather});
-  for(const side of [-1,1])line('Console_double_sewn_edge',[[side*.083,.545,-.115],[side*.083,.547,.17]],.00065,stitch);
   cylinder('Drive_mode_knurled_dial',.022,.013,satin,[0,.555,.094],'y',trim,36);
   cylinder('Drive_mode_matte_center',.016,.014,dark,[0,.557,.094],'y',trim,28);
   for(let i=0;i<16;i++){const a=i/16*Math.PI*2;line('Drive_dial_knurl',[[Math.cos(a)*.022,.55,.094+Math.sin(a)*.022],[Math.cos(a)*.022,.561,.094+Math.sin(a)*.022]],.00045,dark);}
-  line('Console_gunmetal_spine',[[-.10,.527,-.13],[-.10,.532,.13],[-.10,.555,.30]],.0024,satin);
-  line('Console_indirect_light',[[.101,.529,-.13],[.101,.534,.13],[.101,.557,.30]],.0013,ambient);
   const dashboard=createCabinDashboard({scan,add,line,texture,materials,mats:{black,alcantara,carbon,satin,dark,stitch}});
   fitJeskoSwitchgear({add,addWheel,texture,materials,black,carbon,satin,dark});
   trim.add(dashboard.screen);
 
-  // Keep the seat/dash coverings at distance; small controls and screens only
-  // need drawing when a camera is close enough to resolve them.
+  // The textured cabin stays intact through the glass at every exterior angle.
+  // Only the small emissive display can be skipped when it is illegible.
   const upholstery=new Group();upholstery.name='Cabin_distance_upholstery';
   trim.children.filter(o=>/^(Original_|Perforated_)/.test(o.name)).forEach(o=>{trim.remove(o);upholstery.add(o);});
   batchStatic(upholstery,geometries);
@@ -331,7 +324,7 @@ export function createLuxuryCabin({source}) {
     // Keep both light slots alive: intensity zero changes shader light counts and
     // previously forced a multi-second compile on the first cabin exit.
     setMode(inside){cabinMode=inside;enclosure.visible=inside;lights[0].intensity=inside ? .19 : .00001;lights[1].intensity=inside ? .09 : .00001;},
-    setDetail(near){trim.visible=near||cabinMode;},
+    setDetail(near){for(const screen of screens)screen.visible=near||cabinMode;},
     updateSteering(frontAngle){
       wheelAngle=frontAngle*5.2;
       wheel.quaternion.setFromAxisAngle(wheelAxis,wheelAngle);
