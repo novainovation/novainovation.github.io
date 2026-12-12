@@ -1,4 +1,5 @@
 import {Ut as Geometry,St as Attribute} from './vendor/three.js';
+import {geometry} from './geometry-utils.js';
 
 // Index the source bucket in the two upholstery cutting planes. Coordinates
 // and normals are interpolated on its real triangles, including the thigh rise.
@@ -46,14 +47,13 @@ export function fitSeatPanels({scan,seat,add,line,seatInsert,stitch,dark}){
       const edge=Math.abs(u),waist=back?.109+.021*Math.sin(Math.PI*t):.137+.012*Math.sin(Math.PI*t);
       const quarter=Math.min(1,Math.min(t,1-t)*12);
       const width=waist*(.78+.22*Math.sqrt(1-(1-quarter)**2));
-      const bow=(1-u*u)*.010*Math.sin(t*Math.PI);
+      const bow=(1-edge**1.2)*(back?-.027:.021)*Math.sin(t*Math.PI)**.55;
       const v=(back?.459+.373*t:-.104+.294*t)+bow;
       const hit=sample(sx+u*width,v);if(!hit)return null;
       const border=Math.min(1,(1-edge)*6,t*25,(1-t)*25);
-      // Padded horizontal flutes compress into each stitch line, with a narrow
-      // return at the edges so the insert looks sewn into its surrounding bolster.
-      const flute=Math.abs(Math.sin(t*Math.PI*pleats))**.65;
-      const d=.0018+border*(.002+flute*(back?.012:.011));
+      // Shallow chevron channels turn back into the original side bolsters.
+      const flute=Math.abs(Math.sin(t*Math.PI*pleats))**.5;
+      const d=.0018+border*(.002+flute*(back?.008:.007));
       return hit.point.map((value,k)=>value+hit.normal[k]*d);
     }
     for(let row=0;row<=rows;row++)for(let col=0;col<=cols;col++){
@@ -71,10 +71,25 @@ export function fitSeatPanels({scan,seat,add,line,seatInsert,stitch,dark}){
       const edge=Array.from({length:rows+1},(_,i)=>panelPoint(side,i/rows)).filter(Boolean);
       line('Inset_seat_welt',edge,.0015,dark);
     }
-    for(let i=1;i<pleats;i++){
-      const points=Array.from({length:13},(_,j)=>panelPoint((j/12*2-1)*.94,i/pleats)).filter(Boolean);
-      line('Recessed_flute_seam',points,.00045,stitch);
+    // A stitch is a short ribbon taken directly from the first triangle
+    // after the crease. Its endpoints cannot bridge over a curved valley.
+    const thread=[],faces=[];
+    for(let i=1;i<pleats;i++)for(let col=0;col<cols;col++){
+      const a=i*5*(cols+1)+col,b=a+cols+1;
+      if(!valid[a]||!valid[a+1]||!valid[b])continue;
+      for(let j=0;j<3;j++){
+        const start=thread.length/3;
+        for(const [along,across] of [[0,0],[.19,0],[0,.074],[.19,.074]]){
+          const u=.025+j/3+along;
+          for(let k=0;k<3;k++){
+            thread.push(positions[3*a+k]*(1-u-across)+positions[3*(a+1)+k]*u+
+              positions[3*b+k]*across+(k===(back?2:1)?.00035:0));
+          }
+        }
+        faces.push(start,start+1,start+2,start+2,start+1,start+3);
+      }
     }
+    add('Recessed_flute_seam',geometry(thread,back?faces:faces.reverse()),stitch);
   }
   const head=surfaceSampler(scan.geometry,seat,true);
   for(const side of [-1,1]){
@@ -103,6 +118,7 @@ export function fitSeatHardware({side,add,box,cylinder,line,alcantara,dark,satin
   box('Belt_guide_mount',[.060,.038,.027],dark,[side*.651,.851,-.271],.006);
   line('Belt_guide_slot',[[side*.626,.849,-.248],[side*.628,.862,-.246],[side*.674,.862,-.243],[side*.676,.849,-.246]],.0025,satin);
   const x=side*.173;
+  box('Belt_anchor_stalk',[.024,.133,.026],dark,[side*.157,.366,-.05],.004,undefined,[0,0,-side*.24]);
   box('Latch_receiver',[.031,.047,.041],dark,[x,.445,-.05],.006);
   box('Latch_release_tab',[.022,.005,.016],satin,[x,.469,-.046],.0015);
   cylinder('Seat_recline_hinge',.027,.009,satin,[side*.621,.375,-.13],'x',undefined,20);

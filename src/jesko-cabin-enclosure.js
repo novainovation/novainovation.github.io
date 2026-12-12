@@ -8,12 +8,13 @@ function liner(add,name,positions,indices,material,parent,repeat=.065){
 
 export function fitJeskoEnclosure({add,line,alcantara,dark,enclosure}){
   const points=[],indices=[],header=[],columns=24,rows=6;
+  const leadingEdge=x=>.684-.205*(Math.abs(x)/.564)**1.7;
+  const roofHeight=(x,t)=>1.067-.04*(x/.564)**2+t*.006+.011*Math.sin(Math.PI*t);
   // Smooth the measured roof envelope into one molded surface. Its leading
   // edge follows the windshield arc independently of the sample grid.
   for(let row=0;row<=rows;row++)for(let col=0;col<=columns;col++){
-    const x=(col/columns*2-1)*.564, t=row/rows, side=Math.abs(x)/.564;
-    const front=.684-.205*side**1.7;
-    const y=1.067-.04*side**2+t*.006+.011*Math.sin(Math.PI*t);
+    const x=(col/columns*2-1)*.564, t=row/rows;
+    const front=leadingEdge(x),y=roofHeight(x,t);
     const z=-.32+(front+.32)*t;
     points.push(x,y,z);
     if(row===rows)header.push([x,y-.003,z]);
@@ -25,6 +26,23 @@ export function fitJeskoEnclosure({add,line,alcantara,dark,enclosure}){
   liner(add,'Continuous_molded_headliner',points,indices,alcantara,enclosure,.052);
   line('Windshield_header_binding',header,.009,dark,enclosure);
   for(const side of [-1,1]){
+    // Stowed visors conform to the same mould as the roof. A shallow return
+    // around the perimeter catches a shadow without a separate bright cord.
+    const flap=[],trim=[],seam=[];
+    for(let i=0;i<=14;i++){
+      const t=i/14,x=side*(.138+.384*t),front=leadingEdge(x);
+      const end=Math.min(1,t*14,(1-t)*14),width=.102+.048*end;
+      for(const [v,drop] of [[0,.001],[.035,.009],[.085,.013],[.915,.013],[.965,.009],[1,.001]]){
+        const z=front-.087+(v-.5)*width;
+        flap.push(x,roofHeight(x,(z+.32)/(front+.32))-drop*(.22+.78*end),z);
+      }
+      if(i)for(let j=0;j<5;j++){
+        const a=i*6+j,faces=(j===0||j===4)?seam:trim;
+        faces.push(a-6,a,a-5,a-5,a,a+1);
+      }
+    }
+    liner(add,'Headliner_folded_visor',flap,side>0?trim:trim.reverse(),alcantara,enclosure);
+    liner(add,'Visor_shadow_return',flap,side>0?seam:seam.reverse(),dark,enclosure);
     // Close the seam between the door card, floor and firewall, including
     // diagonal sightlines past the front corners of the seat.
     const kick=[

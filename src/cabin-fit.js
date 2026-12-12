@@ -44,15 +44,19 @@ export function extractInteriorSurface(geometry,{indices=geometry.index.array,fi
 
 /** Clip source triangles to a trim region without replacing them by chords
  * between grid samples. The resulting band stays on the original curved shell. */
-export function clipInteriorSurface(geometry,part,{min=[-Infinity,-Infinity,-Infinity],max=[Infinity,Infinity,Infinity],offset=.0005}={}){
+export function clipInteriorSurface(geometry,part,{min=[-Infinity,-Infinity,-Infinity],max=[Infinity,Infinity,Infinity],offset=.0005,xSlopes=[0,0]}={}){
   const p=geometry.attributes.position,n=geometry.attributes.normal,positions=[],normals=[];
   for(let i=0;i<part.indices.length;i+=3){
     let polygon=Array.from(part.indices.slice(i,i+3),id=>({p:[p.getX(id),p.getY(id),p.getZ(id)],n:[n.getX(id),n.getY(id),n.getZ(id)]}));
     for(let axis=0;axis<3;axis++)for(const [bound,sign] of [[min[axis],1],[max[axis],-1]]){
       if(!Number.isFinite(bound)||!polygon.length)continue;
+      // Optional oblique left/right cuts share their plane with the adjacent
+      // piece of trim. Interpolate on the source triangle in world units.
+      const slope=axis===0?xSlopes[sign===1?0:1]:0;
       const clipped=[];
       for(let j=0;j<polygon.length;j++){
-        const a=polygon[j],b=polygon[(j+1)%polygon.length],da=(a.p[axis]-bound)*sign,db=(b.p[axis]-bound)*sign;
+        const a=polygon[j],b=polygon[(j+1)%polygon.length];
+        const da=(a.p[axis]-bound-slope*a.p[2])*sign,db=(b.p[axis]-bound-slope*b.p[2])*sign;
         if(da>=0)clipped.push(a);
         if((da>=0)!==(db>=0)){
           const t=da/(da-db);clipped.push({p:a.p.map((v,k)=>v+(b.p[k]-v)*t),n:a.n.map((v,k)=>v+(b.n[k]-v)*t)});

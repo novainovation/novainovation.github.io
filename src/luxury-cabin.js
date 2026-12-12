@@ -9,7 +9,8 @@ import {createCabinDashboard} from './cabin-dashboard.js';
 import {fitSeatPanels,fitSeatHardware} from './jesko-seat-panels.js';
 import {fitJeskoEnclosure,fitJeskoFootwell} from './jesko-cabin-enclosure.js';
 import {applyCabinOcclusion} from './cabin-occlusion.js';
-import {fitJeskoSwitchgear,fitConsoleTray,doorRail} from './jesko-switchgear.js';
+import {fitJeskoSwitchgear,fitConsoleTray,fitWheelBezel,doorRail,fitDoorCard} from './jesko-switchgear.js';
+import {fitCabinMirror,fitConsoleSelector} from './jesko-coachwork.js';
 
 export const CABIN_EYE=[.405,.942,-.14];
 export const CABIN_TARGET=[.385,.87,3.0];
@@ -162,16 +163,22 @@ export function createLuxuryCabin({source}) {
     filtered.setIndex(indices);
     indexChanges.push([mesh,original,filtered]);
   };
+  // Four vent barrels and their louvres are distinct connected islands
+  // inside the same mesh. Replace the complete islands, not a box cut.
+  const outlets=scan.parts.filter(p=>p.min[1]>.75&&p.max[1]<.93&&p.min[2]>.58&&p.max[2]<.77&&
+    [712,32].includes(p.indices.length/3));
+  const selector=scan.parts.find(p=>p.min[2]>.28&&p.max[2]<.37&&p.min[1]>.40&&p.max[1]<.67&&p.indices.length/3===624);
+  const replaced=[...outlets,...(selector?[selector]:[])];
   const redesigned=scan.parts.filter(p=>
-    (p.indices.length/3===712&&p.min[1]>.75&&p.max[1]<.93&&p.min[2]>.58&&p.max[2]<.77)||
     (p.min[0]>.22&&p.max[0]<.60&&p.min[1]>.73&&p.max[1]>.91&&p.min[2]>.55&&p.max[2]>.8)||
     (p.min[0]>-.09&&p.max[0]<.09&&p.min[1]>.47&&p.max[1]<.75&&p.min[2]>.43&&p.max[2]<.56));
-  const separate=new Set([...seats,...steeringParts,...redesigned].flatMap(p=>p.indices));
+  const separate=new Set([...seats,...steeringParts,...redesigned,...replaced].flatMap(p=>p.indices));
   add('Original_interior_soft_touch',finishUpholstery(extractInteriorSurface(scan.geometry,{filter:(vertices,ids)=>ids.every(id=>!separate.has(id))&&vertices.every(([x,y,z])=>Math.abs(x)<.80&&y>.26&&y<1.05&&z>-.32&&z<1.08),offset:0})),black);
-  excludeStaticFaces(interior,steeringParts);
+  excludeStaticFaces(interior,[...steeringParts,...replaced]);
   if(hub){
     const axisBreak=.475;
     addWheel('Steering_hub_and_spokes',finishUpholstery(clipInteriorSurface(scan.geometry,hub,{max:[Infinity,Infinity,axisBreak],offset:0})),black);
+    fitWheelBezel({scan,hub,addWheel,satin,dark});
     add('Fixed_steering_column',finishUpholstery(clipInteriorSurface(scan.geometry,hub,{min:[-Infinity,-Infinity,axisBreak],offset:0})),black);
   }
   if(rim){
@@ -196,6 +203,12 @@ export function createLuxuryCabin({source}) {
       }
     }
     slimRim(wheelSkin);
+    // Clip the centre mark from the finished hoop. It follows the leather
+    // section all the way round and turns with the other steering components.
+    const band=clipInteriorSurface(wheelSkin,{indices:Array.from({length:positions.count},(_,i)=>i)},{
+      min:[centerX-.005,.86,.34],max:[centerX+.005,.94,.48],offset:.00055,
+    });
+    addWheel('Steering_centre_index',band,satin);
     // Run the laminate along the wheel hoop. Unwrap each triangle across the
     // angular seam so the weave never stretches over the diameter.
     for(let i=0;i<positions.count;i+=3){
@@ -262,26 +275,20 @@ export function createLuxuryCabin({source}) {
     box('Wrapped_lower_door',[.035,.42,.91],black,[side*.706,.50,.16],.014,enclosure);
     const cap=doorRail(side,[[-.23,.732,.769,.012,.048],[.14,.733,.778,.026,.058],[.34,.724,.790,.024,.053],[.51,.687,.779,.013,.039]]);
     add('Closed_door_upper_shoulder',finishUpholstery(cap,{smooth:false,tile:.065}),black,[0,0,0],[0,0,0],enclosure);
-    add('Swept_door_carbon_panel',doorRail(side,[[-.24,.688,.547,.006,.022],[-.18,.680,.558,.014,.066],[.10,.682,.588,.014,.073],[.34,.683,.610,.012,.058],[.49,.692,.654,.005,.023]]),carbon);
-    add('Padded_door_armrest',finishUpholstery(doorRail(side,[[-.16,.677,.555,.008,.008],[-.10,.656,.565,.028,.022],[.06,.652,.566,.034,.022],[.21,.655,.573,.031,.019],[.34,.666,.596,.022,.016],[.395,.685,.619,.007,.007]]),{smooth:false,tile:.065}),leather);
-    line('Door_gunmetal_inlay',[[side*.664,.686,-.20],[side*.675,.686,.13],[side*.685,.710,.49]],.003,satin);
-    line('Door_indirect_light',[[side*.661,.677,-.20],[side*.672,.677,.13],[side*.681,.701,.49]],.0014,ambient);
-    line('Door_satin_grab',[[side*.650,.61,-.08],[side*.625,.61,-.01],[side*.625,.61,.14],[side*.650,.61,.18]],.005,satin);
-    for(let i=0;i<3;i++)box('Door_window_switch',[.020,.006,.023],dark,[side*.638,.593,.10+i*.029],.002);
+    fitDoorCard({side,add,carbon,satin,dark,leather,ambient});
     cylinder('Speaker_satin_grille',.052,.007,satin,[side*.680,.413,.47],'x');
     cylinder('Speaker_dark_insert',.047,.009,dark,[side*.674,.413,.47],'x');
-    for(let row=-3;row<=3;row++)for(let col=-3;col<=3;col++)if(row*row+col*col<=5)cylinder('Speaker_perforation',.0013,.001,satin,[side*.667,.413+row*.012,.47+col*.012],'x',trim,6);
     fitJeskoFootwell({side,add,alcantara,dark,carpet:black});
-    line('Door_release_reveal',[[side*.659,.625,-.10],[side*.654,.632,.03],[side*.660,.646,.24]],.0022,dark);
-    cylinder('Door_lock_machined_ring',.009,.004,satin,[side*.645,.64,-.19],'x',trim,16);
   }
   alcantara.side=DoubleSide;
   fitJeskoEnclosure({add,line,alcantara,dark,enclosure});
-  fitConsoleTray({add,box,cylinder,carbon,dark,satin,leather});
+  fitConsoleTray({add,box,cylinder,carbon,dark,satin,black});
+  if(selector)fitConsoleSelector({add,black,satin,dark,carbon});
+  fitCabinMirror({add,materials,black,carbon,dark,satin});
   cylinder('Drive_mode_knurled_dial',.022,.013,satin,[0,.555,.094],'y',trim,36);
   cylinder('Drive_mode_matte_center',.016,.014,dark,[0,.557,.094],'y',trim,28);
   for(let i=0;i<16;i++){const a=i/16*Math.PI*2;line('Drive_dial_knurl',[[Math.cos(a)*.022,.55,.094+Math.sin(a)*.022],[Math.cos(a)*.022,.561,.094+Math.sin(a)*.022]],.00045,dark);}
-  const dashboard=createCabinDashboard({scan,add,line,texture,materials,mats:{black,alcantara,carbon,satin,dark,stitch}});
+  const dashboard=createCabinDashboard({scan,add,texture,materials,mats:{black,alcantara,carbon,satin,dark,leather}});
   fitJeskoSwitchgear({add,addWheel,texture,materials,black,carbon,satin,dark});
   trim.add(dashboard.screen);
 

@@ -221,10 +221,27 @@ test('Seats, dashboard and footwells retain their surfaces when exterior detail 
     const surfaces=trim.children.flatMap(mesh=>mesh.userData.parts||[]);
     for(const name of ['Fitted_upper_padded_dashboard','Fitted_driver_cluster_housing','Windshield_cowl_suede','Fitted_footwell_carpet_pan',
       'Fitted_footwell_mat_top','Flush_console_tunnel_gasket'])assert.ok(surfaces.includes(name),name);
-    for(const name of ['Floor_mat_piping','Console_double_sewn_edge','Console_indirect_light'])assert.ok(!surfaces.includes(name),name);
+    for(const name of ['Floor_mat_piping','Console_double_sewn_edge','Console_indirect_light','Door_gunmetal_inlay','Door_indirect_light','Door_satin_grab'])assert.ok(!surfaces.includes(name),name);
     c.setMode(true);c.setDetail(false);
     assert.equal(display.visible,true);
     assert.equal(c.enclosure.visible,true);
+  }finally{vehicle.dispose();}
+});
+
+test('The dashboard and windshield base meet across the full cowl cut',async()=>{
+  const vehicle=prepareSuppliedKoenigsegg(await parse());
+  try{
+    vehicle.setCabinMode(false);
+    vehicle.cabin.setDetail(false);
+    vehicle.group.updateMatrixWorld(true);
+    const ray=new Raycaster(new Vector3(),new Vector3(0,-1,0),0,.25);
+    for(const x of [-.485,-.37,.06,.37,.485]){
+      for(const z of [1.079,1.089,1.099,1.101,1.111]){
+        ray.ray.origin.set(x,.96,z);
+        const first=ray.intersectObject(vehicle.group,true).find(hit=>!hit.object.material.transparent);
+        assert.match(first?.object.material.name,/^Luxury_(Soft_Alcantara|Satin_carbon|Obsidian_nappa)$/,x+' / '+z);
+      }
+    }
   }finally{vehicle.dispose();}
 });
 
