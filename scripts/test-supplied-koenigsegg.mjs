@@ -166,6 +166,42 @@ test('Opaque additive lining blocks direct wheel sightlines without hiding any w
   }finally{vehicle.dispose();}
 });
 
+test('Window sills close the fender gap and A-pillar trim has one depth surface',async()=>{
+  const gltf=await parse();
+  const interior=gltf.scene.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Carbon.002');
+  const source=interior.geometry;
+  const vehicle=prepareSuppliedKoenigsegg(gltf);
+  try{
+    vehicle.setCabinMode(true);
+    vehicle.group.updateMatrixWorld(true);
+    const ray=new Raycaster();
+    // Probe the same physical points while the eye moves towards the glass.
+    // Mirror the eye to test the matching return on the passenger door.
+    for(const progress of [0,.03,.065])for(const side of [-1,1]){
+      ray.ray.origin.copy(samplePrimeCamera(progress).pos);
+      ray.ray.origin.x*=side;
+      function check(x,y,z,expected){
+        ray.ray.direction.set(side*x,y,z).sub(ray.ray.origin).normalize();
+        const hits=ray.intersectObject(vehicle.group,true).filter(h=>!h.object.material.transparent);
+        const [first,second]=hits;
+        assert.ok(first);
+        const range=first.object.userData.partRanges?.find(r=>first.faceIndex*3>=r.start&&first.faceIndex*3<r.start+r.count);
+        assert.equal(range?.name??first.object.material.name,expected);
+        assert.ok(!second||second.distance-first.distance>1e-5,expected+' overlaps a second surface');
+      }
+      for(const [x,y,z] of [[.741,.846,.151],[.742,.842,.252],[.745,.840,.34],
+        [.740,.831,.43],[.721,.827,.491],[.72,.822,.53],[.73,.811,.568]]){
+        check(x,y,z,'Door_sill_return');
+      }
+      check(.724,.880,.560,'Original_interior_soft_touch');
+      check(.723,.891,.493,'Original_interior_soft_touch');
+      check(.895,.854,.42,'Carbon.003'); // exterior mirror stalk
+      check(.644,.819,.592,'Airflow_thumb_tab');
+    }
+  }finally{vehicle.dispose();}
+  assert.equal(interior.geometry,source);
+});
+
 test('Cabin optics use a disposable clone and the exit crosses glass rather than the painted shell',async()=>{
   const vehicle=prepareSuppliedKoenigsegg(await parse());
   try{

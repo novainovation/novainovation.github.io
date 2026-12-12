@@ -54,7 +54,7 @@ import {
   zt,
   RenderTarget,
 } from "./vendor/three.js";
-import { inspectRenderQuality } from './render-quality.js';
+import { inspectRenderQuality,renderPixelBudget } from './render-quality.js';
 import { createJeskoExhaust } from './jesko-exhaust.js';
 import { createSuppliedKoenigsegg } from './supplied-koenigsegg.js';
 import { DEFAULT_VEHICLE_ID,garageVehicleById,garageVehicles } from './vehicle-catalog.js';
@@ -722,14 +722,9 @@ function createVehicleStage({
         h: nt,
       };
     },
-    c = () => {
-      const x0 = window.devicePixelRatio || 1;
-      return Math.min(x0,quality.maxDpr);
-    },
-    u = quality.minDpr;
+    pixelBudget = ({w,h})=>renderPixelBudget(quality,w,h,window.devicePixelRatio||1);
   const targetFps=quality.targetFps;
-  let h = c();
-  const d = l();
+  let d=l(),budget=pixelBudget(d),h=budget.start;
   measureGarageInset(d.w);
   (a.setPixelRatio(h),
     a.setSize(d.w, d.h, !1),
@@ -806,7 +801,7 @@ function createVehicleStage({
   const cabinFillColor = new G0(0xa6b2ba);
   const roadFillColor = A.color.clone();
   const w = new jc(),
-    M = Math.min(a.capabilities.getMaxAnisotropy(), i ? 4 : 8),
+    M = Math.min(a.capabilities.getMaxAnisotropy(), i||quality.name==='economy' ? 4 : 8),
     N = (x0, Me = !1) => (
       Me && (x0.colorSpace = et),
       (x0.wrapS = Gi),
@@ -834,6 +829,9 @@ function createVehicleStage({
     (G.position.y = -0.004),
     (G.position.z = 85),
     (G.receiveShadow = !0),
+    // Draw the textured asphalt after opaque car surfaces so depth testing
+    // can skip its normal, roughness and lighting work behind the cockpit.
+    (G.renderOrder = 2),
     f.add(G));
   const j = createLaneTexture();
   (j.repeat.set(1, 32), (j.anisotropy = M));
@@ -893,7 +891,8 @@ function createVehicleStage({
   [C0, O0, K0, ne].forEach((x0) => {
     ((x0.frustumCulled = !1), f.add(x0));
   });
-  const Y0 = new Float32Array(B0);
+  const Y0 = new Float64Array(B0);
+  let lampTranslation=0;
   for (let x0 = 0; x0 < B0; x0++) Y0[x0] = -70 + x0 * I0;
   const W0 = new Yc({
     color: 4674921,
@@ -945,7 +944,6 @@ function createVehicleStage({
   }
   Ae();
   const J0 = Ox(f, i ? 70 : 120),
-    q = {update(){}},
     D0 = kx(f, 12),
     re = Bx(f, i ? 36 : 64),
     k0 = new ae(0, 0),
@@ -1337,9 +1335,14 @@ function createVehicleStage({
   function ue() {
     if (j0) return;
     lastActivity=performance.now();
-    const { w: x0, h: Me } = l();
+    const viewport=l(),next=pixelBudget(viewport);
+    const {w:x0,h:Me}=viewport;
     measureGarageInset(x0);
-    ((h = c()),
+    // Mobile browsers can emit several resize events for one rotation.
+    // Don't discard a settled resolution or reallocate an identical buffer.
+    if(d.w===x0&&d.h===Me&&next.start===budget.start)return;
+    d=viewport;budget=next;
+    ((h = budget.start),
       (S.aspect = x0 / Me),
       S.updateProjectionMatrix(),
       a.setPixelRatio(h),
@@ -1368,6 +1371,7 @@ function createVehicleStage({
     at = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let Yt = 0,
     wr = 0,
+    lastShadowZ = -Infinity,
     L9 = 0,
     Ao = 0,
     Ba = 0,
@@ -1416,8 +1420,8 @@ function createVehicleStage({
         Ao++,
         Ao >= 45 &&
           ((Ba / Ao) * 1e3 > (1000/targetFps)*1.25 &&
-            h > u &&
-            ((h = Math.max(u, +(h - 0.15).toFixed(2))),
+            h > budget.floor &&
+            ((h = Math.max(budget.floor,h-budget.start*.15)),
             a.setPixelRatio(h),
             (I9 = h0 + 3)),
           (Ao = 0),
@@ -1475,10 +1479,18 @@ function createVehicleStage({
     ) {
       const Zn = L9;
       L9 = 0;
-      const O9 = B0 * I0;
-      for (let br = 0; br < B0; br++)
-        ((Y0[br] -= Zn), Y0[br] < -85 && (Y0[br] += O9));
-      (Ae(), q.update(Zn));
+      // Keep all four lamp meshes aligned. Rewrite instance buffers only
+      // when a row passes the rear recycling plane.
+      lampTranslation-=Zn;
+      if(Y0.some(z=>z+lampTranslation < -85)){
+        for(let row=0;row<B0;row++){
+          Y0[row]+=lampTranslation;
+          if(Y0[row]<-85)Y0[row]+=B0*I0;
+        }
+        lampTranslation=0;
+        Ae();
+      }
+      C0.position.z=O0.position.z=K0.position.z=ne.position.z=lampTranslation;
     }
     const gustStrength=at?0:action.runGain;
     re.mesh.visible=!at&&Z>.37;
@@ -1513,7 +1525,7 @@ function createVehicleStage({
     if(C)C.intensity=ht.lerp(1.25,.45,cabinLightBlend);
     let lampAhead=Infinity;
     for(const lampZ of Y0){
-      const delta=lampZ-L9-action.distance;
+      const delta=lampZ+lampTranslation-L9-action.distance;
       if(Math.abs(delta-2.4)<Math.abs(lampAhead-2.4))lampAhead=delta;
     }
     const passengerGlow=actualCabin?Math.exp(-Math.pow((lampAhead-2.4)/3.2,2)):0;
@@ -1529,7 +1541,10 @@ function createVehicleStage({
      else{r0.position.set(2,1.7,2);r0.intensity=1.25;}
     if(Z<.12)truck?.updateCabin(Fe,Er,Ue);
     transformPlatform.update(Z);
-    if(!i&&!actualCabin&&Y.visible&&wr%quality.shadowEvery===0)a.shadowMap.needsUpdate=true;
+    if(!i&&!actualCabin&&Y.visible&&(wr%quality.shadowEvery===0||Math.abs(xt-lastShadowZ)>.1)){
+      a.shadowMap.needsUpdate=true;
+      lastShadowZ=xt;
+    }
     const sprint=Math.round((truck?.state.driveBlend||0)*100),scenePercent=Math.round(Z*100);
     if(sprint!==lastSprint){lastSprint=sprint;if(meter)meter.style.width=`${sprint}%`;if(readout)readout.textContent=`SPRINT READY · ${String(sprint).padStart(3,'0')}%`;}
     if(scenePercent!==lastPercent){lastPercent=scenePercent;if(percent)percent.textContent=String(scenePercent).padStart(3,'0');}

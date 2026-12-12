@@ -1,9 +1,54 @@
 import {geometry} from './geometry-utils.js';
 import {finishUpholstery} from './cabin-surfaces.js';
+import {St as Attribute} from './vendor/three.js';
 
 function liner(add,name,positions,indices,material,parent,repeat=.065){
   const mesh=geometry(positions,indices);
   add(name,finishUpholstery(mesh,{smooth:false,tile:repeat}),material,[0,0,0],[0,0,0],parent);
+}
+
+// Cross sections along the lower edge of the supplied window. The outer
+// bead stays inboard of the glass and the inner return turns down behind
+// the door pad, then widens under the A-pillar to close the fender sightline.
+// Each station is [z, outer x, bead height, inner x, shoulder height].
+const sillSections=[
+  [-.208,.700,.887,.668,.857],[-.105,.724,.880,.689,.850],
+  [.005,.738,.870,.714,.839],[.145,.750,.860,.722,.835],
+  [.250,.755,.856,.723,.838],[.340,.756,.854,.720,.839],
+  [.392,.756,.853,.713,.838],[.437,.752,.852,.703,.835],
+  [.472,.746,.853,.695,.835],[.510,.744,.853,.689,.827],
+  [.555,.742,.850,.689,.822],[.592,.738,.844,.704,.818],
+  [.640,.734,.838,.703,.813],[.710,.724,.830,.693,.806],
+  [.776,.700,.818,.682,.801],
+];
+
+export function fitWindowSill({side,add,black,dark}){
+  const points=[],rubber=[],pad=[],uv=[];
+  for(const [i,[z,x,y,inner,shoulder]] of sillSections.entries()){
+    const section=[
+      [x+.003,y-.013],[x,y-.002],[x-.003,y],[x-.007,y-.001],
+      [x-.011,y-.006],[inner+.007,shoulder],[inner,shoulder-.007],
+      [inner-.002,.702],[x,.690],
+    ];
+    const n=section.length;
+    let distance=0;
+    for(const [j,[u,v]] of section.entries()){
+      points.push(side*u,v,z);
+      // Unwrap along the fold. Switching projection axes as the panel
+      // turns downward would smear the grain at the corner of the window.
+      if(j)distance+=Math.hypot(u-section[j-1][0],v-section[j-1][1]);
+      uv.push(z/.045,distance/.045);
+      if(!i||!j)continue;
+      const a=i*n+j;
+      const faces=j<5?rubber:pad;
+      faces.push(a-n-1,a-n,a-1,a-1,a-n,a);
+    }
+  }
+  // Share the boundary vertices but keep a hard normal at the material seam.
+  add('Window_weatherstrip',geometry(points,side>0?rubber:rubber.reverse()),dark);
+  const lining=geometry(points,side>0?pad:pad.reverse());
+  lining.setAttribute('uv',new Attribute(uv,2));
+  add('Door_sill_return',lining,black);
 }
 
 export function fitJeskoEnclosure({add,line,alcantara,dark,enclosure}){

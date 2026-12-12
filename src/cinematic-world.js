@@ -58,7 +58,9 @@ export function createCinematicWorld({mobile=false,quality={trees:48,name:'balan
     }
   }
   trunks.instanceMatrix.needsUpdate=crowns.instanceMatrix.needsUpdate=true;
-  }placeTrees(0);
+  }
+  let treeOrigin=0;
+  placeTrees(treeOrigin);
   trunks.frustumCulled=crowns.frustumCulled=false;
   trunks.castShadow=crowns.castShadow=quality.name==='high';group.add(trunks,crowns);
   const poolTexture=canvasTexture(128,128,c=>{
@@ -73,7 +75,9 @@ export function createCinematicWorld({mobile=false,quality={trees:48,name:'balan
       const z=((Math.floor(n/2)*27-travel)%span+span)%span-70;
       dummy.position.set(ROAD_CENTER+(n%2?1:-1)*7.7,.008,z);dummy.rotation.set(-Math.PI/2,0,0);dummy.scale.set(6.3,11,1);dummy.updateMatrix();pools.setMatrixAt(n,dummy.matrix);
     }pools.instanceMatrix.needsUpdate=true;
-  }placePools(0);
+  }
+  let poolOrigin=0;
+  placePools(poolOrigin);
   const shadowTexture=canvasTexture(128,256,c=>{
     function falloff(x,y,rx,ry,alpha){
       c.save();c.translate(x,y);c.scale(rx,ry);
@@ -92,8 +96,15 @@ export function createCinematicWorld({mobile=false,quality={trees:48,name:'balan
     shadow.position.z=action.distance;
     shadow.scale.set(2.68,4.98,1);
     shadowMat.opacity=(mobile?.84:.59)*(action.visible?1:0);
-    placeTrees(travel);
-    placePools(travel);
+    // All instances travel the same distance. Slide each batch as a unit,
+    // rebasing only at a row boundary (including reverse travel). The ceiling
+    // keeps a row exactly on the rear boundary until it crosses that plane.
+    const nextTrees=Math.ceil(travel/12)*12;
+    const nextPools=Math.ceil(travel/27)*27;
+    if(nextTrees!==treeOrigin){treeOrigin=nextTrees;placeTrees(treeOrigin);}
+    if(nextPools!==poolOrigin){poolOrigin=nextPools;placePools(poolOrigin);}
+    trunks.position.z=crowns.position.z=treeOrigin-travel;
+    pools.position.z=poolOrigin-travel;
     buildings.position.z=-(action.progress*165)%14;
   },dispose(){for(const g of ownedGeometry)g.dispose();for(const m of ownedMaterials)m.dispose();for(const t of ownedTextures)t.dispose();}};
 }

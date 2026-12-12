@@ -7,7 +7,7 @@ import {inspectInteriorComponents,extractInteriorSurface,fitComponentGraphic,sam
 import {finishUpholstery} from './cabin-surfaces.js';
 import {createCabinDashboard} from './cabin-dashboard.js';
 import {fitSeatPanels,fitSeatHardware} from './jesko-seat-panels.js';
-import {fitJeskoEnclosure,fitJeskoFootwell} from './jesko-cabin-enclosure.js';
+import {fitJeskoEnclosure,fitJeskoFootwell,fitWindowSill} from './jesko-cabin-enclosure.js';
 import {applyCabinOcclusion} from './cabin-occlusion.js';
 import {fitJeskoSwitchgear,fitConsoleTray,fitWheelBezel,doorRail,fitDoorCard} from './jesko-switchgear.js';
 import {fitCabinMirror,fitConsoleSelector} from './jesko-coachwork.js';
@@ -151,13 +151,14 @@ export function createLuxuryCabin({source}) {
   const hub=scan.parts.find(p=>p.min[0]>.25&&p.max[0]<.57&&p.min[1]>.61&&p.max[1]<.85&&p.min[2]>.36&&p.max[2]>.62&&p.max[2]<.66);
   const steeringParts=[rim,hub].filter(Boolean);
   const indexChanges=[];
-  const excludeStaticFaces=(mesh,parts)=>{
-    if(!parts.length)return;
+  const excludeStaticFaces=(mesh,parts,covered)=>{
+    if(!parts.length&&!covered)return;
     const hidden=new Set(parts.flatMap(part=>part.indices));
     const original=mesh.geometry,filtered=new BufferGeometry(),indices=[];
     for(const [name,attribute] of Object.entries(original.attributes))filtered.setAttribute(name,attribute);
     for(let i=0;i<original.index.count;i+=3){
       const a=original.index.getX(i),b=original.index.getX(i+1),c=original.index.getX(i+2);
+      if(covered?.(a,b,c))continue;
       if(!hidden.has(a)||!hidden.has(b)||!hidden.has(c))indices.push(a,b,c);
     }
     filtered.setIndex(indices);
@@ -173,8 +174,19 @@ export function createLuxuryCabin({source}) {
     (p.min[0]>.22&&p.max[0]<.60&&p.min[1]>.73&&p.max[1]>.91&&p.min[2]>.55&&p.max[2]>.8)||
     (p.min[0]>-.09&&p.max[0]<.09&&p.min[1]>.47&&p.max[1]<.75&&p.min[2]>.43&&p.max[2]<.56));
   const separate=new Set([...seats,...steeringParts,...redesigned,...replaced].flatMap(p=>p.indices));
-  add('Original_interior_soft_touch',finishUpholstery(extractInteriorSurface(scan.geometry,{filter:(vertices,ids)=>ids.every(id=>!separate.has(id))&&vertices.every(([x,y,z])=>Math.abs(x)<.80&&y>.26&&y<1.05&&z>-.32&&z<1.08),offset:0})),black);
-  excludeStaticFaces(interior,[...steeringParts,...replaced]);
+  // Only one surface should own each upholstered triangle. The imported
+  // mesh and the batched copy use different transforms, so a depth bias
+  // alone cannot keep their coplanar faces stable at every viewing angle.
+  const positions=scan.geometry.attributes.position;
+  const upholstered=new Uint8Array(positions.count);
+  for(let i=0;i<positions.count;i++){
+    const x=positions.getX(i),y=positions.getY(i),z=positions.getZ(i);
+    upholstered[i]=!separate.has(i)&&Math.abs(x)<.80&&y>.26&&y<1.05&&z>-.32&&z<1.08;
+  }
+  const covered=(a,b,c)=>upholstered[a]&&upholstered[b]&&upholstered[c];
+  const lining=extractInteriorSurface(scan.geometry,{filter:(_,ids)=>covered(...ids),offset:0});
+  add('Original_interior_soft_touch',finishUpholstery(lining),black);
+  excludeStaticFaces(interior,[...steeringParts,...replaced],covered);
   if(hub){
     const axisBreak=.475;
     addWheel('Steering_hub_and_spokes',finishUpholstery(clipInteriorSurface(scan.geometry,hub,{max:[Infinity,Infinity,axisBreak],offset:0})),black);
@@ -274,7 +286,14 @@ export function createLuxuryCabin({source}) {
     fitSeatHardware({side,add,box,cylinder,line,alcantara,dark,satin,stitch});
     box('Wrapped_lower_door',[.035,.42,.91],black,[side*.706,.50,.16],.014,enclosure);
     const cap=doorRail(side,[[-.23,.732,.769,.012,.048],[.14,.733,.778,.026,.058],[.34,.724,.790,.024,.053],[.51,.687,.779,.013,.039]]);
-    add('Closed_door_upper_shoulder',finishUpholstery(cap,{smooth:false,tile:.065}),black,[0,0,0],[0,0,0],enclosure);
+    // Continuous grain over the inboard shoulder, including its rolled top.
+    const surface=cap.attributes.position,uv=[];
+    for(let i=0;i<surface.count;i++){
+      uv.push(surface.getZ(i)/.048,(surface.getY(i)+side*surface.getX(i)*.78)/.048);
+    }
+    cap.setAttribute('uv',new Attribute(uv,2));
+    add('Closed_door_upper_shoulder',cap,black,[0,0,0],[0,0,0],enclosure);
+    fitWindowSill({side,add,black,dark});
     fitDoorCard({side,add,carbon,satin,dark,leather,ambient});
     cylinder('Speaker_satin_grille',.052,.007,satin,[side*.680,.413,.47],'x');
     cylinder('Speaker_dark_insert',.047,.009,dark,[side*.674,.413,.47],'x');
