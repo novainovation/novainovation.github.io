@@ -1,4 +1,4 @@
-import {St as Attribute, Pt as Standard} from './vendor/three.js';
+import {St as Attribute, Dn as Basic} from './vendor/three.js';
 import {geometry} from './geometry-utils.js';
 import {finishUpholstery} from './cabin-surfaces.js';
 
@@ -30,8 +30,7 @@ export function shell(sections, {segments=24, exponent=.56, cap=false}={}){
 export function fitCabinMirror({add,materials,black,carbon,dark,satin}){
   // The attachment spans the gap from the centre of the header down to
   // the mirror housing. Its lower edge stays above the driver's horizon.
-  const lens=new Standard({name:'Jesko_smoked_mirror',color:'#282f38',metalness:.96,
-    roughness:.32,envMapIntensity:.19});
+  const lens=new Basic({name:'Jesko_smoked_mirror',color:'#c6d1dd'});
   materials.add(lens);
   const overhead=[0,1.078,.472],down=[-Math.PI/2,0,0];
   add('Overhead_console',shell([[.213,.265,.012],[.209,.262,-.009],[.183,.232,-.016]],
@@ -41,7 +40,7 @@ export function fitCabinMirror({add,materials,black,carbon,dark,satin}){
     const x=side*.043;
     add('Reading_lamp_bezel',shell([[.051,.051,-.018],[.045,.045,-.021],[.038,.038,-.019]],
       {exponent:1}),satin,[x,1.078,.503],down);
-    add('Reading_lamp_lens',shell([[.039,.039,-.019]],{exponent:1,cap:true}),lens,[x,1.078,.503],down);
+    add('Reading_lamp_lens',shell([[.039,.039,-.019]],{exponent:1,cap:true}),dark,[x,1.078,.503],down);
     add('Overhead_rocker',shell([[.049,.058,-.018],[.044,.052,-.022]],
       {segments:16,cap:true}),black,[x,1.078,.426],down);
   }
@@ -54,7 +53,11 @@ export function fitCabinMirror({add,materials,black,carbon,dark,satin}){
   add('Rearview_carbon_housing',shell([[.185,.042,.028],[.236,.067,.011],[.242,.070,-.005],[.233,.064,-.011]],
     {segments:32,exponent:.67}),carbon,center,tilt);
   add('Rearview_satin_reveal',shell([[.233,.064,-.011],[.228,.060,-.012]],{segments:32,exponent:.67}),satin,center,tilt);
-  add('Rearview_tinted_glass',shell([[.228,.060,-.012],[.218,.055,-.013]],{cap:true,segments:32,exponent:.67}),lens,center,tilt);
+  const glass=shell([[.228,.060,-.012],[.218,.055,-.013]],{cap:true,segments:32,exponent:.67});
+  const uv=glass.attributes.uv;
+  for(let i=0;i<uv.count;i++)uv.setXY(i,.5+(.5-uv.getX(i))*.69,.50+(uv.getY(i)-.5)*.57);
+  add('Rearview_tinted_glass',glass,lens,center,tilt);
+  return lens;
 }
 
 export function fitRearPanel({add,carbon,dark,satin,grille}){

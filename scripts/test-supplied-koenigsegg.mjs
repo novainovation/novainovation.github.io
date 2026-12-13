@@ -194,6 +194,62 @@ test('Opaque additive lining blocks direct wheel sightlines without hiding any w
   }finally{vehicle.dispose();}
 });
 
+test('The continuous roof clears both original headrests and remains below the painted roof',async()=>{
+  const gltf=await parse();
+  const body=gltf.scene.getObjectsByProperty('isMesh',true).find(o=>o.material.name==='Car Texture');
+  const original=body.geometry;
+  const vehicle=prepareSuppliedKoenigsegg(gltf);
+  try{
+    vehicle.group.updateMatrixWorld(true);
+    const canopy=vehicle.cabin.group.getObjectByName('Jesko_permanent_headliner');
+    const ray=new Raycaster(new Vector3(),new Vector3(0,1,0),.0001,.25);
+    const sides=new Set();
+    for(const mesh of vehicle.cabin.group.getObjectsByProperty('isMesh',true)){
+      for(const part of mesh.userData.partRanges||[]){
+        if(part.name!=='Original_seat_nappa_upholstery')continue;
+        const p=mesh.geometry.attributes.position,visited=new Set();
+        for(let i=part.start;i<part.start+part.count;i++){
+          if(p.getY(i)<1.01)continue;
+          ray.ray.origin.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);
+          const key=ray.ray.origin.toArray().join(',');
+          if(visited.has(key))continue;
+          visited.add(key);sides.add(Math.sign(ray.ray.origin.x));
+          const ceiling=ray.intersectObject(canopy,true)[0];
+          const paint=ray.intersectObject(body,false)[0];
+          assert.ok(ceiling?.distance>.04,'clearance over '+key);
+          assert.ok(paint?.distance>ceiling.distance+.009,'roof skin above '+key);
+        }
+      }
+    }
+    assert.equal(sides.size,2);
+    for(const inside of [true,false]){
+      vehicle.setCabinMode(inside);
+      assert.ok(canopy.visible);
+    }
+  }finally{vehicle.dispose();}
+  assert.equal(body.geometry,original);
+});
+
+test('Both wing mirrors and the central mirror sample distinct parts of one rear view',async()=>{
+  const vehicle=prepareSuppliedKoenigsegg(await parse());
+  try{
+    const {group,mirror}=vehicle.cabin;
+    const lenses=group.getObjectsByProperty('isMesh',true).filter(m=>m.material===mirror);
+    assert.equal(lenses.length,1);
+    const ranges=lenses[0].userData.partRanges;
+    const uv=lenses[0].geometry.attributes.uv;
+    assert.equal(ranges.filter(r=>r.name==='Side_mirror_glass').length,2);
+    assert.equal(ranges.filter(r=>r.name==='Rearview_tinted_glass').length,1);
+    const centers=ranges.map(({start,count})=>{
+      const x=Array.from({length:count},(_,i)=>uv.getX(start+i));
+      assert.ok(Math.min(...x)>=0&&Math.max(...x)<=1);
+      return (Math.min(...x)+Math.max(...x))/2;
+    }).sort((a,b)=>a-b);
+    assert.ok(centers[0]<.25&&centers[2]>.75);
+    near(centers[1],.5);
+  }finally{vehicle.dispose();}
+});
+
 test('Window sills close the fender gap and A-pillar trim has one depth surface',async()=>{
   const gltf=await parse();
   const interior=gltf.scene.getObjectsByProperty('isMesh',true).find(m=>m.material.name==='Carbon.002');
@@ -222,7 +278,7 @@ test('Window sills close the fender gap and A-pillar trim has one depth surface'
         check(x,y,z,'Door_sill_return');
       }
       check(.724,.880,.560,'Original_interior_soft_touch');
-      check(.723,.891,.493,'Original_interior_soft_touch');
+      check(.723,.891,.493,'A_pillar_suede');
       check(.895,.854,.42,'Carbon.003'); // exterior mirror stalk
       check(.644,.819,.592,'Airflow_thumb_tab');
     }

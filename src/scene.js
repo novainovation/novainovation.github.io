@@ -960,6 +960,32 @@ function createVehicleStage({
   const cinematicWorld=createCinematicWorld({mobile:i,quality});f.add(cinematicWorld.group);
   const Y = new zt();
   ((Y.name = 'Nova_Supplied_Koenigsegg_Cinematic'), f.add(Y));
+  // One panoramic camera for all three mirrors, using the existing scene,
+  // road transforms and WebGL context. Only refresh during cabin frames.
+  const mirrorHeight=i?80:quality.name==='high'?192:112;
+  const mirrorTarget=new RenderTarget(mirrorHeight*3,mirrorHeight,{generateMipmaps:false});
+  const rearCamera=new jt(39,3,.1,115);
+  const mirrorInterval=1000/(i?10:o?15:24);
+  let lastMirror=-Infinity,mirrorFrames=0;
+  function drawRearView(now){
+    if(!Y.visible||now-lastMirror<mirrorInterval)return;
+    const previous=a.getRenderTarget(),dirty=a.shadowMap.needsUpdate;
+    try{
+      // Excluding the vehicle also excludes the three sampling surfaces
+      // and prevents a read/write feedback loop on the render target.
+      Y.visible=false;
+      a.shadowMap.needsUpdate=false;
+      rearCamera.position.set(Y.position.x,1.32+Y.position.y,Y.position.z-2.22);
+      rearCamera.rotation.x=-.076;
+      a.setRenderTarget(mirrorTarget);
+      a.render(f,rearCamera);
+      lastMirror=now;mirrorFrames++;
+    }finally{
+      a.setRenderTarget(previous);
+      a.shadowMap.needsUpdate=dirty;
+      Y.visible=true;
+    }
+  }
   // Five routes share road buffers/maps. Inactive roads and cars have visible=false,
   // not merely offscreen positions, so neither color nor shadow passes draw them.
   const roadDecks=garageVehicles.slice(0,1).map((vehicle,index)=>{
@@ -1094,6 +1120,7 @@ function createVehicleStage({
       } });
       if (j0) { loaded.dispose(); return; }
       truck = jesko = loaded;le = truck.group;Z0 = null;ze.push(...truck.wheels);
+      truck.cabin.mirror.map=mirrorTarget.texture;
       // Keep both cabin light slots in the scene when Jesko is parked, avoiding
       // selection-time shader variants caused by a changing light count.
       for(const light of truck.cabin?.group.getObjectsByProperty('isLight',true)||[]){cabinFillLights.push(light);Y.add(light);}
@@ -1109,6 +1136,7 @@ function createVehicleStage({
       truck.setCabinMode(false);S.position.set(4,1.5,5);S.lookAt(0,.6,0);await a.compileAsync(f,S);
       if(!document.body.classList.contains('needs-landscape')){a.render(f,S);framesRendered++;}
       Y.visible=false;await a.compileAsync(f,S);Y.visible=true;
+      if(!document.body.classList.contains('needs-landscape'))drawRearView(performance.now());
       truck.setCabinMode(true);Le.copy(firstPos);be.copy(firstTarget);
       S.position.copy(firstPos);S.lookAt(firstTarget);S.fov=firstFov;S.updateProjectionMatrix();
       await a.compileAsync(f,S);shadersPrepared=true;
@@ -1677,6 +1705,7 @@ function createVehicleStage({
       S.lookAt(K),
       Math.abs(M0) > 2e-4 && S.rotateZ(M0));
      const c3 = cs.baseFov + (garageInterior?0:(l0 * 1.5 + Math.min(1.8, nt))*(1-transformBlend));
+    if(actualCabin&&truck===jesko&&cabinView!=='seats')drawRearView(now);
     (Math.abs(S.fov - c3) > 0.04 &&
       ((S.fov += (c3 - S.fov) * Math.min(1, x0 * 6.5)),
       S.updateProjectionMatrix()),
@@ -1713,6 +1742,7 @@ function createVehicleStage({
     textures: a.info.memory.textures,
     programCount:a.info.programs.length,
     dpr: h,
+    mirrors:{frames:mirrorFrames,width:mirrorTarget.width,height:mirrorTarget.height},
     targetFps,framesRendered,idlePaused,lastDrawCpuMs:lastDrawCost,shadersPrepared,garageView,
     tier: i ? "mobile" : o ? "low-desktop" : "desktop",quality,world:cinematicWorld.stats,exhaust:{...o0.stats,visible:o0.group.visible,idleDraws:nitroIdleDraws},shadow:{enabled:a.shadowMap.enabled,size:P.shadow.mapSize.x,light:P.position.toArray(),target:P.target.position.toArray(),normalBias:P.shadow.normalBias},
      modelError,
@@ -1790,6 +1820,7 @@ function createVehicleStage({
           cabinControls?.removeEventListener('click',handleCabinView),
           _ && _.dispose(),
            jesko?.dispose(),
+          mirrorTarget.dispose(),
           transformPlatform.dispose(),
           cinematicWorld.dispose(),
           o0.dispose(),

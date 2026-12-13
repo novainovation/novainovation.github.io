@@ -37,12 +37,9 @@ export function createCabinDashboard({scan,clusterPart,add,texture,materials,mat
     if(material===carbon)g.userData.laminatedUV=true;
     add(name,g,material);
   }
-  dashboardBand('Fitted_upper_padded_dashboard',.737,.812,alcantara);
-  // Narrow the centre weave from the twin vents towards the windshield.
-  const intercept=.315,slope=.244;
-  dashboardBand('Carbon_vent_saddle',.812,.915,carbon,-intercept,intercept,shell,.42,1.1,[slope,-slope]);
-  dashboardBand('Passenger_suede_top',.812,.915,alcantara,-.718,-intercept,shell,.42,1.1,[0,slope]);
-  dashboardBand('Driver_suede_top',.812,.915,alcantara,intercept,.718,shell,.42,1.1,[-slope,0]);
+  // Run the suede continuously beneath the outlets. A material cut across
+  // this curved face produced a rectangular specular patch in the driver view.
+  dashboardBand('Fitted_upper_padded_dashboard',.737,.915,alcantara);
   // The visible rear edge of the cowl belongs to the same source part but
   // sits past the old fascia crop. Wrap it in the same finish under the glass.
   dashboardBand('Windshield_cowl_suede',.733,.91,alcantara,-.66,.66,sourceShell,1.1,1.353);

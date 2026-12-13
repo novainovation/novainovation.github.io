@@ -11,6 +11,7 @@ import {fitJeskoEnclosure,fitJeskoFootwell,fitWindowSill,fitPedals} from './jesk
 import {applyCabinOcclusion} from './cabin-occlusion.js';
 import {fitJeskoSwitchgear,fitConsoleTray,doorRail,fitDoorCard} from './jesko-switchgear.js';
 import {wheelOrigin,wheelTilt} from './jesko-wheel.js';
+import {fitHeadliner,innerCeilingFaces} from './jesko-headliner.js';
 import {fitCabinMirror,fitConsoleSelector} from './jesko-coachwork.js';
 
 export const CABIN_EYE=[.405,.942,-.14];
@@ -37,7 +38,8 @@ export function roundedBox(w,h,d,r=.008) {
 }
 
 export function createLuxuryCabin({source}) {
-  const group=new Group(),trim=new Group(),enclosure=new Group(),wheel=new Group();
+  const group=new Group(),trim=new Group(),enclosure=new Group(),wheel=new Group(),canopy=new Group();
+  canopy.name='Jesko_permanent_headliner';
   group.name='Nova_Additive_Luxury_Cabin';trim.name='Source_fitted_luxury_trim';enclosure.name='Opaque_cabin_lining';
   wheel.name='Jesko_steering_wheel_pivot';
   const geometries=new Set(),materials=new Set(),textures=new Set();
@@ -111,14 +113,14 @@ export function createLuxuryCabin({source}) {
   };
   const addWheel=(name,g,m,position,rotation)=>add(name,g,m,position,rotation,wheel);
   const box=(name,size,m,position,r=.008,parent=trim,rotation=[0,0,0])=>{
-    const g=roundedBox(...size,r);
+    const g=r===0?new Box(...size):roundedBox(...size,r);
     if(m===alcantara||m===black||m===leather)finishUpholstery(g,{smooth:false,tile:m===alcantara?.085:.065});
     return add(name,g,m,position,rotation,parent);
   };
   const line=(name,points,r,m,parent=trim,closed=false)=>{
     if(points.length<2)return;
     const curve=new Curve(points.map(p=>new Vector3(...p)),closed,'centripetal');
-    const segments=Math.max(4,Math.min(24,points.length)),frames=curve.computeFrenetFrames(segments,closed);
+    const segments=points.length===2?1:Math.max(4,Math.min(24,points.length)),frames=curve.computeFrenetFrames(segments,closed);
     const positions=[],normals=[],uv=[],indices=[];
     for(let i=0;i<=segments;i++){
       const center=curve.getPointAt(i/segments);
@@ -190,6 +192,8 @@ export function createLuxuryCabin({source}) {
   const lining=extractInteriorSurface(scan.geometry,{filter:(_,ids)=>covered(...ids),offset:0});
   add('Original_interior_soft_touch',finishUpholstery(lining),black);
   excludeStaticFaces(interior,[...steeringParts,...replaced],covered);
+  const body=sourceMeshes.find(mesh=>mesh.material.name==='Car Texture');
+  if(body)excludeStaticFaces(body,[],innerCeilingFaces(body));
   // Retain the column and factory crest. The original rim and spoke
   // islands are restored with the source index on disposal.
   const column=clipInteriorSurface(scan.geometry,hub,{min:[-Infinity,-Infinity,.475],offset:0});
@@ -210,9 +214,9 @@ export function createLuxuryCabin({source}) {
     }
   }
   // Opaque inner lining prevents road/wheel leaks without hiding source wheels or glass.
-  box('Carpeted_tub_floor',[1.40,.027,1.125],dark,[0,.271,.204],.008,enclosure);
-  box('Front_footwell_firewall',[1.39,.47,.024],dark,[0,.49,.72],.008,enclosure);
-  box('Rear_quiet_bulkhead',[1.16,.75,.025],alcantara,[0,.66,-.32],.006,enclosure);
+  box('Carpeted_tub_floor',[1.40,.027,1.125],dark,[0,.271,.204],0,enclosure);
+  box('Front_footwell_firewall',[1.39,.47,.024],dark,[0,.49,.72],0,enclosure);
+  box('Rear_quiet_bulkhead',[1.18,.75,.014],dark,[0,.655,-.345],0,enclosure);
   for(const side of [-1,1]){
     fitSeatHardware({side,add,box,cylinder,line,alcantara,dark,satin,stitch});
     box('Wrapped_lower_door',[.035,.42,.91],black,[side*.706,.50,.16],.014,enclosure);
@@ -231,11 +235,33 @@ export function createLuxuryCabin({source}) {
     fitJeskoFootwell({side,add,alcantara,dark,carpet:black});
   }
   alcantara.side=DoubleSide;
-  fitJeskoEnclosure({add,line,alcantara,dark,enclosure});
+  fitJeskoEnclosure({add,black,enclosure});
+  fitHeadliner({add,canopy,alcantara,dark,black,stitch});
   fitPedals({add,satin,dark,carbon});
   fitConsoleTray({add,box,cylinder,carbon,dark,satin,black});
   if(selector)fitConsoleSelector({add,black,satin,dark,carbon});
-  fitCabinMirror({add,materials,black,carbon,dark,satin});
+  const mirror=fitCabinMirror({add,materials,black,carbon,dark,satin});
+  // Replace the two connected glass islands only. One wide rear view
+  // supplies all three mirrors and the UVs implement the lateral reversal.
+  const housings=sourceMeshes.find(m=>m.material.name==='Carbon.003');
+  if(housings){
+    const scan=inspectInteriorComponents(housings);
+    const lenses=scan.parts.filter(p=>p.indices.length===168&&p.min[1]>.87&&p.max[1]<1.01&&
+      p.min[2]>.31&&p.max[2]<.41&&(p.min[0]>.99||p.max[0]<-.99));
+    excludeStaticFaces(housings,lenses);
+    for(const part of lenses){
+      const g=extractInteriorSurface(scan.geometry,{indices:part.indices,offset:0});
+      const p=g.attributes.position,uv=g.attributes.uv;
+      const cx=(part.min[0]+part.max[0])/2;
+      for(let i=0;i<p.count;i++){
+        const x=(p.getX(i)-cx)/(part.max[0]-part.min[0]);
+        const y=(p.getY(i)-part.min[1])/(part.max[1]-part.min[1]);
+        uv.setXY(i,.5+Math.sign(cx)*.31+x*.375,.06+y*.88);
+      }
+      add('Side_mirror_glass',g,mirror);
+    }
+    scan.geometry.dispose();
+  }
   cylinder('Drive_mode_knurled_dial',.022,.013,satin,[0,.555,.094],'y',trim,36);
   cylinder('Drive_mode_matte_center',.016,.014,dark,[0,.557,.094],'y',trim,28);
   for(let i=0;i<16;i++){const a=i/16*Math.PI*2;line('Drive_dial_knurl',[[Math.cos(a)*.022,.55,.094+Math.sin(a)*.022],[Math.cos(a)*.022,.561,.094+Math.sin(a)*.022]],.00045,dark);}
@@ -263,8 +289,13 @@ export function createLuxuryCabin({source}) {
     if(mesh.material===crestMaterial)mesh.renderOrder=1;
   }
   trim.traverse(setTrimFlags);wheel.traverse(setTrimFlags);
-  enclosure.traverse(mesh=>{if(mesh.isMesh){mesh.castShadow=false;mesh.receiveShadow=false;mesh.userData.enclosure=true;}});
-  group.add(upholstery,trim,enclosure,wheel);
+  // Keep the roof visible through the glass on both sides of the camera
+  // transition. Only the lower sightline blockers switch with cabin mode.
+  batchStatic(canopy,geometries);
+  for(const lining of [enclosure,canopy]){
+    lining.traverse(mesh=>{if(mesh.isMesh){mesh.castShadow=false;mesh.receiveShadow=false;mesh.userData.enclosure=true;}});
+  }
+  group.add(upholstery,trim,enclosure,canopy,wheel);
   group.updateMatrixWorld(true);
   for(const [mesh,,filtered] of indexChanges)mesh.geometry=filtered;
   let bakedOcclusion=false;
@@ -274,7 +305,7 @@ export function createLuxuryCabin({source}) {
   const lights=[new PointLight(0xf4f3ed,.19,1.5,2),new PointLight(0xf1f2ee,.09,1.3,2)];
   lights[0].position.set(.525,.826,.126);lights[1].position.set(-.49,.87,.16);group.add(...lights);
   let triangles=0,meshCount=0;group.traverse(mesh=>{if(mesh.isMesh){meshCount++;triangles+=(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3;}});
-  return {group,enclosure,eye:CABIN_EYE,target:CABIN_TARGET,ready:Promise.all([ready,Promise.allSettled(mapJobs)]),
+  return {group,enclosure,mirror,eye:CABIN_EYE,target:CABIN_TARGET,ready:Promise.all([ready,Promise.allSettled(mapJobs)]),
     stats:{custom:true,sourceFitted:true,authoredParts:parts,meshCount,triangles,palette:CABIN_PALETTE,seatCount:seats.length,sourceParts:fitted,cameraAvailable:true,verified:false,
       get bakedOcclusion(){return bakedOcclusion;},get materialMapsReady(){return !!(black.normalMap&&seatInsert.normalMap&&alcantara.normalMap&&carbon.normalMap);},
       surfaceDetail:'Smoothed additive upholstery, perforation, leather grain, carbon weave, brushed metal',logoSource:'/assets/brands/koenigsegg-shield.png',badgeFits,dashboard:dashboard.stats,get logoLoaded(){return logoLoaded;},get clusterUpdates(){return dashboard.clusterUpdates;}},
