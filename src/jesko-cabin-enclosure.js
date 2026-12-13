@@ -1,6 +1,7 @@
 import {geometry} from './geometry-utils.js';
 import {finishUpholstery} from './cabin-surfaces.js';
 import {St as Attribute} from './vendor/three.js';
+import {shell} from './jesko-coachwork.js';
 
 function liner(add,name,positions,indices,material,parent,repeat=.065){
   const mesh=geometry(positions,indices);
@@ -96,6 +97,36 @@ export function fitJeskoEnclosure({add,line,alcantara,dark,enclosure}){
     ];
     const order=[0,1,3,0,3,4,1,2,3,0,6,1,1,6,5];
     liner(add,'Closed_sill_and_wheelhouse',kick,side<0?order:[...order].reverse(),alcantara,enclosure);
+  }
+}
+
+export function fitPedals({add,satin,dark,carbon}){
+  // Driver footwell only. The backs of the casting and pivot meet the
+  // firewall and the rubber tread sits proud of the brushed aluminium.
+  for(const [x,y,z,w,h,tilt,n] of [
+    [.580,.357,.624,.074,.163,.46,5], // dead pedal
+    [.429,.385,.627,.101,.070,.37,3],
+    [.278,.357,.637,.058,.142,.35,5],
+  ]){
+    const center=[x,y,z],angle=[tilt,0,0];
+    add('Pedal_mount',shell([[w*.4,h*.7,.137,.074],[w*.5,h*.6,.065,.042],[w*.7,h*.8,.013]],
+      {segments:12,cap:true}),dark,center,angle);
+    if(x<.5){
+      add('Pedal_lever',shell([[.024,.17,.085,.085],[.018,.156,.067,.085]],
+        {segments:10,cap:true}),carbon,center,angle);
+    }
+    add('Pedal_isolator',shell([[w,h,.015],[w,h,.004],[w-.005,h-.005,0]],
+      {segments:16,cap:true}),dark,center,angle);
+    add('Brushed_pedal_frame',shell([[w-.006,h-.006,0],[w-.011,h-.011,-.003]],
+      {segments:16}),satin,center,angle);
+    add('Carbon_pedal_plate',shell([[w-.011,h-.011,-.003]],{segments:16,cap:true}),carbon,center,angle);
+    for(let i=0;i<n;i++){
+      const row=((i+.5)/n-.5)*(h-.018);
+      add('Grip_bar_lip',shell([[w-.019,.009,-.003,row],[w-.022,.006,-.0045,row]],
+        {segments:8}),satin,center,angle);
+      add('Anti_slip_tread',shell([[w-.022,.006,-.0045,row],[w-.024,.005,-.006,row]],
+        {segments:8,cap:true}),dark,center,angle);
+    }
   }
 }
 

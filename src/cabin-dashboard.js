@@ -3,9 +3,11 @@ import {zt as Group,St as Attribute,Dn as Basic,Pt as Standard} from './vendor/t
 import {extractInteriorSurface,sampleCabinFront,fitRoundedSurfaceGraphic,clipInteriorSurface} from './cabin-fit.js';
 import {finishUpholstery} from './cabin-surfaces.js';
 import {extrudePolygon,geometry} from './geometry-utils.js';
+import {drawFasciaScript,fitPassengerFascia} from './jesko-fascia.js';
+import {fitInstruments} from './jesko-instruments.js';
 import {shell as roundedShell,fitRearPanel} from './jesko-coachwork.js';
 
-export function createCabinDashboard({scan,add,texture,materials,mats}){
+export function createCabinDashboard({scan,clusterPart,add,texture,materials,mats}){
   const {black,alcantara,carbon,satin,dark,leather}=mats;
   const sourceShell=scan.parts.find(p=>p.min[0]<-.9&&p.max[0]>.9&&p.min[2]<-.4),shell={...sourceShell,indices:[]};
   const sourcePositions=scan.geometry.attributes.position;
@@ -48,10 +50,31 @@ export function createCabinDashboard({scan,add,texture,materials,mats}){
   if(seal)dashboardBand('Windshield_base_gasket',.745,.82,black,-.701,.701,seal,.96,1.477);
   dashboardBand('Fitted_carbon_dashboard_sweep',.687,.737,carbon);
   dashboardBand('Fitted_graphite_lower_dashboard',.642,.687,black);
-  for(const side of [-1,1]){
+  // Wrap the lower panel around the steering column and roll its bottom
+  // edge back into the source footwell. Keep the centre clear of the pedals.
+  const knee=[],kneeFaces=[],lowerLip=[];
+  for(let i=0;i<=24;i++){
+    const t=i/24,x=.14+.516*t;
+    const roll=Math.min(1,Math.sin(Math.PI*t)*7);
+    const low=.617-.05*Math.sin(t*Math.PI);
+    const profile=[[.689,.002],[.672,.011],[low+.026,.017],[low+.009,.016],
+      [low,.010],[low-.007,.012],[low-.013,.003]];
+    for(const [j,[y,depth]] of profile.entries()){
+      const hit=sampleCabinFront(scan.geometry,sourceShell,x,y);
+      if(!hit)throw new Error('Missing Jesko lower dashboard');
+      knee.push(x,y,hit.point[2]-.002-depth*roll);
+      if(!i||!j)continue;
+      const a=i*profile.length+j,b=a-profile.length;
+      (j<5?kneeFaces:lowerLip).push(b-1,a-1,b,b,a-1,a);
+    }
+  }
+  add('Tailored_knee_bolster',finishUpholstery(geometry(knee,kneeFaces),{tile:.066,smooth:false}),alcantara);
+  add('Lower_dash_return',geometry(knee,lowerLip),carbon);
+  // Driver-side lower return, clear of the steering column.
+  {
     const rail=[],faces=[];
     for(let i=0;i<=20;i++){
-      const t=i/20,x=side*(.111+.592*t),y=.727+.011*t*t;
+      const t=i/20,x=.111+.592*t,y=.727+.011*t*t;
       const p=point(x,y);if(!p)continue;
       const a=rail.length/3;
       rail.push(x,y+.009,p[2]-.0012,x,y+.003,p[2]-.012,
@@ -61,37 +84,14 @@ export function createCabinDashboard({scan,add,texture,materials,mats}){
         faces.push(j-4,j,j-3,j-3,j,j+1);
       }
     }
-    if(side<0)faces.reverse();
     add('Layered_fascia_undercut',geometry(rail,faces),carbon);
   }
-  // A wrapped brow with rolled ends and a milled insert follows the full
-  // curved passenger face. Every section uses the sampled base depth.
-  const brow=[],band=[],reveal=[],browFaces=[],bandFaces=[];
-  for(let i=0;i<=36;i++){
-    const t=i/36, x=-.657+.55*t;
-    const taper=Math.min(1,Math.sin(t*Math.PI)*5.5);
-    const y=.717+.012*(1-t)**2-.012*t**5;
-    const contact=point(x,y);
-    if(!contact)continue;
-    const z=contact[2]-.007, top=y+.013*taper;
-    const b=brow.length/3, j=band.length/3;
-    brow.push(x,top+.001,z+.008,x,top,z-.006,x,y,z-.011,x,y-.005*taper,z+.002);
-    band.push(x,top,z-.007,x,top-.004*taper,z-.009);
-    reveal.push(x,top-.004*taper,z-.009,x,top-.006*taper,z-.010);
-    if(b){
-      for(let k=0;k<3;k++)browFaces.push(b-4+k,b+k,b-3+k,b-3+k,b+k,b+1+k);
-      bandFaces.push(j-2,j,j-1,j-1,j,j+1);
-    }
-  }
-  add('Passenger_swept_brow',geometry(brow,browFaces),carbon);
-  add('Fascia_machined_highlight',geometry(band,bandFaces),satin);
-  add('Fascia_underlip',geometry(reveal,bandFaces),dark);
   // A single atlas keeps the fascia script and all three etched climate
   // faces in one static draw. Each dial has its own scale and index.
   const instrumentMap=texture(384,256,c=>{
     c.textAlign='center';
-    c.fillStyle='#dcdedb';c.font='italic 600 51px sans-serif';
-    c.fillText('J E S K O',192,50);
+    drawFasciaScript(c);
+    c.fillStyle='#dcdedb';
     c.font='600 32px sans-serif';
     c.fillText('K O E N I G S E G G',192,235);
     for(let dial=0;dial<3;dial++){
@@ -113,12 +113,7 @@ export function createCabinDashboard({scan,add,texture,materials,mats}){
   });
   const marking=new Basic({name:'Jesko_etched_fascia',map:instrumentMap,alphaTest:.32,toneMapped:false});
   materials.add(marking);
-  const script=fitRoundedSurfaceGraphic(scan.geometry,shell,{
-    center:[-.267,.766],width:.138,height:.026,radius:.002,offset:.003,columns:18,rows:4,
-  });
-  const lettering=script.attributes.uv;
-  for(let i=0;i<lettering.count;i++)lettering.setY(i,(3+lettering.getY(i))/4);
-  add('Passenger_fascia_script',script,marking);
+  fitPassengerFascia({add,point,marking,...mats});
 
   // Each vent follows its original, independently measured outlet position.
   const vents=scan.parts.filter(p=>p.indices.length/3===712&&p.min[1]>.75&&p.max[1]<.93&&p.min[2]>.58&&p.max[2]<.77);
@@ -161,7 +156,7 @@ export function createCabinDashboard({scan,add,texture,materials,mats}){
     const cut=outer?.033:.038;
     for(const dy of [-.010,.010]){
       const vane=extrudePolygon([[-cut,0],[-cut+.003,.002],[cut-.003,.002],[cut,0]],.003);
-      add('Recessed_vent_vane',vane,dark,[location[0],location[1]+dy,location[2]-.008+dy*.17],tilt);
+      add('Recessed_vent_vane',vane,satin,[location[0],location[1]+dy,location[2]-.008+dy*.17],tilt);
     }
     const paddle=roundedShell([[.026,.009,0],[.023,.006,-.004]],{segments:12,cap:true});
     add('Airflow_thumb_tab',paddle,satin,[location[0],location[1],location[2]-.009],tilt);
@@ -172,41 +167,8 @@ export function createCabinDashboard({scan,add,texture,materials,mats}){
     add('Flush_speaker_perforations',face,grille,[side*.668,.413,.47],[0,side*Math.PI/2,0]);
   }
 
-  const clusterPart=scan.parts.find(p=>p.min[0]>.22&&p.max[0]<.60&&p.min[1]>.73&&p.max[1]>.91&&p.min[2]>.55&&p.max[2]>.8);
-  add('Fitted_driver_cluster_housing',finishUpholstery(extractInteriorSurface(scan.geometry,{indices:clusterPart.indices,offset:.0011})),carbon);
-  const cluster=texture(1024,512,()=>{});
-  const clusterMaterial=new Basic({name:'Luxury_Digital_driver_cluster_pixels',map:cluster,color:cluster?'#fff':'#111820',toneMapped:false});materials.add(clusterMaterial);
-  add('Fitted_driver_cluster_screen',fitRoundedSurfaceGraphic(scan.geometry,clusterPart,{center:[(clusterPart.min[0]+clusterPart.max[0])/2,.831],width:.302,height:.142,radius:.042,offset:.0028}),clusterMaterial);
-  let lastKey='',lastAt=-Infinity,updates=0;
-  function paintCluster(speed=68,rpm=3000,gear=1,now=0){
-    if(!cluster)return;const key=`${Math.round(speed)}:${Math.floor(rpm/250)}:${gear}`;
-    if(key===lastKey||now-lastAt<125)return;lastKey=key;lastAt=now;updates++;
-    const c=cluster.image.getContext('2d');c.fillStyle='#04070a';c.fillRect(0,0,1024,512);
-    const gradient=c.createRadialGradient(512,230,36,512,236,425);
-    gradient.addColorStop(0,'#1c2530');gradient.addColorStop(.6,'#090d12');gradient.addColorStop(1,'#030609');
-    c.fillStyle=gradient;c.fillRect(0,0,1024,512);
-    c.textAlign='center';c.lineCap='butt';
-    for(const [r,width,color] of [[202,3,'#bbc9d3'],[210,2,'#44515c'],[180,1,'#607483']]){
-      c.beginPath();c.arc(512,262,r,.85*Math.PI,2.15*Math.PI);
-      c.lineWidth=width;c.strokeStyle=color;c.stroke();
-    }
-    for(let i=0;i<48;i++){
-      const a=Math.PI*(.91+i/47*1.18),radius=i%6===0?169:179;
-      c.strokeStyle=i/48<rpm/8500?(i>38?'#ffd18a':'#d9e6ed'):'#34434f';
-      c.lineWidth=i%6===0?7:4;
-      c.beginPath();c.moveTo(512+Math.cos(a)*radius,262+Math.sin(a)*radius);
-      c.lineTo(512+Math.cos(a)*195,262+Math.sin(a)*195);c.stroke();
-    }
-    c.fillStyle='#f5f5f1';c.font='600 129px sans-serif';
-    c.fillText(String(Math.round(speed)),512,277);
-    c.fillStyle='#c4cdd1';c.font='600 22px sans-serif';c.fillText('KM/H',512,311);
-    c.font='600 22px sans-serif';c.fillText('GEAR',230,209);c.fillText('RPM × 1000',790,209);
-    c.fillStyle='#fff0cb';c.font='600 62px sans-serif';
-    c.fillText(String(gear),230,278);c.fillText((rpm/1000).toFixed(1),790,278);
-    c.fillStyle='#aebccd';c.font='18px sans-serif';c.fillText('K O E N I G S E G G',512,414);
-    cluster.needsUpdate=true;
-  }
-  paintCluster();
+  const instruments=fitInstruments({part:clusterPart,add,texture,materials,carbon,dark,satin});
+  const {paintCluster}=instruments;
 
   // Sculpt one centre-stack shell around the source console. Its upper profile
   // recedes around the original rotary controls instead of adding two cylinders.
@@ -361,5 +323,5 @@ export function createCabinDashboard({scan,add,texture,materials,mats}){
     for(let i=0;i<dialUV.count;i++)dialUV.setXY(i,(index+dialUV.getX(i))/3,.25+.5*dialUV.getY(i));
     add('Source_fitted_climate_matte_face',face,marking);
   }
-  return {screen,paintCluster,get clusterUpdates(){return updates;},stats:{integrated:true,sourceCluster:true,ventCount:vents.length,sourceRotaries:knobParts.length}};
+  return {screen,paintCluster,get clusterUpdates(){return instruments.updates;},stats:{integrated:true,sourceCluster:true,ventCount:vents.length,sourceRotaries:knobParts.length}};
 }

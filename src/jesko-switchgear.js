@@ -1,34 +1,8 @@
 import { di as Plane, Dn as Basic } from './vendor/three.js';
 import { extrudePolygon,geometry } from './geometry-utils.js';
 import {shell} from './jesko-coachwork.js';
-import {sampleCabinFront} from './cabin-fit.js';
+import {fitJeskoWheel} from './jesko-wheel.js';
 import {finishUpholstery} from './cabin-surfaces.js';
-
-export function fitWheelBezel({scan,hub,addWheel,satin,dark}){
-  // A two-step reveal recessed into the existing airbag. Sample the hub at
-  // each station instead of placing a flat ring over the curved shield.
-  const limits={minZ:hub.min[2]-.001,maxZ:.475};
-  const steps=48;
-  function bezel(name,profile,material){
-    const pos=[],indices=[];
-    for(const [row,[r,lift]] of profile.entries()){
-      for(let i=0;i<steps;i++){
-        const a=i*2*Math.PI/steps;
-        const x=.407+Math.cos(a)*r,y=.768+Math.sin(a)*r;
-        const p=sampleCabinFront(scan.geometry,hub,x,y,limits);
-        if(!p)return;
-        pos.push(x,y,p.point[2]-lift);
-        if(row){
-          const j=row*steps+i,k=row*steps+(i+1)%steps;
-          indices.push(j-steps,k-steps,j,j,k-steps,k);
-        }
-      }
-    }
-    addWheel(name,geometry(pos,indices),material);
-  }
-  bezel('Hub_recess',[[.042,.00065],[.049,.0016],[.053,.0008]],dark);
-  bezel('Hub_machined_annulus',[[.044,.0019],[.046,.0034],[.048,.0023]],satin);
-}
 
 // Door sections are inboard cross sections of a padded rail, lofted along
 // its length. Rounded shoulders taper back into the original door card.
@@ -129,16 +103,16 @@ export function fitConsoleTray({add,box,cylinder,carbon,dark,satin,black}){
   box('Tunnel_control_deck',[.178,.018,.113],carbon,[0,top-.009,.1135],.005);
 }
 
-// Both spoke pods sit on the measured front faces of the supplied wheel.
-// The slight depth difference compensates for the wheel's yaw in the import.
-export function fitJeskoSwitchgear({add,addWheel,texture,materials,black,carbon,satin,dark}) {
-  const legends = ['+', '−', 'OK', 'AUTO', 'A/C', 'MAX', 'MODE', 'R', 'N', 'D', 'P', 'DRIVE'];
+export function fitJeskoSwitchgear({add,addWheel,texture,materials,black,carbon,satin,dark,grip,stitch}) {
+  const legends = ['+', '−', 'OK', 'AUTO', 'A/C', 'MAX', 'MODE', 'R', 'N', 'D', 'P', 'DRIVE', 'JESKO', 'AIRBAG'];
   const atlas = texture(512, 256, ctx => {
     ctx.fillStyle = '#e8e5df';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     legends.forEach((label, i) => {
-      ctx.font = label.length === 1 ? 'bold 46px sans-serif' : '600 33px sans-serif';
+      if(label==='AIRBAG')ctx.fillStyle='#88898c';
+      ctx.font = label==='JESKO'?'italic 700 32px sans-serif':label.length === 1 ? 'bold 46px sans-serif' : '600 33px sans-serif';
+      if(label==='AIRBAG')ctx.font='600 27px sans-serif';
       ctx.fillText(label, (i % 4 + .5) * 128, (Math.floor(i / 4) + .5) * 64);
     });
   });
@@ -166,16 +140,6 @@ export function fitJeskoSwitchgear({add,addWheel,texture,materials,black,carbon,
     geometry.computeVertexNormals();
     return mount(name,geometry,material,position,[tilt,0,0]);
   }
-  function thumbRoller(x,y,z){
-    const vertices=[],indices=[],teeth=14,steps=teeth*2;
-    for(let i=0;i<steps;i++){
-      const a=i/steps*Math.PI*2,r=i%2?.0065:.008;
-      for(const end of [-1,1])vertices.push(end*.014,Math.cos(a)*r,Math.sin(a)*r);
-      const j=i*2,k=(j+2)%(steps*2);
-      indices.push(j,k,j+1,j+1,k,k+1);
-    }
-    addWheel('Fluted_thumb_roller',geometry(vertices,indices),satin,[x,y,z]);
-  }
   function pocket(name,width,height,x,y,z,tilt,mount=add) {
     const outline=[[-1,-.62],[-.79,-1],[.79,-1],[1,-.62],[1,.62],[.79,1],[-.79,1],[-1,.62]];
     const positions=[],indices=[];
@@ -189,42 +153,9 @@ export function fitJeskoSwitchgear({add,addWheel,texture,materials,black,carbon,
     }
     mount(name,geometry(positions,indices),carbon,[x,y,z],[tilt,0,0]);
   }
-  // Structural lower spoke closes into the wheel boss just below the shield.
-  // A broad shoulder and chamfered rails give the tapered spoke a solid section.
-  const spoke=[[-.053,.753],[-.048,.709],[-.019,.641],[.021,.641],[.047,.709],[.053,.753],
-    [.033,.741],[.017,.732],[0,.729],[-.017,.732],[-.033,.741]];
-  const reinforcement=extrudePolygon(spoke,.018);
-  const beam=reinforcement.attributes.position;
-  for(let i=0;i<beam.count;i++){
-    const y=beam.getY(i);
-    beam.setXYZ(i,beam.getX(i)+.405,y,beam.getZ(i)+.381+(y-.64)*.24);
-  }
-  reinforcement.computeVertexNormals();
-  addWheel('Sculpted_lower_wheel_spoke',reinforcement,carbon);
+  fitJeskoWheel({add,addWheel,carbon,black,grip,satin,dark,stitch,print});
   print('DRIVE',.027,.015,[0,.5644,.094],Math.PI/2);
   plate('Mode_dial_index',.003,.004,.001,.00055,satin,[0,.564,.106],Math.PI/2);
-  for(const side of [-1,1]) {
-    // Machined chamfers on the lower spoke, following the inner shoulder
-    // of the existing tapered carbon beam up to the hub.
-    const rail=[],bevel=[];
-    for(const [width,y] of [[.018,.649],[.028,.672],[.043,.709],[.048,.741]]){
-      const x=.405+side*width,z=.372+(y-.64)*.24;
-      const i=rail.length/3;
-      rail.push(x,y,z-.0004,x-side*.0035,y,z-.0016);
-      if(i)bevel.push(i-2,i,i-1,i-1,i,i+1);
-    }
-    addWheel('Carbon_spoke_chamfer',geometry(rail,side<0?bevel:bevel.reverse()),satin);
-    const x=.405+side*.103, z=side<0?.416:.426, y=.786;
-    plate('Paddle_brushed_blade',.023,.098,.007,.008,satin,[x+side*.020,.801,z+.035],.15);
-    pocket('Deep_spoke_control_pocket',.087,.061,x,y,z-.003,.21,addWheel);
-    plate('Spoke_pocket_floor',.066,.042,.005,.007,dark,[x,y,z-.002],.21,addWheel);
-    thumbRoller(x,y+.008,z-.008);
-    print('−',.020,.014,[x+.023,y+.008,z-.008],.21,addWheel);
-    print('+',.020,.014,[x-.023,y+.008,z-.008],.21,addWheel);
-    plate('Lower_thumb_key',.046,.015,.007,.003,black,[x,y-.012,z-.007],.25,addWheel);
-    print(side<0?'OK':'MODE',.044,.016,[x,y-.012,z-.011],.25,addWheel);
-    print(side<0?'+':'−',.022,.018,[x+side*.020,.843,z+.037],.15);
-  }
   // The stack front lies on z=.427+(y-.49)*.36, below the touch display.
   const y=.521, z=.427+(y-.49)*.36;
   plate('Console_switch_floor',.178,.034,.006,.005,dark,[0,y,z-.008],.345);

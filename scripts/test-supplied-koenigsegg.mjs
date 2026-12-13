@@ -142,6 +142,34 @@ test('Cabin eye is clear of source surfaces and looks through the original winds
   }finally{vehicle.dispose();}
 });
 
+test('Full steering travel clears the road, primary instruments and original badge',async()=>{
+  const vehicle=prepareSuppliedKoenigsegg(await parse());
+  try{
+    vehicle.setCabinMode(true);
+    const eye=new Vector3(...CABIN_EYE),camera=new PerspectiveCamera(74,1440/900,.05,360);
+    camera.position.copy(eye);camera.lookAt(new Vector3(...CABIN_TARGET));camera.updateMatrixWorld(true);
+    const ray=new Raycaster();
+    function surface(x,y){
+      ray.setFromCamera(new Vector2(x/720-1,1-y/450),camera);
+      const first=ray.intersectObject(vehicle.group,true)[0];
+      assert.ok(first);
+      const vertex=first.faceIndex*3;
+      const part=first.object.userData.partRanges?.find(r=>vertex>=r.start&&vertex<r.start+r.count);
+      return part?.name??first.object.material.name;
+    }
+    for(const angle of [-1,-.6,-.3,0,.3,.6,1]){
+      vehicle.updateSteering(angle);vehicle.group.updateMatrixWorld(true);
+      assert.equal(surface(720,450),'Luxury_cabin_optical_view','windshield at '+angle);
+      for(const x of [641,715,785])assert.equal(surface(x,521),'Fitted_driver_cluster_screen','readout at '+angle);
+      assert.equal(surface(714,619),'Steering_surface_bound_official_shield');
+    }
+    assert.equal(surface(1278,580),'Passenger_fascia_script');
+    assert.equal(surface(1300,632),'Fascia_machined_highlight');
+    assert.equal(surface(1300,638),'Carbon_knee_return');
+    assert.equal(surface(1300,647),'Chalk_leather_fascia_inlay');
+  }finally{vehicle.dispose();}
+});
+
 test('Opaque additive lining blocks direct wheel sightlines without hiding any wheel or source glass',async()=>{
   const vehicle=prepareSuppliedKoenigsegg(await parse());
   try{
