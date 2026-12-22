@@ -930,7 +930,7 @@ function createVehicleStage({
   Ae();
   const J0 = Ox(f, i ? 70 : 120),
     D0 = kx(f, 12),
-    re = Bx(f, i ? 60 : 120),
+    re = Bx(f, i ? 56 : 104),
     k0 = new ae(0, 0),
     D = new ae(0, 0),
     R = (x0) => {
@@ -1435,7 +1435,7 @@ function createVehicleStage({
     const drawGap=(now-lastDraw)/1000;
     lastDraw=now;
     const frameStart=performance.now();
-    const x0 = Math.min(vt.getDelta(), 0.05);
+    const x0 = Math.min(vt.getDelta(), 0.08);
     if (
       ((h0 += x0),
       !je && Yt > 2 && Math.floor(h0 * 4) === Math.floor((h0 - x0) * 4))
@@ -1547,7 +1547,7 @@ function createVehicleStage({
       (re.material.uniforms.uSpeedFactor.value =
         0.7 + Z * 1.4 + l0 * 2.4 + nt * 1.6 + qi * .84 + gustStrength * 2.4),
       (re.material.uniforms.uOpacity.value = Math.min(
-        0.94,
+        0.92,
         te((Z-.065)/.09) * (.14 + gustStrength * .50 + l0 * .28 + Math.sin(Pe * Math.PI) * .28),
       )));
     for (let Zn = 0; Zn < (garageShowing?0:ze.length); Zn++)
