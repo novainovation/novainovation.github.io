@@ -169,6 +169,7 @@ function updateScrollProgress(r, e = 0) {
   const n = mapSceneProgress(r,scrollMaximum,scrollAnchors);
   if(walkCaption)walkCaption.style.opacity=String(Math.max(0,Math.min(1,(.84-n)/.025)));
   document.body.classList.toggle('cinema-active',n>.455&&n<.98);
+  document.body.classList.toggle('cinema-sprint',n>.58&&n<.985);
   if ((Yr && Yr.setScroll(n, e), zl)) {
     const i = Math.max(0, Math.min(1, 1 - Math.max(0, (n - 0.04) / 0.10)));
     Math.abs(i - z4) > 0.008 &&

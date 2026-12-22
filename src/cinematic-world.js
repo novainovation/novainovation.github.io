@@ -638,8 +638,9 @@ function buildShrub() {
 
 /** Soft midnight gradient sky dome so silhouettes read crisply instead of pitch black. */
 function buildSkyDome() {
-  const g = new CylinderGeometry(225, 225, 120, 32, 1, true);
-  g.translate(0, 52, 0);
+  // Tall enough to stay seamless under the wide sprint/departure lenses.
+  const g = new CylinderGeometry(225, 225, 260, 32, 1, true);
+  g.translate(0, 110, 0);
   const m = new ShaderMaterial({
     name: 'Midnight_sky_horizon',
     side: BACK_SIDE,
