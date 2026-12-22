@@ -1423,7 +1423,7 @@ function createVehicleStage({
       // and camera. Reuse the existing renderer at a lower idle draw rate.
       const outletVisible=Y.visible&&o0.group.visible&&S.position.z<Y.position.z-1.1;
       const idleGap=now-lastDraw;
-      if(lastNitro&&outletVisible&&!at&&idleGap>=1000/(i?12:18)){
+      if(lastNitro&&outletVisible&&idleGap>=1000/(i?12:18)){
         lastDraw=now;o0.update(Math.min(.12,idleGap/1000),lastNitro);
         const frameStart=performance.now();a.render(f,S);
         framesRendered++;nitroIdleDraws++;lastDrawCost=+(performance.now()-frameStart).toFixed(2);
@@ -1489,8 +1489,10 @@ function createVehicleStage({
       $n = Math.max(0, Math.min(1, 1 - (Z - 0.05) / 0.08)),
       Kn = 1 - $n;
     const qi = Math.sin(Pe * Math.PI) * 2.1,
-      za =
-        (at ? 2 : action.roadSpeed + Math.min(38, nt * 28)),
+      // Reduced motion suppresses camera/body shake, never the drive itself.
+      // The old `at ? 2` path made the car crawl at 2 u/s while the HUD read
+      // 300-480 km/h for anyone with Windows "Animation effects" disabled.
+      za = action.roadSpeed + Math.min(38, nt * 28) * (at ? 0.4 : 1),
       Ha = za * x0;
     _e += Ha;
       // Keep the asphalt tile (40 repeats / 380 m) and lane dashes (8 repeats /
@@ -1524,8 +1526,10 @@ function createVehicleStage({
     // Wind builds with actual road speed from the first exterior frame, not
     // only at the end of the sprint. At full VMAX the clamped value is exactly 1.
     const windBase=Math.min(1,Math.max(0,(action.roadSpeed-40)/100));
-    const gustStrength=at?0:Math.min(1,windBase+l0*.22+Math.sin(Pe*Math.PI)*.25);
-    re.mesh.visible=!at&&Z>.065&&action.visible;
+    // Wind is part of the core drive; keep it visible even when the OS asks
+    // for reduced motion (camera shake below is still switched off there).
+    const gustStrength=Math.min(1,windBase+l0*.22+Math.sin(Pe*Math.PI)*.25);
+    re.mesh.visible=Z>.065&&action.visible;
     re.material.uniforms.uStorm.value=gustStrength;
     (D.lerp(k0, Math.min(1, x0 * 8)),
       (J0.material.uniforms.uTime.value = h0),
@@ -1582,7 +1586,7 @@ function createVehicleStage({
        (J.intensity = Math.max(.00001,garageShowing?0:c0 * ut)),
        (tailSpillMat.opacity = Math.max(0,garageShowing||actualCabin?0:(0.26+action.runGain*.28)*ut)));
      q0.visible=_0.visible=!garageShowing;
-    const o3=!garageShowing&&!actualCabin&&!at&&action.visible&&ut>.02;
+    const o3=!garageShowing&&!actualCabin&&action.visible&&ut>.02;
     o0.group.visible=o3;
     if(o3){
       lastNitro={
@@ -1771,7 +1775,7 @@ function createVehicleStage({
     programCount:a.info.programs.length,
     dpr: h,
     mirrors:{frames:mirrorFrames,width:mirrorTarget.width,height:mirrorTarget.height},
-    targetFps,framesRendered,idlePaused,lastDrawCpuMs:lastDrawCost,shadersPrepared,garageView,
+    targetFps,framesRendered,idlePaused,reducedMotion:at,lastDrawCpuMs:lastDrawCost,shadersPrepared,garageView,
     tier: i ? "mobile" : o ? "low-desktop" : "desktop",quality,world:cinematicWorld.stats,exhaust:{...o0.stats,visible:o0.group.visible,idleDraws:nitroIdleDraws},shadow:{enabled:a.shadowMap.enabled,size:P.shadow.mapSize.x,light:P.position.toArray(),target:P.target.position.toArray(),normalBias:P.shadow.normalBias},
      modelError,
      garage:{...garageModels.getState(),visible:garageShowing,visibleVehicleId:truck?.stats.id||DEFAULT_VEHICLE_ID,
