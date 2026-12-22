@@ -25,8 +25,8 @@ export function sampleAction(progress) {
     distance,
     orbit: smooth01((p - 0.735) / 0.155),
     flight: 0,
-    roadSpeed: 32 + smooth01(p / 0.32) * 18 + transform * 24 + runGain * 34 + departure * 85,
-    speedKmh: Math.round(68 + p * 120 + transform * 85 + runGain * 95 + departure * 115),
+    roadSpeed: 56 + smooth01(p / 0.32) * 24 + transform * 28 + runGain * 44 + departure * 80,
+    speedKmh: Math.round(108 + p * 150 + transform * 120 + runGain * 125 + departure * 100),
     visible: p < 0.993,
   };
 }

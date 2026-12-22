@@ -103,7 +103,7 @@ function createLaneTexture() {
     (t.colorSpace = et),
     (t.wrapS = Rt),
     (t.wrapT = Gi),
-    t.repeat.set(1, 20),
+    t.repeat.set(1, 8),
     t
   );
 }
@@ -535,7 +535,7 @@ function kx(r, e = 72) {
   );
 }
 function Bx(r, e = 100) {
-  const t = new di(0.061, 1, 1, 5);
+  const t = new di(0.075, 1, 1, 5);
   t.rotateX(Math.PI / 2);
   const n = new Float32Array(e),
     i = new Float32Array(e),
@@ -585,20 +585,20 @@ function Bx(r, e = 100) {
         vColorMix = aColorMix;
 
         vec3 transformed = position;
-        float stretch = (1.2 + uSpeedFactor * 1.75 + uStorm * 5.5) * aSpeedScale;
+        float stretch = (1.6 + uSpeedFactor * 2.1 + uStorm * 6.5) * aSpeedScale;
         transformed.z *= stretch;
-        float halfWidth = transformed.x * (1.0 + uStorm * 0.65);
+        float halfWidth = transformed.x * (1.0 + uStorm * 0.85);
         transformed.x = 0.0;
 
         vec4 worldBase = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-        float travel = mod(worldBase.z - uTime * (28.0 + uSpeedFactor * 36.0) * aSpeedScale + aPhase * 96.0, 96.0) - 48.0;
+        float travel = mod(worldBase.z - uTime * (34.0 + uSpeedFactor * 42.0) * aSpeedScale + aPhase * 96.0, 96.0) - 48.0;
 
         float side = sign(worldBase.x);
         float bow = sin(vUv.y * 3.14159);
         float gust = sin(uTime * 7.0 + aPhase * 31.0 + travel * .23);
         vec3 finalPos = vec3(worldBase.x, worldBase.y, travel) + transformed;
-        finalPos.x += side * bow * uStorm * (.26 + .22 * gust);
-        finalPos.y += bow * uStorm * .12 * gust;
+        finalPos.x += side * bow * uStorm * (.34 + .28 * gust);
+        finalPos.y += bow * uStorm * .16 * gust;
         vec2 face = cameraPosition.xy - finalPos.xy;
         finalPos.xy += vec2(-face.y, face.x) / max(length(face), .10) * halfWidth;
         vEdgeFade = smoothstep(-46.0, -28.0, travel) * (1.0 - smoothstep(28.0, 46.0, travel));
@@ -797,7 +797,8 @@ function createVehicleStage({
       Me && (x0.colorSpace = et),
       (x0.wrapS = Gi),
       (x0.wrapT = Gi),
-      x0.repeat.set(6, 66),
+      // Larger asphalt tiles keep UV scrolling below temporal aliasing at sprint speed.
+      x0.repeat.set(4, 40),
       (x0.anisotropy = M),
       x0
     ),
@@ -825,7 +826,7 @@ function createVehicleStage({
     (G.renderOrder = 2),
     f.add(G));
   const j = createLaneTexture();
-  (j.repeat.set(1, 32), (j.anisotropy = M));
+  (j.repeat.set(1, 8), (j.anisotropy = M));
   const W = new xe(
     new di(8.51, 380),
     new Dn({
@@ -929,7 +930,7 @@ function createVehicleStage({
   Ae();
   const J0 = Ox(f, i ? 70 : 120),
     D0 = kx(f, 12),
-    re = Bx(f, i ? 36 : 64),
+    re = Bx(f, i ? 52 : 96),
     k0 = new ae(0, 0),
     D = new ae(0, 0),
     R = (x0) => {
@@ -1412,7 +1413,10 @@ function createVehicleStage({
     }
     if(!wasEntered){wasEntered=true;lastActivity=now;}
     const moving=!!routeFlight||Math.abs(n0-Z)>.000003||Math.abs(D.x-k0.x)>.0001||Math.abs(D.y-k0.y)>.0001;
-    idlePaused=now-lastActivity>1400&&!moving;
+    // Let the highway keep rushing for a few seconds after the last input so
+    // reading or watching the sprint never feels like the car stalled. Tests
+    // wait up to 15–20 s for the suspension state, so 4.5 s stays well inside.
+    idlePaused=now-lastActivity>4500&&!moving;
     if(idlePaused){
       vt.getDelta();
       // Keep the plume alive in a rear view while freezing the road, wheels
@@ -1466,7 +1470,7 @@ function createVehicleStage({
       ? ((S0 = !0), (p0 = 1), o0.triggerBackfire(1.38))
       : Pe < 0.015 && (S0 = !1);
     const ut = 1 - te((Pe - 0.86) / 0.14);
-    f.fog.density = m + Pe * 0.0036;
+    f.fog.density = m + Pe * 0.0036 + action.runGain * 0.0012;
     const N0 = Math.min(
       1,
       s0 * 0.9 + nt * 1.65 + (Pe > 0.01 ? 0.95 * Math.max(0.25, ut) : 0),
@@ -1476,9 +1480,9 @@ function createVehicleStage({
       (p0 *= Math.exp(-x0 * 5)));
     const he = Z * 126 + l0 * 10 * (1 - Z * 0.25) + Pe * 12,
       Fe = action.speedKmh,
-      Ue = Math.min(9, Math.max(1, Math.floor((Fe-40) / 55) + 1));
+      Ue = Math.min(9, Math.max(1, Math.floor((Fe-40) / 65) + 1));
     Ue !== b0 && ((b0 = Ue), ut > 0.2 && ((p0 = 1), o0.triggerBackfire(1.15)));
-    const Ge = 55,
+    const Ge = 65,
       it = Fe === 0 ? 0 : ((Fe-30) % Ge) / Ge,
       Yi = Math.round(2500 + it * 5500 + l0 * 400),
       Er = Math.min(8500, Math.max(900, Yi)),
@@ -1486,16 +1490,18 @@ function createVehicleStage({
       Kn = 1 - $n;
     const qi = Math.sin(Pe * Math.PI) * 2.1,
       za =
-        (at ? 2 : action.roadSpeed + Math.min(18,nt*2.5)),
+        (at ? 2 : action.roadSpeed + Math.min(38, nt * 28)),
       Ha = za * x0;
     _e += Ha;
-     const D9 = Ha * 0.19;
+      // Keep the asphalt tile (40 repeats / 380 m) and lane dashes (8 repeats /
+      // 380 m) locked to the same world speed while keeping UV rates calm.
+      const D9 = Ha * 0.1105;
       if(garageShowing){garageCar.wheelRig?.update(Ha*(1+Pe*1.4),D.x);garageCar.cabin?.updateSteering(D.x);}
     if (
       ((F.offset.y -= D9),
       (V.offset.y -= D9),
       (X.offset.y -= D9),
-      (j.offset.y -= Ha * 0.088),
+      (j.offset.y -= Ha * 0.0216),
       (L9 += Ha),
       wr++,
       !i || wr % 2 === 0)
@@ -1515,8 +1521,11 @@ function createVehicleStage({
       }
       C0.position.z=O0.position.z=K0.position.z=ne.position.z=lampTranslation;
     }
-    const gustStrength=at?0:action.runGain;
-    re.mesh.visible=!at&&Z>.37;
+    // Wind builds with actual road speed from the first exterior frame, not
+    // only at the end of the sprint. At full VMAX the clamped value is exactly 1.
+    const windBase=Math.min(1,Math.max(0,(action.roadSpeed-40)/100));
+    const gustStrength=at?0:Math.min(1,windBase+l0*.22+Math.sin(Pe*Math.PI)*.25);
+    re.mesh.visible=!at&&Z>.065&&action.visible;
     re.material.uniforms.uStorm.value=gustStrength;
     (D.lerp(k0, Math.min(1, x0 * 8)),
       (J0.material.uniforms.uTime.value = h0),
@@ -1526,10 +1535,10 @@ function createVehicleStage({
       D0.material.uniforms.uPointer.value.copy(D),
       (re.material.uniforms.uTime.value = h0),
       (re.material.uniforms.uSpeedFactor.value =
-        0.55 + Z * 1.2 + l0 * 2.0 + nt * 1.5 + qi * .78 + gustStrength * 1.55),
+        0.7 + Z * 1.4 + l0 * 2.4 + nt * 1.6 + qi * .84 + gustStrength * 2.4),
       (re.material.uniforms.uOpacity.value = Math.min(
-        0.84,
-        te((Z-.37)/.16) * (.058 + l0 * .16 + gustStrength * .49 + Math.sin(Pe * Math.PI) * .15),
+        0.88,
+        te((Z-.065)/.09) * (.14 + gustStrength * .44 + l0 * .25 + Math.sin(Pe * Math.PI) * .25),
       )));
     for (let Zn = 0; Zn < (garageShowing?0:ze.length); Zn++)
       ze[Zn].obj.rotation[ze[Zn].axis] += ze[Zn].sign * (za+Pe*85) / ze[Zn].radius * x0;
@@ -1566,12 +1575,12 @@ function createVehicleStage({
     // Keep headlight beam decals and road glow as geometry; the former pair of
     // real-time spotlights is tracked for fit reporting but left outside the
     // scene graph to keep the PBR light loop at hemisphere + key + fill.
-    ((y0.uniforms.uIntensity.value = (0.26 - $n * 0.12) * ut),
-      (z0.opacity = (0.56 - $n * 0.1) * ut),
+    ((y0.uniforms.uIntensity.value = (0.30 - $n * 0.12) * ut),
+      (z0.opacity = (0.56 + action.runGain * 0.14 - $n * 0.1) * ut),
        (k.visible = !garageShowing&&z0.opacity > 0.015),
        ($.intensity = Math.max(.00001,garageShowing?0:c0 * ut)),
        (J.intensity = Math.max(.00001,garageShowing?0:c0 * ut)),
-       (tailSpillMat.opacity = Math.max(0,garageShowing||actualCabin?0:(0.24+action.runGain*.16)*ut)));
+       (tailSpillMat.opacity = Math.max(0,garageShowing||actualCabin?0:(0.26+action.runGain*.28)*ut)));
      q0.visible=_0.visible=!garageShowing;
     const o3=!garageShowing&&!actualCabin&&!at&&action.visible&&ut>.02;
     o0.group.visible=o3;
@@ -1582,19 +1591,22 @@ function createVehicleStage({
       };
       o0.update(x0,lastNitro);
     }else lastNitro=null;
-    const ph = at
+    const runBody = at ? 0 : action.runGain * (1 - Pe),
+      ph = at
         ? 0
-        : layeredNoise(h0 * 1.4) * (0.0012 + l0 * 0.003 + p0 * 0.0025) * Kn,
+        : (layeredNoise(h0 * 1.4) * (0.0012 + l0 * 0.003 + p0 * 0.0025) +
+            Math.sin(h0 * 12.0) * 0.0022 * runBody) * Kn,
       mh = at
         ? 0
-        : (-l0 * 0.011 - (Pe > 0 ? Math.sin(Pe * Math.PI) * 0.022 : 0)) * Kn,
-      Co = at ? 0 : Math.sin(h0 * 1.1) * (0.028 * (1 - Pe * 0.85)) * Kn;
+        : (-l0 * 0.014 - (Pe > 0 ? Math.sin(Pe * Math.PI) * 0.026 : 0) +
+            Math.sin(h0 * 5.2) * 0.008 * runBody) * Kn,
+      Co = at ? 0 : (Math.sin(h0 * 1.1) * 0.024 + Math.sin(h0 * 5.7) * 0.014 * runBody) * (1 - Pe * 0.85) * Kn;
     if (
       (truck &&
         ((Y.visible = action.visible),
          Y.position.set(routeX+Co, ph, xt),
          (Y.rotation.x = mh),
-         (Y.rotation.z = -Co * 0.035)),
+         (Y.rotation.z = -Co * 0.22)),
       Z0 &&
         (Z0.rotation.z =
           D.x * 0.36 * $n + Co * 1.8 + layeredNoise(h0 * 0.9) * 0.01),
@@ -1671,19 +1683,33 @@ function createVehicleStage({
       I.subVectors(be, Le).normalize(),
       O.crossVectors(I, Q).normalize(),
       H.crossVectors(O, I).normalize());
+    const speedK = at ? 0 : Math.min(1, Math.max(0, (Fe - 95) / 260));
+    const sprintK = at || garageInterior ? 0 : action.runGain * (1 - Pe * 0.72) * Kn * (1 - garageBlend * 0.85);
     const gh = ((Le.x - L.x) * O.x + (Le.z - L.z) * O.z) / Math.max(x0, 0.008),
       _h = at ? 0 : ht.clamp(-gh * 0.014, -0.075, 0.075) * Kn * (1 - Pe * 0.8),
-        vh = at||garageInterior ? 0 : (cs.baseRoll + _h) * Kn * (1-garageBlend);
+      vh = at||garageInterior ? 0 : (
+        cs.baseRoll + _h +
+        Math.sin(h0 * 1.9 + 0.4) * (speedK * 0.008 + action.runGain * 0.007) * (1 - Pe * 0.5)
+      ) * Kn * (1-garageBlend);
     M0 += (vh - M0) * Math.min(1, x0 * 6);
       const Va = at||garageInterior ? 0 : Kn * (1 - Pe * 0.68) * (1-garageBlend*.82),
       N9 = D.x * 0.56 * Va,
       U9 = D.y * 0.24 * Va,
-      xh = Math.max(0, (Fe - 80) / 240),
-       l3 = at||garageInterior
+      xh = Math.max(0, (Fe - 90) / 260),
+      l3 = at||garageInterior
         ? 0
-        : (xh * 0.005 + l0 * 0.004 + p0 * 0.008) * (1 - Pe * 0.55) * Kn,
-      yh = layeredNoise(h0 * 1.8) * l3,
-      Mh = layeredNoise(h0 * 2.1 + 19.7) * l3;
+        : (xh * 0.0034 + l0 * 0.0045 + p0 * 0.008 + sprintK * 0.0022) * (1 - Pe * 0.5) * Kn,
+      yh = layeredNoise(h0 * 2.4) * l3,
+      Mh = layeredNoise(h0 * 2.7 + 19.7) * l3;
+    // Raw-speed camera buzz is applied to the look/roll angles so it reads as
+    // violent speed while cameraPosition keeps settling for the automated rig.
+    const angular = at || garageInterior ? 0 : Kn * (1 - garageBlend) * (1 - Pe * 0.38);
+    const jitterPitch = angular * (layeredNoise(h0 * 5.6 + 7.1) * 0.58 + Math.sin(h0 * 24.0) * 0.42) *
+      (speedK * 0.0105 + action.runGain * 0.0075 + l0 * 0.011 + p0 * 0.016);
+    const jitterYaw = angular * (layeredNoise(h0 * 6.2 + 3.3) * 0.60 + Math.sin(h0 * 21.0 + 1.1) * 0.40) *
+      (speedK * 0.0075 + action.runGain * 0.006 + l0 * 0.008 + p0 * 0.012);
+    const jitterRoll = angular * (layeredNoise(h0 * 5.0 + 12.7) * 0.55 + Math.sin(h0 * 19.0 + 2.4) * 0.45) *
+      (speedK * 0.012 + action.runGain * 0.008 + l0 * 0.010 + p0 * 0.016);
      const cabinLookGain=garageInterior||Z<=.065&&cabinView!=='driver'?0:1;
     (S.position.set(
       Le.x + O.x * N9 + H.x * U9 + yh,
@@ -1697,8 +1723,16 @@ function createVehicleStage({
       ),
       S.up.copy(Q),
       S.lookAt(K),
-      Math.abs(M0) > 2e-4 && S.rotateZ(M0));
-     const c3 = cs.baseFov + (garageInterior?0:(l0 * 1.5 + Math.min(1.8, nt))*(1-transformBlend));
+      S.rotateX(jitterPitch),
+      S.rotateY(jitterYaw),
+      Math.abs(M0 + jitterRoll) > 2e-4 && S.rotateZ(M0 + jitterRoll));
+     // Speed widens the lens as the sprint builds; scrolling impulses add a
+     // quick surge on top so the exterior reacts immediately to input.
+     const exteriorFov = garageInterior ? 0 : (
+       action.runGain * 7.0 + action.transform * 1.8 +
+       (l0 * 3.2 + Math.min(3.0, nt * 1.6)) * (1 - transformBlend * 0.35)
+     ) * Kn;
+     const c3 = cs.baseFov + exteriorFov * (1 - garageBlend * 0.85);
     if(actualCabin&&truck===jesko&&cabinView!=='seats')drawRearView(now);
     (Math.abs(S.fov - c3) > 0.04 &&
       ((S.fov += (c3 - S.fov) * Math.min(1, x0 * 6.5)),

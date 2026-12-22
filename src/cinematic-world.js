@@ -826,47 +826,82 @@ export function createCinematicWorld({ mobile = false, quality = { trees: 48, na
   const bldC = new InstancedMesh(steppedG, cityMatC, bldCountC);
   const beacons = new InstancedMesh(beaconG, beaconM, bldCountC);
 
+  // Each skyline batch streams along the road with actual travel distance,
+  // wrapping one row at a time at the far/fogged edge instead of sitting static
+  // (or jumping with scroll progress). Buildings keep their own identity.
+  const cityA = [], cityB = [], cityC = [];
   for (let i = 0; i < bldCountA; i++) {
     const side = i % 2 ? 1 : -1;
-    const h = 10 + hash(i * 5.3) * 26;
-    const w = 6 + hash(i * 3.1) * 5;
-    const d = 7 + hash(i * 7.9) * 6;
-    dummy.position.set(ROAD_CENTER + side * (36 + hash(i * 11.7) * 14), h / 2, -98 + Math.floor(i / 2) * 20);
-    dummy.rotation.set(0, 0, 0);
-    dummy.scale.set(w, h, d);
-    dummy.updateMatrix();
-    bldA.setMatrixAt(i, dummy.matrix);
+    cityA.push({
+      row: Math.floor(i / 2),
+      x: ROAD_CENTER + side * (36 + hash(i * 11.7) * 14),
+      y: (10 + hash(i * 5.3) * 26) / 2,
+      h: 10 + hash(i * 5.3) * 26,
+      w: 6 + hash(i * 3.1) * 5,
+      d: 7 + hash(i * 7.9) * 6,
+      rotY: 0,
+      jitter: (hash(i * 17.3 + 2.1) - 0.5) * 6,
+    });
   }
   for (let i = 0; i < bldCountB; i++) {
     const side = i % 2 ? -1 : 1;
     const h = 6 + hash(i * 4.7 + 19) * 15;
-    const w = 8 + hash(i * 2.9 + 11) * 7;
-    const d = 7 + hash(i * 6.3 + 5) * 6;
-    dummy.position.set(ROAD_CENTER + side * (29 + hash(i * 13.1) * 9), h / 2, -92 + Math.floor(i / 2) * 20);
-    dummy.rotation.set(0, 0, 0);
-    dummy.scale.set(w, h, d);
-    dummy.updateMatrix();
-    bldB.setMatrixAt(i, dummy.matrix);
+    cityB.push({
+      row: Math.floor(i / 2),
+      x: ROAD_CENTER + side * (29 + hash(i * 13.1) * 9),
+      y: h / 2,
+      h,
+      w: 8 + hash(i * 2.9 + 11) * 7,
+      d: 7 + hash(i * 6.3 + 5) * 6,
+      rotY: 0,
+      jitter: (hash(i * 19.1 + 7.7) - 0.5) * 6,
+    });
   }
   for (let i = 0; i < bldCountC; i++) {
     const side = i % 2 ? 1 : -1;
     const h = 24 + hash(i * 8.3 + 41) * 28;
-    const w = 8 + hash(i * 3.7 + 23) * 6;
-    const d = 8 + hash(i * 6.1 + 7) * 6;
-    const x = ROAD_CENTER + side * (50 + hash(i * 9.7) * 18);
-    const z = -96 + Math.floor(i / 2) * 28;
-    dummy.position.set(x, 0, z);
-    dummy.rotation.set(0, (i % 4) * Math.PI * 0.5, 0);
-    dummy.scale.set(w, h, d);
-    dummy.updateMatrix();
-    bldC.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(x, h + 0.35, z);
-    dummy.rotation.set(0, 0, 0);
-    dummy.scale.setScalar(1);
-    dummy.updateMatrix();
-    beacons.setMatrixAt(i, dummy.matrix);
+    cityC.push({
+      row: Math.floor(i / 2),
+      x: ROAD_CENTER + side * (50 + hash(i * 9.7) * 18),
+      y: 0,
+      h,
+      w: 8 + hash(i * 3.7 + 23) * 6,
+      d: 8 + hash(i * 6.1 + 7) * 6,
+      rotY: (i % 4) * Math.PI * 0.5,
+      jitter: (hash(i * 23.7 + 13.1) - 0.5) * 8,
+    });
   }
-  bldA.instanceMatrix.needsUpdate = bldB.instanceMatrix.needsUpdate = bldC.instanceMatrix.needsUpdate = beacons.instanceMatrix.needsUpdate = true;
+  const cityGroups = [
+    { defs: cityA, mesh: bldA, beacon: null, step: 24, rows: Math.ceil(bldCountA / 2), origin: 0 },
+    { defs: cityB, mesh: bldB, beacon: null, step: 24, rows: Math.ceil(bldCountB / 2), origin: 0 },
+    { defs: cityC, mesh: bldC, beacon: beacons, step: 30, rows: Math.ceil(bldCountC / 2), origin: 0 },
+  ];
+  for (const g of cityGroups) {
+    g.span = g.rows * g.step;
+    g.offset = Math.round(g.span * 0.52);
+  }
+  function placeCityGroup(g, origin) {
+    const { defs, mesh, beacon, step, span, offset } = g;
+    for (let i = 0; i < defs.length; i++) {
+      const b = defs[i];
+      const z = (((b.row * step + b.jitter - origin) % span) + span) % span - offset;
+      dummy.rotation.set(0, b.rotY, 0);
+      dummy.position.set(b.x, b.y, z);
+      dummy.scale.set(b.w, b.h, b.d);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+      if (beacon) {
+        dummy.position.set(b.x, b.h + 0.35, z);
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.setScalar(1);
+        dummy.updateMatrix();
+        beacon.setMatrixAt(i, dummy.matrix);
+      }
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+    if (beacon) beacon.instanceMatrix.needsUpdate = true;
+  }
+  for (const g of cityGroups) placeCityGroup(g, 0);
   bldA.frustumCulled = bldB.frustumCulled = bldC.frustumCulled = beacons.frustumCulled = false;
   group.add(bldA, bldB, bldC, beacons);
 
@@ -1149,9 +1184,16 @@ export function createCinematicWorld({ mobile = false, quality = { trees: 48, na
         sp.tMesh.position.z = sp.fMesh.position.z = sp.origin - travel;
       }
 
-      const cityShift = -(action.progress * 165) % 20;
-      bldA.position.z = bldB.position.z = cityShift;
-      bldC.position.z = beacons.position.z = -(action.progress * 110) % 28;
+      // Stream the skyline with the same road travel as the trees/lamps.
+      for (const g of cityGroups) {
+        const nextOrigin = Math.ceil(travel / g.step) * g.step;
+        if (nextOrigin !== g.origin) {
+          g.origin = nextOrigin;
+          placeCityGroup(g, g.origin);
+        }
+        g.mesh.position.z = g.origin - travel;
+        if (g.beacon) g.beacon.position.z = g.origin - travel;
+      }
     },
     dispose() {
       for (const g of ownedGeometry) g.dispose();

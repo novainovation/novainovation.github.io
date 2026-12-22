@@ -8,15 +8,15 @@ export const cameraKeyframes = [
   { p: 0.06,  pos: [.405,.97,-.005],      target: [.385,.948,3.1],    fov: 72 },
   { p: 0.08,  pos: [.51,.985,.06],        target: [.405,.948,2.5],    fov: 68 },
   { p: 0.11,  pos: [1.25,1.24,.40],      target: [0,.66,1.0],       fov: 62 },
-  { p: 0.135, pos: [2.6,1.45,3.4],       target: [0,.60,.5],        fov: 48 },
-  { p: 0.17,  pos: [0.0, 1.18, 6.55],    target: [0.0, 0.48, 0.0],   fov: 42 },
-  { p: 0.26,  pos: [6.1, 1.12, 0.15],    target: [0.0, 0.50, 0.0],   fov: 42 },
-  { p: 0.34,  pos: [-4.7, 1.12, -3.5],   target: [0.0, 0.50, 0.0],   fov: 43 },
-  { p: 0.42,  pos: [0.0, 1.18, -6.45],   target: [0.0, 0.50, 0.0],   fov: 42 },
-  { p: 0.48,  pos: [4.65, 1.20, -4.45],  target: [-0.30, 0.58, -0.2],fov: 44 },
-  { p: 0.575, pos: [5.05, 1.32, -3.45],  target: [-0.50, 0.62, -0.3],fov: 43 },
-  { p: 0.68,  pos: [4.85, 1.25, 4.75],   target: [-0.60, 0.64, 0.2], fov: 43 },
-  { p: 0.735, pos: [4.35, 1.20, 5.35],   target: [-0.60, 0.64, 0.2], fov: 44 },
+  { p: 0.135, pos: [2.6,1.45,3.4],       target: [0,.60,.5],        fov: 52 },
+  { p: 0.17,  pos: [0.0, 1.18, 6.55],    target: [0.0, 0.48, 0.0],   fov: 46 },
+  { p: 0.26,  pos: [6.1, 1.12, 0.15],    target: [0.0, 0.50, 0.0],   fov: 46 },
+  { p: 0.34,  pos: [-4.7, 1.12, -3.5],   target: [0.0, 0.50, 0.0],   fov: 47 },
+  { p: 0.42,  pos: [0.0, 1.18, -6.45],   target: [0.0, 0.50, 0.0],   fov: 46 },
+  { p: 0.48,  pos: [4.65, 1.20, -4.45],  target: [-0.30, 0.58, -0.2],fov: 48 },
+  { p: 0.575, pos: [5.05, 1.32, -3.45],  target: [-0.50, 0.62, -0.3],fov: 47 },
+  { p: 0.68,  pos: [4.85, 1.25, 4.75],   target: [-0.60, 0.64, 0.2], fov: 47 },
+  { p: 0.735, pos: [4.35, 1.20, 5.35],   target: [-0.60, 0.64, 0.2], fov: 48 },
 ];
 
 const position = new Vector3();
@@ -42,18 +42,21 @@ export function samplePrimeCamera(progress, { hudHidden = false, aspect = 16 / 9
     const orbit = action.orbit;
     const start = Math.atan2(4.35, 5.35);
     const angle = start + orbit * (Math.PI - 0.24 - start);
-    const radius = Math.hypot(4.35,5.35) - orbit * 0.65;
+    // Aggressive low chase: dip closer and lower mid-orbit (while staying
+    // exactly on the .735 keyframe at orbit = 0) so the car looms in the frame.
+    const arc = Math.sin(orbit * Math.PI);
+    const radius = Math.hypot(4.35,5.35) - orbit * 0.65 - arc * 0.50;
     position.set(
       Math.sin(angle) * radius,
-      1.20 + Math.sin(orbit * Math.PI) * 0.42,
+      1.20 + arc * (0.42 - action.runGain * 0.16),
       Math.cos(angle) * radius,
     );
     target.set(-0.60 * (1 - orbit), 0.64, 0.2);
     position.z += action.distance * 0.025;
     target.z += Math.min(28, action.distance * 0.28);
     target.y = 0.64 - action.departure * 0.18;
-    fov = 44 + Math.sin(orbit * Math.PI) * 3.5 + action.departure * 9;
-    roll = -Math.sin(orbit * Math.PI) * 0.022;
+    fov = 48 + arc * 4.2 + action.departure * 10;
+    roll = -arc * 0.028;
   }
   if (hudHidden && p > .14 && p < 0.735) target.x = 0;
   if (aspect < 1.4 && p > .16) fov += 6;
