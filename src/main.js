@@ -146,20 +146,16 @@ O4 &&
       (F4.textContent = "MỞ KHÓA XOAY MÀN HÌNH TRÊN MÁY & XOAY NGANG THIẾT BỊ"),
       showToast("Hãy mở khóa xoay màn hình và xoay ngang điện thoại"));
   });
-const Bi = oy
-  ? null
-  : new Lenis({
-      duration: 1.12,
-      easing: (r) => Math.min(1, 1.001 - Math.pow(2, -10 * r)),
-      smoothWheel: !0,
-    });
+// Use native wheel/touch scrolling. A custom JS scroll interpolator added
+// about a second of input latency and kept the animation ticker busy every
+// frame, which made the WebGL cinematic feel unresponsive on desktop.
+const Bi = null;
 ic = Bi;
-Bi && Bi.stop();
 let B4 = window.scrollY,
   hh = -1,
   z4 = -1;
 const walkCaption=document.querySelector('#sector-walk .cinema-caption');
-let scrollMaximum=1,scrollAnchors=[],scrollSyncFrame=0,scrollEndTimer=0;
+let scrollMaximum=1,scrollAnchors=[],scrollSyncFrame=0;
 function refreshScrollLayout(){
   scrollMaximum=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   scrollAnchors=sceneAnchors(scrollMaximum);
@@ -180,8 +176,6 @@ function updateScrollProgress(r, e = 0) {
       (zl.style.opacity = i.toFixed(3)),
       (zl.style.pointerEvents = i < 0.15 ? "none" : "auto"));
   }
-  document.body.classList.add('is-scrolling');clearTimeout(scrollEndTimer);
-  scrollEndTimer=setTimeout(()=>document.body.classList.remove('is-scrolling'),140);
 }
 Bi &&
   (Bi.on("scroll", ({ scroll: r, velocity: e }) => {

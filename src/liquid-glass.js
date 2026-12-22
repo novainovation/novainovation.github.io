@@ -31,12 +31,12 @@ export function initLiquidGlass() {
     el.classList.add('glass');
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
     if (reduced || el.classList.contains('stealth-bottom-bar')) return;
-    let raf = 0;
+    let raf = 0, pending = null, lastRx = 0, lastRy = 0;
     const reset = () => {
       if(raf){cancelAnimationFrame(raf);raf=0;}
+      pending = null;
+      if(lastRx || lastRy){el.style.setProperty('--glass-rx', '0deg');el.style.setProperty('--glass-ry', '0deg');lastRx = lastRy = 0;}
       el.style.setProperty('--glass-press', '0');
-      el.style.setProperty('--glass-rx', '0deg');
-      el.style.setProperty('--glass-ry', '0deg');
       active.delete(reset);
     };
     el.addEventListener('pointerdown', () => {
@@ -44,17 +44,20 @@ export function initLiquidGlass() {
       active.add(reset);
     }, { passive: true });
     el.addEventListener('pointermove', (e) => {
+      pending = e;
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
+        if (!pending) return;
         const rect = el.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        el.style.setProperty('--glass-px', `${(nx + 0.5) * 100}%`);
-        el.style.setProperty('--glass-py', `${(ny + 0.5) * 100}%`);
-        el.style.setProperty('--glass-rx', `${(-ny * 2.2).toFixed(2)}deg`);
-        el.style.setProperty('--glass-ry', `${(nx * 2.2).toFixed(2)}deg`);
+        const nx = (pending.clientX - rect.left) / rect.width - 0.5;
+        const ny = (pending.clientY - rect.top) / rect.height - 0.5;
+        const rx = Math.round(-ny * 2.2 * 100) / 100, ry = Math.round(nx * 2.2 * 100) / 100;
+        // Only write when the tilt actually changes; avoids style recalc on idle moves.
+        if (rx !== lastRx) { el.style.setProperty('--glass-rx', `${rx}deg`); lastRx = rx; }
+        if (ry !== lastRy) { el.style.setProperty('--glass-ry', `${ry}deg`); lastRy = ry; }
+        pending = null;
       });
     }, { passive: true });
     el.addEventListener('pointerleave', reset, { passive: true });

@@ -5,7 +5,7 @@ export function selectRenderQuality({mobile=false,cores=4,memory=4,gpu='' }={}){
   const low=mobile||cores<=4||memory<=4;
   return {
     name:mobile?'mobile':high?'high':low?'economy':'balanced',
-    targetFps:mobile?24:high?45:30,
+    targetFps:mobile?24:high?60:60,
     maxDpr:high?1.5:1,minDpr:mobile?.7:.75,
     maxPixels:mobile?1_048_576:high?3840*2160:low?1600*900:1920*1080,
     shadowSize:mobile?0:high?2048:low?512:1024,

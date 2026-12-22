@@ -67,8 +67,7 @@ function renderSections(root, profile) {
   <section class="sector sector-gaming sector-discord-profile" id="sector-02" data-nav-index="1" aria-labelledby="discord-profile-heading">
     <div class="shell"><article class="discord-profile glass">
       <picture class="discord-profile-banner">
-        <source media="(prefers-reduced-motion: reduce)" srcset="/assets/nova-profile/banner.webp">
-        <img src="/assets/nova-profile/banner.gif" alt="" width="800" height="282" loading="lazy" decoding="async">
+        <img src="/assets/nova-profile/banner.webp" alt="" width="800" height="282" loading="lazy" decoding="async">
       </picture>
       <div class="discord-profile-body">
         <div class="discord-profile-portrait-row">

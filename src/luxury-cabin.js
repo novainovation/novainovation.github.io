@@ -1,7 +1,7 @@
 /** Additive, source-fitted upholstery. No GLB buffers or source materials are edited. */
 import {zt as Group,xe as Mesh,Rn as Box,To as Cylinder,Ut as BufferGeometry,St as Attribute,
   Pt as Standard,dn as Physical,Dn as Basic,d4 as Curve,z as Vector3,
-  rr as PointLight,lt as DoubleSide,jc as TextureLoader} from './vendor/three.js';
+  lt as DoubleSide,jc as TextureLoader} from './vendor/three.js';
 import {batchStatic,canvasTexture} from './geometry-utils.js';
 import {inspectInteriorComponents,extractInteriorSurface,fitComponentGraphic,clipInteriorSurface} from './cabin-fit.js';
 import {finishUpholstery} from './cabin-surfaces.js';
@@ -55,11 +55,13 @@ export function createLuxuryCabin({source}) {
   // Constant depth bias only. Slope bias can pull a backing through the suede
   // topper at grazing angles from the passenger seat.
   const decal={polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-2};
-  const hide={...decal,specularIntensity:.34,envMapIntensity:.22};
-  const leather=material('Chalk_nappa',CABIN_PALETTE.nappa,.96,0,hide,true);
-  const black=material('Obsidian_nappa',CABIN_PALETTE.charcoal,.95,0,{...hide,side:DoubleSide},true);
-  const grip=material('Perforated_wheel_grip','#36373b',.90,0,{...hide,sheen:.26,sheenRoughness:.86,sheenColor:'#958f84'},true);
-  const seatInsert=material('Perforated_chalk_seat_insert',CABIN_PALETTE.nappa,.97,0,hide,true);
+  // Matte hide only needs Standard PBR (map/normal/roughness/AO); the physical
+  // sheen branch is reserved for Alcantara and the perforated wheel rim.
+  const hide={...decal,envMapIntensity:.22};
+  const leather=material('Chalk_nappa',CABIN_PALETTE.nappa,.96,0,hide);
+  const black=material('Obsidian_nappa',CABIN_PALETTE.charcoal,.95,0,{...hide,side:DoubleSide});
+  const grip=material('Perforated_wheel_grip','#36373b',.90,0,{...hide,specularIntensity:.34,sheen:.26,sheenRoughness:.86,sheenColor:'#958f84'},true);
+  const seatInsert=material('Perforated_chalk_seat_insert',CABIN_PALETTE.nappa,.97,0,hide);
   const alcantara=material('Soft_Alcantara','#343437',.99,0,{sheen:.34,sheenColor:'#8e8e8b',sheenRoughness:1,specularIntensity:.13,envMapIntensity:.14},true);
   const brushed=texture(128,64,c=>{
     for(let y=0;y<64;y++){const shade=175+(y*29)%62;c.fillStyle=`rgb(${shade},${shade},${shade})`;c.fillRect(0,y,128,1);}
@@ -302,17 +304,15 @@ export function createLuxuryCabin({source}) {
   if(typeof document!=='undefined')mapJobs.push(applyCabinOcclusion(group,texture)
     .then(applied=>{bakedOcclusion=applied;})
     .catch(error=>console.warn('Jesko cabin lighting:',error.message)));
-  const lights=[new PointLight(0xf4f3ed,.19,1.5,2),new PointLight(0xf1f2ee,.09,1.3,2)];
-  lights[0].position.set(.525,.826,.126);lights[1].position.set(-.49,.87,.16);group.add(...lights);
   let triangles=0,meshCount=0;group.traverse(mesh=>{if(mesh.isMesh){meshCount++;triangles+=(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3;}});
   return {group,enclosure,mirror,eye:CABIN_EYE,target:CABIN_TARGET,ready:Promise.all([ready,Promise.allSettled(mapJobs)]),
     stats:{custom:true,sourceFitted:true,authoredParts:parts,meshCount,triangles,palette:CABIN_PALETTE,seatCount:seats.length,sourceParts:fitted,cameraAvailable:true,verified:false,
       get bakedOcclusion(){return bakedOcclusion;},get materialMapsReady(){return !!(black.normalMap&&seatInsert.normalMap&&alcantara.normalMap&&carbon.normalMap);},
       surfaceDetail:'Smoothed additive upholstery, perforation, leather grain, carbon weave, brushed metal',logoSource:'/assets/brands/koenigsegg-shield.png',badgeFits,dashboard:dashboard.stats,get logoLoaded(){return logoLoaded;},get clusterUpdates(){return dashboard.clusterUpdates;}},
     update(speed,rpm,gear){if(cabinMode)dashboard.paintCluster(speed,rpm,gear,typeof performance!=='undefined'?performance.now():0);},
-    // Keep both light slots alive: intensity zero changes shader light counts and
-    // previously forced a multi-second compile on the first cabin exit.
-    setMode(inside){cabinMode=inside;enclosure.visible=inside;lights[0].intensity=inside ? .19 : .00001;lights[1].intensity=inside ? .09 : .00001;},
+    // Cabin fill is now folded into the shared hemisphere/key/fill rig so the
+    // scene keeps a constant, low light count with no selection-time variants.
+    setMode(inside){cabinMode=inside;enclosure.visible=inside;},
     setDetail(near){for(const screen of screens)screen.visible=near||cabinMode;},
     updateSteering(frontAngle){
       wheelAngle=frontAngle*5.2;

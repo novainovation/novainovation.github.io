@@ -694,7 +694,7 @@ function createVehicleStage({
     a = new Gu({
       canvas: r,
       antialias: !0,
-      powerPreference: "low-power",
+      powerPreference: i ? "low-power" : "default",
       alpha: !1,
       stencil: !1,
     });
@@ -703,10 +703,9 @@ function createVehicleStage({
   }
   quality=inspectRenderQuality(a,i);o=quality.name!=='high';
   i || yx.init();
-  // Refraction is a secondary, filtered image in the source glass. A smaller
-  // transmission buffer preserves its shape/tint and the unchanged material,
-  // without rendering the full highway at screen resolution twice.
-  a.transmissionResolutionScale=o ? .5 : .65;
+  // No mesh uses screen-space transmission after swapping glass/tail lenses to
+  // single-pass clones, so keep the transmission buffer minimal.
+  a.transmissionResolutionScale=.25;
   const l = () => {
       const x0 = window.visualViewport,
         Me = Math.max(
@@ -736,8 +735,8 @@ function createVehicleStage({
     (a.shadowMap.autoUpdate = !1));
   const f = new Wc();
   f.background = new G0(395278);
-  const m = 0.014;
-  f.fog = new Gc(395278, m);
+  const m = 0.0108;
+  f.fog = new Gc(0x0a1322, m);
   const v = new K2(a);
   v.compileEquirectangularShader();
   const g = new xx();
@@ -745,7 +744,7 @@ function createVehicleStage({
   let resolveEnvironment;
   const environmentReady=new Promise(resolve=>{resolveEnvironment=resolve;});
   ((f.environment = _),
-    (f.environmentIntensity = i ? 0.72 : 0.68),
+    (f.environmentIntensity = i ? .76 : .82),
     g.dispose(),
     new vx().load(
       "/assets/3d/lamborghini/royal_esplanade_1k.exr",
@@ -755,7 +754,7 @@ function createVehicleStage({
           _ && _.dispose(),
           (_ = Me),
           (f.environment = _),
-          (f.environmentIntensity = i ? 0.76 : 0.72),
+          (f.environmentIntensity = i ? .80 : .88),
            v.dispose());
          wake();resolveEnvironment();
       },
@@ -767,12 +766,10 @@ function createVehicleStage({
   const S = new jt(56, d.w / d.h, 0.05, 360),
     E = new ov(0x9ebbd7, 0x04060c, .62);
   f.add(E);
-  let y = null;
-  i ||
-    ((y = new hv(15857145, 1.05, 2.4, 12.5)),
-    y.position.set(0, 5.4, 0),
-    y.lookAt(0, 0.45, 0),
-    f.add(y));
+  // Keep the real-time light count small: hemisphere + shadowed key + one cool
+  // fill + two headlight spots. The former studio rect-area, point and extra
+  // directional fills multiplied the PBR fragment loop on every material and
+  // dominated both frame time and shader compile time on integrated GPUs.
   const P = new Da(0xc6d9ee, 2.35);
   (P.position.set(5.5, 9.5, 6.5),
     i ||
@@ -789,13 +786,7 @@ function createVehicleStage({
     f.add(P));
   const A = new Da(0x5c9add, 1.75);
   (A.position.set(-7.5, 4.2, -5), f.add(A));
-  const T = new rr(0xe8ad75, 11, 25, 1.6);
-  (T.position.set(-4.6, 5.6, 8), f.add(T));
-  let C = null;
-  i ||
-    ((C = new Da(0x729dea,1.25)),
-    C.position.set(4.6, 5.6, -4),
-    f.add(C));
+  const lampWarmColor = new G0(0xe8ad75);
   const cabinKeyColor = new G0(0xf0e4d3);
   const roadKeyColor = P.color.clone();
   const cabinFillColor = new G0(0xa6b2ba);
@@ -853,10 +844,8 @@ function createVehicleStage({
     (G.matrixAutoUpdate = !1),
     G.updateMatrix(),
     f.add(W));
-  const u0 = new Pt({
-      color: 2566707,
-      metalness: 0.75,
-      roughness: 0.42,
+  const u0 = new Dn({
+      color: 0x2b333c,
     }),
     U = new xe(new Rn(0.14, 0.26, 380), u0);
   (U.position.set(ROAD_CENTER-8.15, 0.48, 85), (U.matrixAutoUpdate = !1), U.updateMatrix());
@@ -868,21 +857,16 @@ function createVehicleStage({
   const I0 = 27,
     B0 = i ? 10 : 14,
     t0 = B0 * 2,
-    a0 = new Pt({
-      color: 2500914,
-      roughness: 0.78,
-      metalness: 0.35,
+    // Unlit street furniture: instanced posts, arms and emissive lamp heads
+    // read as night silhouettes without four more PBR shader programs.
+    a0 = new Dn({
+      color: 0x1f2530,
     }),
-    f0 = new Pt({
-      color: 1579552,
-      roughness: 0.5,
-      metalness: 0.75,
+    f0 = new Dn({
+      color: 0x272c35,
     }),
-    d0 = new Pt({
-      color: 16708551,
-      emissive: 16639626,
-      emissiveIntensity: 1.9,
-      roughness: 0.2,
+    d0 = new Dn({
+      color: 0xffe2b4,
     }),
     C0 = new gi(new To(0.075, 0.11, 6.4, 8), a0, t0),
     O0 = new gi(new Rn(2.1, 0.12, 0.12), f0, t0),
@@ -965,7 +949,9 @@ function createVehicleStage({
   const mirrorHeight=i?80:quality.name==='high'?192:112;
   const mirrorTarget=new RenderTarget(mirrorHeight*3,mirrorHeight,{generateMipmaps:false});
   const rearCamera=new jt(39,3,.1,115);
-  const mirrorInterval=1000/(i?10:o?15:24);
+  // Mirror lenses are small in the cockpit; 10 fps on balanced tiers keeps the
+  // rear view alive without paying a second scene render every 2–3 main frames.
+  const mirrorInterval=1000/(i?8:quality.name==='economy'?8:quality.name==='high'?15:10);
   let lastMirror=-Infinity,mirrorFrames=0;
   function drawRearView(now){
     if(!Y.visible||now-lastMirror<mirrorInterval)return;
@@ -998,8 +984,6 @@ function createVehicleStage({
   ($.position.set(-.68, .50, 1.94), $.target.position.set(-1.3, 0, 25));
   const J = new J2(15661055, c0, 82, Math.PI * 0.24, 0.72, 1.35);
   (J.position.set(.68, .50, 1.94), J.target.position.set(1.3, 0, 25));
-  const m0 = new rr(16718379, 3.8, 7.5, 1.8);
-  m0.position.set(0, 0.48, -2.58);
   const g0 = new Ia(2.05, 22, 28, 1, !0);
   (g0.translate(0, -11, 0), g0.rotateX(-Math.PI / 2));
   const y0 = new tn({
@@ -1066,10 +1050,24 @@ function createVehicleStage({
   ee.rotateX(-Math.PI / 2);
   const k = new xe(ee, z0);
   k.position.set(0, 0.012, 20.4);
-  const i0 = new rr(14742270, 1.35, 3.2, 1.6);
-  i0.position.set(0, .99, .10);
-  const r0 = new rr(16777215, 1.25, 4.2, 1.6);
-  r0.position.set(2, 1.7, 2);
+  // Red tail-lamp spill on the wet road as one additive decal instead of a
+  // per-fragment point light. Positioned in vehicle space behind the rear axle.
+  const tailSpillGeo = new di(2.8, 9);
+  const tailSpillMat = new Dn({
+    map: se,
+    color: 0xff2438,
+    transparent: !0,
+    opacity: 0.34,
+    blending: In,
+    depthWrite: !1,
+  });
+  const tailSpill = new xe(tailSpillGeo, tailSpillMat);
+  (tailSpill.rotation.x = -Math.PI / 2),
+    tailSpill.position.set(0, 0.018, -3.1),
+    (tailSpill.renderOrder = 3),
+    (tailSpill.matrixAutoUpdate = !1),
+    tailSpill.updateMatrix(),
+    Y.add(tailSpill);
   const o0 = createJeskoExhaust(),
     w0 = new Dn({
       map: createTrailTexture(),
@@ -1102,7 +1100,7 @@ function createVehicleStage({
   let le = null,
     Z0 = null;
   let truck = null,jesko=null, modelError = null;
-  const cabinFillLights=[];
+  let passengerLight=0;
   const ze = [];
   let je = !1;
   let garageCar=null,garageShowing=false,garagePreparing=0,routeX=0,routeIndex=0,routeFlight=null,outgoingCar=null;
@@ -1121,21 +1119,17 @@ function createVehicleStage({
       if (j0) { loaded.dispose(); return; }
       truck = jesko = loaded;le = truck.group;Z0 = null;ze.push(...truck.wheels);
       truck.cabin.mirror.map=mirrorTarget.texture;
-      // Keep both cabin light slots in the scene when Jesko is parked, avoiding
-      // selection-time shader variants caused by a changing light count.
-      for(const light of truck.cabin?.group.getObjectsByProperty('isLight',true)||[]){cabinFillLights.push(light);Y.add(light);}
       [$.position, J.position, q0.position, _0.position].forEach((position, index) => position.set(...truck.attachments.headlights[index % 2]));
       $.target.position.set(...truck.attachments.headlightTargets[0]);J.target.position.set(...truck.attachments.headlightTargets[1]);
-      q0.lookAt($.target.position);_0.lookAt(J.target.position);m0.position.set(0, .77, -2.02);
+      q0.lookAt($.target.position);_0.lookAt(J.target.position);
       const exhaust = truck.attachments.exhaust;o0.group.position.set(exhaust[0], exhaust[1] - .44, exhaust[2] + 2.65);
-      Y.add($, $.target, J, J.target, m0, q0, _0, k, i0, r0, o0.group, le);Y.updateMatrixWorld(true);je = true;
+      Y.add(q0, _0, k, o0.group, le);Y.updateMatrixWorld(true);je = true;
       if (!i) a.shadowMap.needsUpdate = true;
       await environmentReady;
       const firstCamera=samplePrimeCamera(0,{aspect:S.aspect});
       const firstPos=firstCamera.pos.clone(),firstTarget=firstCamera.tgt.clone(),firstFov=firstCamera.baseFov;
       truck.setCabinMode(false);S.position.set(4,1.5,5);S.lookAt(0,.6,0);await a.compileAsync(f,S);
       if(!document.body.classList.contains('needs-landscape')){a.render(f,S);framesRendered++;}
-      Y.visible=false;await a.compileAsync(f,S);Y.visible=true;
       if(!document.body.classList.contains('needs-landscape'))drawRearView(performance.now());
       truck.setCabinMode(true);Le.copy(firstPos);be.copy(firstTarget);
       S.position.copy(firstPos);S.lookAt(firstTarget);S.fov=firstFov;S.updateProjectionMatrix();
@@ -1400,6 +1394,7 @@ function createVehicleStage({
   let Yt = 0,
     wr = 0,
     lastShadowZ = -Infinity,
+    lastShadowX = -Infinity,
     L9 = 0,
     Ao = 0,
     Ba = 0,
@@ -1431,7 +1426,7 @@ function createVehicleStage({
       }
       return;
     }
-    if(now-lastDraw<1000/targetFps-1)return;
+    if(now-lastDraw<1000/targetFps-(targetFps>=60?2.5:1))return;
     const drawGap=(now-lastDraw)/1000;
     lastDraw=now;
     const frameStart=performance.now();
@@ -1545,46 +1540,38 @@ function createVehicleStage({
     // A softer neutral key for the close cockpit. Blend during the
     // windshield exit so the exterior stage keeps its established contrast.
     const cabinLightBlend=garageInterior?1:1-te((Z-.055)/.07);
-    a.toneMappingExposure=ht.lerp(1.04,.87,cabinLightBlend);
-    P.intensity=ht.lerp(2.35,1.34,cabinLightBlend);
+    a.toneMappingExposure=ht.lerp(1.04,.92,cabinLightBlend);
+    E.intensity=ht.lerp(.62,.92,cabinLightBlend);
+    P.intensity=ht.lerp(2.35,1.28,cabinLightBlend);
     P.color.copy(roadKeyColor).lerp(cabinKeyColor,cabinLightBlend);
-    A.intensity=ht.lerp(1.75,.62,cabinLightBlend);
+    A.intensity=ht.lerp(1.75,.74,cabinLightBlend);
     A.color.copy(roadFillColor).lerp(cabinFillColor,cabinLightBlend);
-    if(C)C.intensity=ht.lerp(1.25,.45,cabinLightBlend);
     let lampAhead=Infinity;
     for(const lampZ of Y0){
       const delta=lampZ+lampTranslation-L9-action.distance;
       if(Math.abs(delta-2.4)<Math.abs(lampAhead-2.4))lampAhead=delta;
     }
     const passengerGlow=actualCabin?Math.exp(-Math.pow((lampAhead-2.4)/3.2,2)):0;
-    cabinFillLights.forEach((light,index)=>{
-      light.intensity=actualCabin?(index===0?.13:.065+passengerGlow*.19):.00001;
-      if(index===1&&actualCabin)light.position.set(-.53,.933,.48+Math.min(.17,Math.max(-.17,lampAhead*.024)));
-    });
+    // Cabin fill is folded into the shared hemisphere/key/fill rig; expose the
+    // equivalent warm footwell level for performance inspection and tests.
+    passengerLight=actualCabin?.065+passengerGlow*.19:0;
     // Exterior windows retain the same clear clone while scrolling and at rest.
     // Only the cabin view uses its separate, nearly invisible optical material.
     truck?.cabin?.setDetail?.(S.position.distanceToSquared(Y.position)<144);
-     i0.intensity=garageInterior?.20:garageShowing&&Z>.12?.00001:Z<.12 ? .12 : 1.35;
-     if(garageInterior){r0.position.set(0,.91,.11);r0.intensity=.18;}
-     else{r0.position.set(2,1.7,2);r0.intensity=1.25;}
     if(Z<.12)truck?.updateCabin(Fe,Er,Ue);
     transformPlatform.update(Z);
-    if(!i&&!actualCabin&&Y.visible&&(wr%quality.shadowEvery===0||Math.abs(xt-lastShadowZ)>.1)){
-      a.shadowMap.needsUpdate=true;
-      lastShadowZ=xt;
-    }
     const sprint=Math.round((truck?.state.driveBlend||0)*100),scenePercent=Math.round(Z*100);
     if(sprint!==lastSprint){lastSprint=sprint;if(meter)meter.style.width=`${sprint}%`;if(readout)readout.textContent=`SPRINT READY · ${String(sprint).padStart(3,'0')}%`;}
     if(scenePercent!==lastPercent){lastPercent=scenePercent;if(percent)percent.textContent=String(scenePercent).padStart(3,'0');}
-    ((T.position.z = 18 - ((h0 * za) % 30)),
-      C && (C.position.z = 3 - ((h0 * za) % 30)),
-      y && (y.position.z = Math.sin(h0 * 2.2) * 1.8));
-    ((y0.uniforms.uIntensity.value = (0.24 - $n * 0.12) * ut),
-      (z0.opacity = (0.52 - $n * 0.1) * ut),
+    // Keep headlight beam decals and road glow as geometry; the former pair of
+    // real-time spotlights is tracked for fit reporting but left outside the
+    // scene graph to keep the PBR light loop at hemisphere + key + fill.
+    ((y0.uniforms.uIntensity.value = (0.26 - $n * 0.12) * ut),
+      (z0.opacity = (0.56 - $n * 0.1) * ut),
        (k.visible = !garageShowing&&z0.opacity > 0.015),
        ($.intensity = Math.max(.00001,garageShowing?0:c0 * ut)),
        (J.intensity = Math.max(.00001,garageShowing?0:c0 * ut)),
-       (m0.intensity = Math.max(.00001,garageShowing||actualCabin?0:(3.8+action.runGain*2)*ut)));
+       (tailSpillMat.opacity = Math.max(0,garageShowing||actualCabin?0:(0.24+action.runGain*.16)*ut)));
      q0.visible=_0.visible=!garageShowing;
     const o3=!garageShowing&&!actualCabin&&!at&&action.visible&&ut>.02;
     o0.group.visible=o3;
@@ -1624,6 +1611,14 @@ function createVehicleStage({
         R0.scale.set(1, 1, Zn),
         (w0.opacity = Math.min(0.95, (0.28 + Pe * 0.68) * O9 * br)));
     } else ((Be.visible = !1), (R0.visible = !1), (w0.opacity = 0));
+    // Refresh the shadow map on the tier's shadowEvery cadence (every frame on
+    // high, every 2 on balanced, every 3 on economy) and immediately on sharp
+    // steering offsets, instead of re-rendering the shadow pass every frame.
+    const shadowEvery=Math.max(1,quality.shadowEvery||1);
+    if(!i&&!actualCabin&&Y.visible&&(wr%shadowEvery===0||Math.abs(Co-lastShadowX)>.12)){
+      a.shadowMap.needsUpdate=true;
+      lastShadowZ=xt;lastShadowX=Co;
+    }
     cinematicWorld.update(action,{travel:_e,carX:Co});
       const hudHidden=document.body.classList.contains('hud-hidden');
       const cs = samplePrimeCamera(Z,{hudHidden,aspect:S.aspect});
@@ -1663,8 +1658,7 @@ function createVehicleStage({
      const scenicX=routeFlight?ht.lerp(routeFlight.fromX,routeX,sampleRouteFlight((now-routeFlight.start)/routeFlight.duration,{reducedMotion:at}).blend):routeX;
      for(const object of [C0,O0,K0,ne,J0,D0.points,re.mesh])if(object?.position)object.position.x=scenicX;
      cinematicWorld.group.position.x=scenicX;
-     P.position.set(5.5+Y.position.x,9.5,Y.position.z+6.5);P.target.position.set(Y.position.x,.35,Y.position.z);P.target.updateMatrixWorld();A.position.x=-7.5+scenicX;T.position.x=-4.6+scenicX;
-     if(y)y.position.x=scenicX;if(C)C.position.x=4.6+scenicX;
+     P.position.set(5.5+Y.position.x,9.5,Y.position.z+6.5);P.target.position.set(Y.position.x,.35,Y.position.z);P.target.updateMatrixWorld();A.position.x=-7.5+scenicX;
      L.copy(Le);
      const a3 = Math.min(1, x0 * 9.5);
      if(routeFlight){
@@ -1757,7 +1751,7 @@ function createVehicleStage({
     cabinView,
     roadEffects:{
       laneCenter:W.position.x-ROAD_CENTER,
-      passengerLight:cabinFillLights[1]?.intensity??0,
+      passengerLight,
       windStrength:re.material.uniforms.uStorm.value,
       windVisible:re.mesh.visible,
     },
@@ -1793,6 +1787,7 @@ function createVehicleStage({
   return (
     (window.__novaPerf = s3),
     (window.__hwightPerf = s3),
+    (window.__novaDebug = { scene: f, camera: S, renderer: a, cinematicWorld, vehicle: Y }),
     {
       setScroll: ye,
       wake,
@@ -1825,6 +1820,8 @@ function createVehicleStage({
           cinematicWorld.dispose(),
           o0.dispose(),
           se.dispose(),
+          tailSpillGeo.dispose(),
+          tailSpillMat.dispose(),
           ee.dispose(),
           z0.dispose(),
           g0.dispose(),

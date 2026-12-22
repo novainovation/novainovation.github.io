@@ -11,7 +11,7 @@ test('Mobile and integrated/unknown GPUs retain conservative budgets; known disc
     const q=selectRenderQuality({cores:12,memory:16,gpu});assert.notEqual(q.name,'high');assert.ok(q.maxDpr<=1&&q.shadowSize<=1024);
   }
   const high=selectRenderQuality({cores:12,memory:16,gpu:'ANGLE (NVIDIA GeForce RTX 4070)'});
-  assert.equal(high.name,'high');assert.equal(high.targetFps,45);assert.equal(high.shadowSize,2048);
+  assert.equal(high.name,'high');assert.equal(high.targetFps,60);assert.equal(high.shadowSize,2048);
   assert.notEqual(selectRenderQuality({cores:4,memory:4,gpu:'NVIDIA RTX 4070'}).name,'high');
 });
 
@@ -33,8 +33,13 @@ test('Pixel limits follow the actual viewport without downscaling small screens 
 
 test('Tree and light batches stay aligned at wrap boundaries without per-frame uploads',()=>{
   const previous=globalThis.document;
-  const context={fillRect(){},createRadialGradient(){return {addColorStop(){}};},save(){},restore(){},translate(){},scale(){}};
-  globalThis.document={createElement(){return {getContext:()=>context};}};
+  const noop=()=>{};
+  const gradient={addColorStop:noop};
+  const context=new Proxy({fillRect:noop,save:noop,restore:noop,translate:noop,scale:noop,measureText:()=>({width:0}),createLinearGradient:()=>gradient,createRadialGradient:()=>gradient},{
+    get:(target,key)=>key in target?target[key]:noop,
+    set:(target,key,value)=>{target[key]=value;return true;},
+  });
+  globalThis.document={createElement(){return {width:0,height:0,getContext:()=>context,toDataURL:()=>''};}};
   let world;
   try{
     world=createCinematicWorld({quality:selectRenderQuality({cores:2})});

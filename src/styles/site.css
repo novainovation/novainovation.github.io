@@ -382,8 +382,6 @@ body.entered .stealth-nav-wrap {
   padding: 0 8px 0 16px;
   border-radius: 999px;
   background: linear-gradient(135deg, #ffffff1f, #1010146b);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   box-shadow:
     inset 0 1px #ffffff38,
@@ -515,9 +513,7 @@ body.entered .stealth-nav-wrap {
   font-size: 10.5px;
   letter-spacing: 0.1em;
   color: var(--fg);
-  background: linear-gradient(135deg, #ffffff24, #0e0e126b);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(135deg, #ffffff24, #0e0e12d8);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px #ffffff38;
   opacity: 0;
@@ -605,8 +601,6 @@ body.hud-hidden .stealth-toast {
 .stealth-card {
   position: relative;
   background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow:
@@ -1416,9 +1410,7 @@ body.hud-hidden .stealth-toast {
   justify-content: center;
   padding: 4px 12px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #ffffff1c, #1212164d);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(135deg, #ffffff1c, #121216b8);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px #ffffff38;
   cursor: pointer;
@@ -1576,9 +1568,7 @@ body.hud-hidden .stealth-toast {
   bottom: 0;
   height: 32px;
   z-index: 880;
-  background: linear-gradient(90deg, #08080bad, #14141a85, #08080bad);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: linear-gradient(90deg, #08080be0, #14141ad6, #08080be0);
   border-top: 1px solid var(--border);
   opacity: 0;
   transition: opacity var(--dur-med) var(--ease);
@@ -1642,9 +1632,7 @@ body.entered .stealth-bottom-bar {
   z-index: 950;
   padding: 8px 14px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #ffffff24, #0e0e12c2);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: linear-gradient(135deg, #ffffff24, #0e0e12f0);
   border: 1px solid var(--border-hover);
   color: var(--fg);
   font-size: 11px;
@@ -1756,8 +1744,6 @@ body.entered .stealth-bottom-bar {
 }
 @media (max-width: 768px), (pointer: coarse) {
   .stealth-card {
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
     background: linear-gradient(145deg, #ffffff1c, #14141a70 48%, #08080b8f);
   }
   .stealth-card:after {
@@ -1766,13 +1752,9 @@ body.entered .stealth-bottom-bar {
   .stealth-nav-pill,
   .stealth-bottom-bar,
   .hud-restore-btn {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
   }
   .connect-row,
   .hwight-signature-stage {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
     background: #0e0e13b8;
   }
 }
@@ -2000,8 +1982,6 @@ body.needs-landscape #hud-restore-btn {
   }
   .stealth-card {
     border-radius: 16px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     background: linear-gradient(145deg, #ffffff18, #1010165c 52%, #08080c75);
   }
   .panel-left {

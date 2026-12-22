@@ -19,7 +19,7 @@ export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
   root.name = 'Nova_Supplied_Koenigsegg';
   const assembly = gltf.scene;
   const geometries = new Set(), materials = new Set(), textures = new Set();
-  let cabin=null,headlights=null,glassMesh=null,sourceGlass=null,insideGlass=null,exteriorGlass=null,insideMode=false;
+  let cabin=null,headlights=null,glassMesh=null,sourceGlass=null,insideGlass=null,exteriorGlass=null,rearLightMesh=null,sourceRearLights=null,rearLightsClone=null,insideMode=false;
   assembly.traverse(object => {
     if (!object.isMesh) return;
     geometries.add(object.geometry);
@@ -32,6 +32,7 @@ export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
   });
   const dispose = () => {
     if(glassMesh&&sourceGlass)glassMesh.material=sourceGlass;
+    if(rearLightMesh&&sourceRearLights)rearLightMesh.material=sourceRearLights;
     cabin?.dispose();
     headlights?.dispose();
     geometries.forEach(geometry => geometry.dispose());
@@ -129,6 +130,22 @@ export function prepareSuppliedKoenigsegg(gltf,{decorate=true}={}) {
     const applyOptics=()=>{if(glassMesh)glassMesh.material=insideMode&&cabin?insideGlass:exteriorGlass||sourceGlass;};
     const getOpticsMode=()=>insideMode&&cabin?'cabin':exteriorGlass?'clear-exterior':'source';
     applyOptics();
+    // Avoid a second full-scene transmission render pass on every exterior frame
+    // for the small 968-triangle tail-light lens while keeping the source material intact.
+    rearLightMesh=root.getObjectsByProperty('isMesh',true).find(mesh=>mesh.material?.name==='Rear Lights');
+    sourceRearLights=rearLightMesh?.material;
+    if(rearLightMesh&&sourceRearLights?.transmission>0){
+      rearLightsClone=sourceRearLights.clone();materials.add(rearLightsClone);
+      rearLightsClone.name='Koenigsegg_tail_lens_single_pass';
+      rearLightsClone.transmission=0;
+      rearLightsClone.transparent=true;
+      rearLightsClone.opacity=.88;
+      rearLightsClone.roughness=.24;
+      rearLightsClone.emissive.set('#6e0707');
+      rearLightsClone.emissiveIntensity=.65;
+      rearLightsClone.forceSinglePass=true;
+      rearLightMesh.material=rearLightsClone;
+    }
     return {
       group: root, wheels, stats, state, cabin, headlights,
       setCabinMode(inside){insideMode=inside;cabin?.setMode(inside);applyOptics();},
